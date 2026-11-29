@@ -30,6 +30,17 @@ export const pageMeta = {
     "Estimez en 30 secondes le budget d'un logo ou d'une identité visuelle, du logo simple au branding complet. Fourchettes réelles, sans engagement.",
 };
 
+/**
+ * Réponse courte servie en haut de page (bloc « En bref ») et première entrée
+ * du `FAQPage`. Les chiffres sont ceux des tableaux de la page : ne jamais en
+ * introduire un nouveau ici sans le faire apparaître plus bas.
+ */
+export const aeo = {
+  question: "Combien coûte une identité visuelle ?",
+  answer:
+    "Sur ce site, un logo seul se situe entre 800 et 1 500 € et une identité complète entre 2 200 et 4 000 €, hors taxes. Elles viennent du temps de travail : dix à vingt heures pour un logo, trente à cinquante-deux heures pour une identité, sur une base de 500 € la journée. Les fichiers vectoriels et les exports impression et web sont inclus à tous les niveaux. Un logo acheté sous 200 € sur une place de marché répond à un autre besoin : un fichier, rarement les sources, aucune vérification d'antériorité. Le calculateur additionne les postes, le devis précise le périmètre.",
+};
+
 /** FAQ de la page, partagée avec le JSON-LD `FAQPage` (une seule source de vérité). */
 export const faqItems = [
   {
@@ -137,6 +148,18 @@ export function CalculateurBudget() {
           </div>
         </div>
       </header>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="sec-head rv">
+            <div className="sec-num">En bref</div>
+            <div>
+              <h2>{aeo.question}</h2>
+              <p>{aeo.answer}</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="section">
         <div className="wrap">

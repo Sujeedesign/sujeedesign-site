@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalculateurBudget, faqItems, pageMeta } from "@/components/pages/CalculateurBudget";
+import { CalculateurBudget, aeo, faqItems, pageMeta } from "@/components/pages/CalculateurBudget";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { FloatingCta } from "@/components/site/FloatingCta";
@@ -24,7 +24,7 @@ export default function Page() {
         data={pageGraph([
           webPageNode(PATH, pageMeta.title, pageMeta.description),
           webApplicationNode(PATH, "Calculateur de budget identité visuelle", pageMeta.description),
-          faqNode(PATH, faqItems),
+          faqNode(PATH, [aeo, ...faqItems]),
           breadcrumbNode([
             { name: "Accueil", path: routes.home },
             { name: "Ressources", path: routes.ressources },

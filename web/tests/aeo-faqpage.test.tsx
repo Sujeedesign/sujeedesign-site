@@ -149,7 +149,7 @@ const PAGES: PageCase[] = [
   {
     label: "calculateur de budget identité",
     path: routes.calculateurBudgetIdentite,
-    aeo: false,
+    aeo: true,
     load: () => CalculateurPage(),
   },
   {
