@@ -26,6 +26,17 @@ const MEMO_URL = "https://sujeedesign.gumroad.com/l/fiches-memo-examen-vtc-2026"
 const TITLE = `Examen VTC ${EDITION} : réussir en candidat libre`;
 const DESCRIPTION = `Les 7 épreuves, les 3 seuils et un plan de 45 jours pour réussir l’examen VTC ${EDITION} seul. 7 fiches mémo gratuites, guide complet à 19,90 €.`;
 
+/**
+ * Réponse courte servie en haut de page (bloc « En bref ») et première entrée
+ * du `FAQPage`. Les coefficients, durées et seuils sont ceux du tableau et des
+ * cartes plus bas : ne jamais en introduire un nouveau ici.
+ */
+const AEO = {
+  question: "Quel est le programme de l’examen VTC 2027 ?",
+  answer:
+    "Sept épreuves écrites, puis une épreuve pratique. Les écrits couvrent le transport public particulier de personnes (coefficient 3), la gestion d’entreprise (2), la sécurité routière (3), le français (2), l’anglais (1), le développement commercial (3) et la réglementation spécifique VTC (3) : 3 h 50 au total, coefficient cumulé de 17. Pour être admis, il faut 6 sur 20 à chaque écrit, 4 sur 20 en anglais, 10 sur 20 de moyenne pondérée et 12 sur 20 à la pratique. Une note sous le plancher élimine, quel que soit le total.",
+};
+
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Guide et PDF` },
   description: DESCRIPTION,
@@ -202,7 +213,7 @@ export default function Page() {
             TITLE,
             DESCRIPTION,
             "2026-11-12T09:00:00+01:00",
-            "2026-11-12T18:00:00+01:00",
+            "2026-11-30T09:00:00+01:00",
           ),
           {
             "@type": "Product",
@@ -233,7 +244,10 @@ export default function Page() {
               },
             },
           },
-          faqNode(PATH, faq.map((f) => ({ question: f.q, answer: f.a }))),
+          faqNode(PATH, [
+            { question: AEO.question, answer: AEO.answer },
+            ...faq.map((f) => ({ question: f.q, answer: f.a })),
+          ]),
           breadcrumbNode([
             { name: "Accueil", path: "/" },
             { name: TITLE, path: PATH },
@@ -352,6 +366,19 @@ export default function Page() {
             <span>✳</span>
           </div>
         </div>
+
+        {/* 2 bis. Réponse courte (AEO) */}
+        <section className={styles.lightSection}>
+          <div className="wrap">
+            <div className="sec-head">
+              <div className="sec-num">En bref</div>
+              <div>
+                <h2>{AEO.question}</h2>
+                <p>{AEO.answer}</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* 3. Deux parcours */}
         <section className={styles.segSection} id="parcours">
