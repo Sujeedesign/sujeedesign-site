@@ -54,6 +54,8 @@ export const PAGE_UPDATED = {
   [routes.landingWordpress]: "2026-12-01",
   [routes.landingShopify]: "2026-12-01",
   [routes.landingSurMesure]: "2026-12-01",
+  [routes.guidePrixIdentite]: "2026-12-01",
+  [routes.guidePrixCharte]: "2026-12-01",
 } satisfies Record<(typeof routes)[keyof typeof routes], IsoDay>;
 
 /** Slug de service qui possède sa propre fiche dans `/services/`. */

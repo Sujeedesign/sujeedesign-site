@@ -31,6 +31,10 @@ export const routes = {
   guidePrixLogo: "/guides/prix-logo",
   /** Guide de prix d'un site internet. */
   guidePrixSite: "/guides/prix-site-internet",
+  /** Guide de prix de l'identité visuelle (P9). */
+  guidePrixIdentite: "/guides/prix-identite-visuelle",
+  /** Guide de prix de la charte graphique (P10). */
+  guidePrixCharte: "/guides/prix-charte-graphique",
   /** Guide : agence ou freelance, comment choisir. */
   guideAgenceFreelance: "/guides/agence-ou-freelance",
   /** Guide des tendances web design 2027. */

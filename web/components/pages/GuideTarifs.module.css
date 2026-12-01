@@ -1,0 +1,166 @@
+/* Guides de prix (identité, charte) : reprend les tableaux du guide logo. */
+
+.titre {
+  text-wrap: balance;
+  max-width: 24ch;
+}
+
+.conteneur {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.conteneur > *,
+.legalInner > * {
+  min-width: 0;
+}
+
+.conteneur :global(.prose) h2 {
+  margin-top: clamp(30px, 4vw, 44px);
+}
+
+.conteneur :global(.prose) h2::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin-bottom: 14px;
+  background: var(--accent);
+}
+
+.tableWrap {
+  margin: 18px 0 8px;
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.table {
+  width: 100%;
+  max-width: 760px;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  padding: 11px 12px 11px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.table thead th {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom-color: var(--line);
+}
+
+.table tbody th {
+  font-weight: 500;
+  color: var(--bone);
+}
+
+.table tbody td {
+  color: var(--muted-2);
+  line-height: 1.55;
+}
+
+.price {
+  font-family: var(--display);
+  font-size: 15px;
+  color: var(--bone) !important;
+  white-space: nowrap;
+}
+
+.caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.note {
+  margin: 14px 0 0;
+  max-width: 72ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.facteurs {
+  margin: 18px 0 0;
+  display: grid;
+  gap: 14px;
+}
+
+.facteur {
+  display: grid;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.facteur dt {
+  font-family: var(--display);
+  font-size: 15px;
+  color: var(--bone);
+}
+
+.facteur dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-2);
+}
+
+.related {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(20px, 3vw, 28px);
+}
+
+.relatedTitle {
+  margin: 0 0 16px;
+  font-family: var(--display);
+  font-size: clamp(18px, 2vw, 24px);
+  color: var(--bone);
+}
+
+.relatedList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+}
+
+.relatedList li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+}
+
+.relatedList a {
+  font-family: var(--display);
+  font-size: 15px;
+  color: var(--bone);
+  text-decoration: none;
+}
+
+.relatedList a:hover,
+.relatedList a:focus-visible {
+  color: var(--accent);
+}
+
+.relatedList span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}

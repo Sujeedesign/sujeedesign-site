@@ -20,7 +20,7 @@ type Entree = {
   alt: string;
 };
 
-/** Trois guides pour situer un budget et choisir à qui le confier. */
+/** Guides pour situer un budget et choisir à qui le confier. */
 const DECIDER: Entree[] = [
   {
     href: routes.guidePrixLogo,
@@ -54,6 +54,28 @@ const DECIDER: Entree[] = [
     more: "Lire le guide",
     cover: "freelance-ou-agence",
     alt: "Équipe de designers travaillant ensemble autour d'une table blanche dans un studio lumineux.",
+  },
+  {
+    href: routes.guidePrixIdentite,
+    num: "04",
+    kind: "Guide",
+    title: "Combien coûte une identité visuelle ?",
+    text:
+      "Du logo au système complet : fourchettes du marché, livrables réels et temps de travail derrière chaque niveau.",
+    more: "Lire le guide",
+    cover: "identite-visuelle",
+    alt: "Planche de recherche d'identité visuelle : palette, typographies et déclinaisons de logo.",
+  },
+  {
+    href: routes.guidePrixCharte,
+    num: "05",
+    kind: "Guide",
+    title: "Combien coûte une charte graphique ?",
+    text:
+      "Le document de règles, de la mini-charte au brand book : ce qu'il contient vraiment et ce qu'il coûte.",
+    more: "Lire le guide",
+    cover: "creer-un-logo",
+    alt: "Charte graphique ouverte sur un bureau : palette, typographies et règles d'usage.",
   },
 ];
 

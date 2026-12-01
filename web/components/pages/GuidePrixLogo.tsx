@@ -469,6 +469,10 @@ export function GuidePrixLogo() {
                   courantes (carte de visite, flyer, affiche, plaquette, post) sont chiffrées
                   séparément dans le{" "}
                   <Link href={routes.calculateurBudgetIdentite}>calculateur de budget</Link>.
+                  Le document de règles est détaillé dans le guide{" "}
+                  <Link href={routes.guidePrixCharte}>prix d&apos;une charte graphique</Link>,
+                  et le système complet dans le guide{" "}
+                  <Link href={routes.guidePrixIdentite}>prix d&apos;une identité visuelle</Link>.
                   Pour choisir à qui confier le projet, le guide{" "}
                   <Link href={routes.guideAgenceFreelance}>agence ou freelance</Link> compare
                   les trois formats possibles et leurs coûts réels. Le{" "}

@@ -130,6 +130,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}${routes.guidePrixIdentite}`,
+      lastModified: pageUpdated(routes.guidePrixIdentite),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}${routes.guidePrixCharte}`,
+      lastModified: pageUpdated(routes.guidePrixCharte),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     // Landings de vente : pages d'acquisition sur requêtes d'achat, hors navigation.
     {
       url: `${SITE_URL}${routes.landingWordpress}`,
