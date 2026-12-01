@@ -34,7 +34,7 @@ const NOON_UTC = "T12:00:00.000Z";
 export const PAGE_UPDATED = {
   [routes.home]: "2026-11-27",
   [routes.realisations]: "2026-11-02",
-  [routes.services]: "2026-11-19",
+  [routes.services]: "2026-12-01",
   [routes.aPropos]: "2026-11-04",
   [routes.agentsIa]: "2026-12-01",
   [routes.contact]: "2026-11-05",
