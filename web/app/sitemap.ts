@@ -130,6 +130,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    // Landings de vente : pages d'acquisition sur requêtes d'achat, hors navigation.
+    {
+      url: `${SITE_URL}${routes.landingWordpress}`,
+      lastModified: pageUpdated(routes.landingWordpress),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}${routes.landingShopify}`,
+      lastModified: pageUpdated(routes.landingShopify),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}${routes.landingSurMesure}`,
+      lastModified: pageUpdated(routes.landingSurMesure),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     // Tunnel de vente hors navigation : page produit autonome, non listée dans la nav.
     {
       url: `${SITE_URL}/reussir-examen-vtc`,

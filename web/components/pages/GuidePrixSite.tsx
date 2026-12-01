@@ -21,7 +21,7 @@ export const pageMeta = {
 export const aeo = {
   question: "Combien coûte un site internet en 2026 ?",
   answer:
-    "Un site vitrine se situe entre 1 200 € et 5 000 € selon la technologie et le périmètre. Les prix affichés démarrent autour de 1 200 €, mais les budgets réellement engagés par une TPE tournent en moyenne autour de 4 000 €, car un site utile demande du design, des contenus et de la recette. Une boutique en ligne se situe autour de 2 700 € en forfait, davantage en agence. Ici, un site statique sur mesure coûte 2 000 €, un WordPress 2 750 € et une boutique Shopify 4 000 €. Il faut y ajouter les coûts récurrents : nom de domaine de 5 à 50 € par an, hébergement de 5 à 30 € par mois, maintenance de 30 à 70 € par mois.",
+    "Un site vitrine se situe entre 1 200 € et 5 000 € selon la technologie et le périmètre. Les prix affichés démarrent autour de 1 200 €, mais les budgets réellement engagés par une TPE tournent en moyenne autour de 4 000 €, car un site utile demande du design, des contenus et de la recette. Une boutique en ligne se situe autour de 2 700 € en forfait, davantage en agence. Ici, un site statique sur mesure coûte 2 000 €, un WordPress 2 750 €, et une boutique Shopify de 2 400 € (thème existant personnalisé) à 6 500 € (design sur mesure). Il faut y ajouter les coûts récurrents : nom de domaine de 5 à 50 € par an, hébergement de 5 à 30 € par mois, maintenance de 30 à 70 € par mois.",
 };
 
 export const faqItems = [
@@ -221,8 +221,8 @@ const NOS_PRIX = [
   },
   {
     offre: "Boutique Shopify",
-    range: "4 000 €",
-    contenu: "Thème adapté, structure catalogue, paiement, livraison, formation",
+    range: "dès 2 400 €",
+    contenu: "Thème existant personnalisé (2 400 €) ou design sur mesure (6 500 €), catalogue, paiement, livraison, formation",
   },
   {
     offre: "Landing page",
@@ -464,6 +464,13 @@ export function GuidePrixSite() {
                     </tbody>
                   </table>
                 </div>
+                <p>
+                  Le détail de chaque formule, avec ce qui est inclus, ce qui ne l&apos;est pas et
+                  les délais, est publié sur trois pages dédiées :{" "}
+                  <Link href={routes.landingWordpress}>création de site WordPress</Link>,{" "}
+                  <Link href={routes.landingShopify}>création de boutique Shopify</Link> et{" "}
+                  <Link href={routes.landingSurMesure}>création de site sur mesure</Link>.
+                </p>
                 <p className={styles.note}>
                   Les coûts récurrents (domaine, hébergement, licences) ne sont pas inclus : ils
                   sont pris à votre nom, et vous les gardez si nous arrêtons de travailler
@@ -512,8 +519,8 @@ export function GuidePrixSite() {
                 <p>
                   Trente à cinquante-quatre heures représentent 1 875 à 3 375 € au tarif
                   journalier du studio. Un site vitrine à 2 750 € se situe donc dans le temps
-                  réel du travail, pas au-dessus. Une boutique à 4 000 € correspond à environ
-                  soixante-cinq heures, soit le bas de la fourchette : c&apos;est le prix d&apos;un
+                  réel du travail, pas au-dessus. Une boutique clé en main à 2 400 € correspond à une
+                  quarantaine d'heures, et une boutique sur mesure à 6 500 € à une centaine : c&apos;est le prix d&apos;un
                   projet cadré, pas d&apos;un catalogue de trois cents références.
                 </p>
 

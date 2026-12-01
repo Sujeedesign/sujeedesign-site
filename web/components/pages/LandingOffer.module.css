@@ -1,0 +1,236 @@
+/* Landing de vente : grille de prix par niveau + sections d'explication.
+   Reprend les tokens de public/assets/site.css (encre, os, accent, verre). */
+
+.titre {
+  text-wrap: balance;
+  max-width: 22ch;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: clamp(12px, 1.6vw, 20px);
+  margin-top: clamp(18px, 3vw, 28px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(18px, 2.2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+}
+
+.featured {
+  border-color: rgba(255, 75, 31, 0.45);
+  box-shadow: inset 0 2px 0 0 var(--accent);
+}
+
+.cardHead h3 {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--bone);
+}
+
+.price {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1;
+  color: var(--bone);
+}
+
+.priceNote {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.delay {
+  margin: 8px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.forWho {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted-2);
+}
+
+.list,
+.listMuted {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.list li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--bone);
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.listMuted li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--muted);
+}
+
+.listMuted li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 1px;
+  background: var(--line);
+}
+
+.excluded {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-2);
+}
+
+.excludedTitle {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.note {
+  margin: clamp(16px, 2vw, 22px) 0 0;
+  max-width: 76ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.conteneur {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.conteneur > *,
+.legalInner > * {
+  min-width: 0;
+}
+
+.conteneur :global(.prose) h2 {
+  margin-top: 0;
+}
+
+.conteneur :global(.prose) h2::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin-bottom: 14px;
+  background: var(--accent);
+}
+
+.bloc + .bloc {
+  margin-top: clamp(30px, 4vw, 48px);
+}
+
+.facteurs {
+  margin: 18px 0 0;
+  display: grid;
+  gap: 14px;
+}
+
+.facteur {
+  display: grid;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.facteur dt {
+  font-family: var(--display);
+  font-size: 15px;
+  color: var(--bone);
+}
+
+.facteur dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-2);
+}
+
+.related {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(20px, 3vw, 28px);
+}
+
+.relatedTitle {
+  margin: 0 0 16px;
+  font-family: var(--display);
+  font-size: clamp(18px, 2vw, 24px);
+  color: var(--bone);
+}
+
+.relatedList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+}
+
+.relatedList li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+}
+
+.relatedList a {
+  font-family: var(--display);
+  font-size: 15px;
+  color: var(--bone);
+  text-decoration: none;
+}
+
+.relatedList a:hover,
+.relatedList a:focus-visible {
+  color: var(--accent);
+}
+
+.relatedList span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}

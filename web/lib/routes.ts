@@ -45,6 +45,12 @@ export const routes = {
   testContraste: "/ressources/test-contraste-couleur",
   /** Tunnel VTC : guide, fiches gratuites et offre site clé en main. */
   vtc: "/reussir-examen-vtc",
+  /** Landing de vente : création de site WordPress, grille de prix par niveau. */
+  landingWordpress: "/creation-site-wordpress",
+  /** Landing de vente : création de site Shopify, du thème personnalisé au sur-mesure. */
+  landingShopify: "/creation-site-shopify",
+  /** Landing de vente : création de site sur mesure, design et développement. */
+  landingSurMesure: "/creation-site-sur-mesure",
 } as const;
 
 /** Slugs des cinq services, dans l'ordre éditorial 01 → 05. */

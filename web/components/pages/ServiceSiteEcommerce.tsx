@@ -153,6 +153,24 @@ export function ServiceSiteEcommerce({ doc }: { doc: Doc }) {
                   </span>
                 </a>
               </li>
+              <li>
+                <a href={routes.landingShopify}>
+                  <span className="res-links__kind">Offre</span>
+                  <span className="res-links__title">Création de boutique Shopify</span>
+                  <span className="res-links__text">
+                    Du thème existant personnalisé dès 2 400 € au design sur mesure.
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href={routes.landingWordpress}>
+                  <span className="res-links__kind">Offre</span>
+                  <span className="res-links__title">Création de site WordPress</span>
+                  <span className="res-links__text">
+                    Trois formules à partir de 2 750 €, avec la formation à la publication.
+                  </span>
+                </a>
+              </li>
             </ul>
           </div>
         </section>

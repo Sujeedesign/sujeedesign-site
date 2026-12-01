@@ -303,3 +303,48 @@ export function faqNode(path: string, entries: readonly FaqEntry[]) {
     })),
   };
 }
+
+/**
+ * Landing de vente : un `Service` avec un `OfferCatalog` de formules.
+ *
+ * Chaque formule porte un prix de départ réel et public, en euros HT. Pas de
+ * `aggregateRating` : le studio ne collecte aucun avis vérifiable sur ces pages.
+ * Les prix restent des prix de départ (le devis les précise), ce que dit aussi
+ * le texte visible, donc aucune donnée structurée ne promet un prix ferme.
+ */
+export function serviceOffersNode(
+  path: string,
+  service: {
+    name: string;
+    serviceType: string;
+    description: string;
+    offers: readonly { name: string; price: number; description: string }[];
+  },
+) {
+  const url = absoluteUrl(path);
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.name,
+    serviceType: service.serviceType,
+    description: service.description,
+    provider: { "@id": SCHEMA_IDS.studio },
+    areaServed: site.areaServed,
+    url,
+    inLanguage: IN_LANGUAGE,
+    offers: {
+      "@type": "OfferCatalog",
+      name: `${service.name} : formules et prix de départ`,
+      itemListElement: service.offers.map((offer) => ({
+        "@type": "Offer",
+        name: offer.name,
+        description: offer.description,
+        price: offer.price,
+        priceCurrency: "EUR",
+        url,
+        availability: "https://schema.org/InStock",
+        seller: { "@id": SCHEMA_IDS.studio },
+      })),
+    },
+  };
+}
