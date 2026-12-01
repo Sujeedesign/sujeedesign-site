@@ -69,7 +69,7 @@ export type LandingData = {
 export const landingWordpress: LandingData = {
   path: routes.landingWordpress,
   meta: {
-    title: "Création de site WordPress : prix et formules 2026",
+    title: "Création de site WordPress : prix 2026",
     description:
       "Prix de création d'un site WordPress en 2026 : trois formules à partir de 2 750 € HT, ce qui est inclus, les délais, et ce qui fait varier la facture.",
   },
@@ -279,7 +279,7 @@ export const landingWordpress: LandingData = {
 export const landingShopify: LandingData = {
   path: routes.landingShopify,
   meta: {
-    title: "Création de site Shopify : prix et formules 2026",
+    title: "Création de boutique Shopify : prix 2026",
     description:
       "Boutique Shopify en 2026 : thème existant personnalisé dès 2 400 € HT, ou design sur mesure à 6 500 €. Ce qui est inclus et les délais.",
   },
@@ -507,7 +507,7 @@ export const landingShopify: LandingData = {
 export const landingSurMesure: LandingData = {
   path: routes.landingSurMesure,
   meta: {
-    title: "Création de site sur mesure : prix et formules 2026",
+    title: "Création de site sur mesure : prix 2026",
     description:
       "Site internet sur mesure en 2026 : trois formules à partir de 4 500 € HT, design et code dédiés. Ce qui est inclus, les délais et les prix du marché.",
   },

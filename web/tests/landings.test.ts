@@ -18,9 +18,11 @@ describe("landings de vente", () => {
     expect(new Set(paths).size).toBe(3);
   });
 
-  it("garde des titles sous 60 caractères et des descriptions sous 155", () => {
+  it("garde des titles sous 60 caractères, suffixe de marque compris, et des descriptions sous 155", () => {
+    // Le layout ajoute « — Sujee Design » (14 caractères) au title de la page.
+    const SUFFIX = " — Sujee Design".length;
     for (const landing of landings) {
-      expect(landing.meta.title.length, `${landing.path} title`).toBeLessThanOrEqual(60);
+      expect(landing.meta.title.length + SUFFIX, `${landing.path} title`).toBeLessThanOrEqual(60);
       expect(landing.meta.description.length, `${landing.path} description`).toBeLessThanOrEqual(
         155,
       );
