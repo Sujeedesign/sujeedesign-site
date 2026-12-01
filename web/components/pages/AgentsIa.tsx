@@ -6,7 +6,45 @@ import { routes } from "@/lib/routes";
 export const pageMeta = {
   "title": "Agents IA & automatisation — Sujee Design",
   "description": "Agents IA auto-hébergés pour PME et indépendants : veille, devis, contenu, support. Connectés à vos outils par MCP, modèles locaux, accès contrôlés."
-};
+}
+
+/**
+ * Réponse courte servie en haut de page (bloc « En bref ») et première entrée
+ * du `FAQPage`. Les cas d'usage, le délai et les garde-fous cités ici sont ceux
+ * des sections plus bas : ne jamais en introduire un nouveau ici.
+ */
+export const AEO = {
+  question: "Qu'est-ce qu'un agent IA peut automatiser dans une petite entreprise ?",
+  answer:
+    "Un agent IA reprend les tâches répétitives qui suivent toujours les mêmes règles : veille des sources, tri et qualification des demandes entrantes, préparation d'un devis à partir de vos tarifs, rédaction de réponses et relances, support de premier niveau. Il se branche à vos outils existants par MCP (messagerie, CRM, Drive) plutôt que d'imposer une nouvelle plateforme. Les traitements courants tournent sur des modèles locaux, et chaque action sensible passe par une validation humaine. Comptez deux à trois semaines pour un premier agent en production, cadrage inclus, sur une tâche volontairement étroite.",
+}
+
+/**
+ * Questions de l'accordéon FAQ affiché en bas de page. Source unique du texte
+ * visible et du `FAQPage` : les deux doivent rester identiques au mot près.
+ */
+export const FAQ_ENTRIES = [
+  {
+    question: "Il faut un serveur et des compétences techniques ?",
+    answer:
+      "Non. J'installe et je maintiens l'infrastructure, sur un serveur dédié ou sur le vôtre. Vous gardez un accès administrateur et une documentation pour reprendre la main quand vous voulez.",
+  },
+  {
+    question: "Mes données partent-elles chez OpenAI ou Google ?",
+    answer:
+      "Pas par défaut. Les traitements courants tournent sur des modèles locaux installés sur la machine. Quand un modèle externe est nécessaire, c'est explicite, limité au strict nécessaire et documenté.",
+  },
+  {
+    question: "Qu'est-ce qui se passe si l'agent se trompe ?",
+    answer:
+      "Les actions sensibles demandent une validation humaine. Tout est journalisé : on peut relire ce qu'il a fait, revenir en arrière et corriger la règle. Un bouton d'arrêt coupe l'agent sans toucher au reste du site.",
+  },
+  {
+    question: "Combien de temps avant le premier résultat ?",
+    answer:
+      "Deux à trois semaines pour un premier agent en production, cadrage inclus. Le prototype arrive généralement en une semaine, sur une tâche volontairement étroite.",
+  },
+];
 
 export function AgentsIa({ doc }: { doc?: PageDoc }) {
   const hero = pageHero(doc);
@@ -55,6 +93,19 @@ export function AgentsIa({ doc }: { doc?: PageDoc }) {
             </div>
           </div>
         </header>
+        {/* RÉPONSE COURTE (AEO) */}
+        <section className="section">
+          <div className="wrap">
+            <div className="sec-head rv">
+              <div className="sec-num">En bref</div>
+              <div>
+                <h2>{AEO.question}</h2>
+                <p>{AEO.answer}</p>
+              </div>
+              <div className="side">Réponse courte</div>
+            </div>
+          </div>
+        </section>
         {/* TICKER */}
         <div className="ticker" aria-hidden="true">
           <div className="ticker__track">
@@ -382,22 +433,12 @@ export function AgentsIa({ doc }: { doc?: PageDoc }) {
               <div className="side">FAQ</div>
             </div>
             <div className="faq rv">
-              <details>
-                <summary>Il faut un serveur et des compétences techniques ?</summary>
-                <p>Non. J'installe et je maintiens l'infrastructure, sur un serveur dédié ou sur le vôtre. Vous gardez un accès administrateur et une documentation pour reprendre la main quand vous voulez.</p>
-              </details>
-              <details>
-                <summary>Mes données partent-elles chez OpenAI ou Google ?</summary>
-                <p>Pas par défaut. Les traitements courants tournent sur des modèles locaux installés sur la machine. Quand un modèle externe est nécessaire, c'est explicite, limité au strict nécessaire et documenté.</p>
-              </details>
-              <details>
-                <summary>Qu'est-ce qui se passe si l'agent se trompe ?</summary>
-                <p>Les actions sensibles demandent une validation humaine. Tout est journalisé : on peut relire ce qu'il a fait, revenir en arrière et corriger la règle. Un bouton d'arrêt coupe l'agent sans toucher au reste du site.</p>
-              </details>
-              <details>
-                <summary>Combien de temps avant le premier résultat ?</summary>
-                <p>Deux à trois semaines pour un premier agent en production, cadrage inclus. Le prototype arrive généralement en une semaine, sur une tâche volontairement étroite.</p>
-              </details>
+              {FAQ_ENTRIES.map((entry) => (
+                <details key={entry.question}>
+                  <summary>{entry.question}</summary>
+                  <p>{entry.answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

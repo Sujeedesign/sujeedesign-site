@@ -21,6 +21,7 @@ import BriefPage from "@/app/ressources/generateur-brief-identite/page";
 import TesterLogoPage from "@/app/ressources/tester-son-logo/page";
 import TestContrastePage from "@/app/ressources/test-contraste-couleur/page";
 import VtcPage from "@/app/reussir-examen-vtc/page";
+import AgentsIaPage from "@/app/agents-ia/page";
 import PrixLogoPage from "@/app/guides/prix-logo/page";
 import PrixSitePage from "@/app/guides/prix-site-internet/page";
 import ModeleCdcPage from "@/app/ressources/modele-cahier-des-charges-site/page";
@@ -176,6 +177,12 @@ const PAGES: PageCase[] = [
     path: routes.vtc,
     aeo: true,
     load: () => VtcPage(),
+  },
+  {
+    label: "agents IA & automatisation",
+    path: routes.agentsIa,
+    aeo: true,
+    load: () => AgentsIaPage(),
   },
 ];
 

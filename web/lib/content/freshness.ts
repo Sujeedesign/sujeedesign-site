@@ -36,7 +36,7 @@ export const PAGE_UPDATED = {
   [routes.realisations]: "2026-11-02",
   [routes.services]: "2026-11-19",
   [routes.aPropos]: "2026-11-04",
-  [routes.agentsIa]: "2026-11-02",
+  [routes.agentsIa]: "2026-12-01",
   [routes.contact]: "2026-11-05",
   [routes.mentionsLegales]: "2026-11-02",
   [routes.ressources]: "2026-11-03",
