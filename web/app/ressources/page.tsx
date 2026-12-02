@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { RessourcesHub, pageMeta } from "@/components/pages/RessourcesHub";
+import { RessourcesHub, pageAeo, pageMeta } from "@/components/pages/RessourcesHub";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { pageMetadata } from "@/lib/page-metadata";
 import { routes } from "@/lib/routes";
 import {
   breadcrumbNode,
+  faqNode,
   itemListNode,
   pageGraph,
   webPageNode,
@@ -33,6 +34,7 @@ export default function Page() {
             { name: "Accueil", path: routes.home },
             { name: "Ressources", path: PATH },
           ]),
+          faqNode(PATH, [pageAeo]),
         ])}
       />
       <main id="main">

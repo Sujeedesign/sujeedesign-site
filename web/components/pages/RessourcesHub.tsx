@@ -8,6 +8,16 @@ export const pageMeta = {
     "Sept outils gratuits pour cadrer un projet avant le devis : guides de prix, calculateur, test de logo, contraste, brief et cahier des charges. Sans inscription.",
 };
 
+/**
+ * Réponse courte servie sous le chapeau et reprise telle quelle dans le
+ * `FAQPage` de la page : les deux textes doivent rester identiques.
+ */
+export const pageAeo = {
+  question: "Par où commencer quand on veut refaire son logo ou son site ?",
+  answer:
+    "Par situer le besoin et le budget avant de demander un devis. Trois étapes suffisent : lire le guide de prix correspondant, logo, site, identité ou charte, pour connaître les fourchettes et ce qui les fait varier ; passer le projet au calculateur de budget pour obtenir une fourchette poste par poste ; puis remplir le générateur de brief ou le cahier des charges, qui deviennent la base du devis. Si un logo existe déjà, le test de logo et le test de contraste disent ce qui peut être gardé. Ces outils sont gratuits, sans inscription et sans e-mail.",
+};
+
 type Cover =
   | "cahier-des-charges"
   | "creer-un-logo"
@@ -151,7 +161,7 @@ export function RessourcesHub() {
           <div className="page-head">
             <p className="kick">Ressources</p>
             <h1>
-              Six outils gratuits
+              Sept outils gratuits
               <br />
               pour <span style={{ color: "var(--accent)" }}>cadrer</span> votre projet
             </h1>
@@ -169,13 +179,25 @@ export function RessourcesHub() {
               de signer.
             </p>
             <p className={styles.meta}>
-              <span>6 pages</span>
+              <span>7 pages</span>
               <span>Gratuit</span>
               <span>Sans inscription ni e-mail</span>
             </p>
           </div>
         </div>
       </header>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="sec-head rv">
+            <div className="sec-num">En bref</div>
+            <div>
+              <h2>{pageAeo.question}</h2>
+              <p>{pageAeo.answer}</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="section">
         <div className="wrap">
