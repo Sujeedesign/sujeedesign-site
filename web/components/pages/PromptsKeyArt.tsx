@@ -501,18 +501,18 @@ export function PromptsKeyArt() {
                 </a>
                 <figcaption className={styles.galleryMeta}>
                   <b>{item.titre}</b>
-                  <span>{item.meta} · visuel de démonstration 16:9 · JPG 2008 × 1130</span>
+                  <span>{item.meta} · fond d’écran 16:9 · JPG 2008 × 1130</span>
                 </figcaption>
               </figure>
             ))}
           </div>
 
           <p className={styles.galleryNote}>
-            Les visuels présentés ici sont des démonstrations en 16:9 ; les prompts, eux, sortent en
-            4:5. Ils ont été produits avec la version précédente du socle et seront régénérés avec la
-            technique peinte. Téléchargement libre pour un usage personnel : fond d’écran, maquette,
-            référence de style. Pas de revente ni d’usage commercial sans accord écrit. Les visuels
-            sont un travail de fan art, sans lien avec l’éditeur du jeu.
+            Les visuels sont des fonds d’écran 16:9, recadrés depuis un rendu 4:5 pour tenir sur un
+            écran. Les prompts, eux, sortent en 4:5 : c’est le format qui tient le mieux la référence.
+            Téléchargement libre pour un usage personnel : fond d’écran, maquette, référence de
+            style. Pas de revente ni d’usage commercial sans accord écrit. Les visuels sont un
+            travail de fan art, sans lien avec l’éditeur du jeu.
           </p>
         </div>
       </section>
