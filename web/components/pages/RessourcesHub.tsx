@@ -124,10 +124,10 @@ const PREPARER: Entree[] = [
     href: routes.promptsKeyArtGta,
     num: "08",
     kind: "Prompts",
-    title: "Prompts d'une série key art",
+    title: "Composeur de prompt key art",
     text:
-      "Un prompt complet, bloc par bloc, et dix scènes à adapter à votre sujet. Méthode pour changer le personnage sans casser le style.",
-    more: "Voir les prompts",
+      "Un acteur, un cadrage, un format : le prompt complet se compose et se copie. Socle verrouillé, cinq cadrages, aperçu du cadre.",
+    more: "Composer mon prompt",
   },
 ];
 

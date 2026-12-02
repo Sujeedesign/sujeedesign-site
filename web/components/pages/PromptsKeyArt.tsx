@@ -1,442 +1,565 @@
-import fs from "node:fs";
-import path from "node:path";
 import Link from "next/link";
 import Faq from "@/components/Faq";
 import { routes, serviceHref } from "@/lib/routes";
-import { PromptCopy } from "./PromptCopy";
+import { KeyArtComposer } from "./KeyArtComposer";
+import { KeyArtPlate } from "./KeyArtPlate";
 import {
-  blocks,
-  masterPrompt,
-  mistakes,
-  negatives,
-  palette,
-  scenes,
-  shortPrompt,
-  tips,
-  variables,
-} from "./keyartPrompts";
-import manifest from "@/content/keyart-gta.json";
+  ACTORS,
+  FORMATS,
+  FRAMINGS,
+  LOCKED_BLOCKS,
+  PALETTE_BLOCK,
+  PROMPT_VERSION,
+} from "./keyartV3";
 import styles from "./PromptsKeyArt.module.css";
 
 export const pageMeta = {
-  title: "Prompts key art façon GTA : la méthode complète",
+  title: "Composeur de prompt key art façon GTA VI",
   description:
-    "Le prompt complet d’une série d’affiches façon key art de jeu open-world, expliqué bloc par bloc, avec 10 scènes prêtes à adapter à votre univers.",
+    "Choisissez un acteur, un cadrage, un format : le prompt complet se compose sous vos yeux. Socle verrouillé, aperçu du cadre, copie en un clic.",
 };
 
-/**
- * Réponse servie en « En bref » et reprise en tête du `FAQPage` : les deux
- * textes doivent rester identiques mot pour mot.
- */
 export const aeo = {
-  question: "Comment faire une affiche façon key art de jeu vidéo avec une IA ?",
+  question: "Comment écrire le prompt d’une affiche façon key art de jeu vidéo ?",
   answer:
-    "On décrit une grille, pas une ambiance : cadrage 30/70 avec figure centrée, point de fuite unique nommé, lumière sur un seul contour, palette en codes hexadécimaux, technique décrite en positif et en négatif. Seule la ligne SCENE change d’un visuel à l’autre.",
+    "On sépare ce qui définit le style de ce qui décrit la scène. Cinq blocs restent verrouillés : style master, palette en hexadécimaux, technique décrite en positif et en négatif, exclusions, caméra en contre-plongée. Quatre lignes seulement changent : format, cadrage, sujet, arrière-plan. Le prompt s’ouvre sur le style et se ferme sur « No text, no logo. », parce qu’un modèle lit le début et la fin et perd le milieu.",
 };
 
 export const faqItems = [
   {
-    question: "Le prompt fonctionne-t-il sur Midjourney, DALL·E ou Nano Banana ?",
+    question: "Pourquoi les cinq blocs fixes ne sont-ils pas modifiables ?",
     answer:
-      "En partie. La structure en blocs, les codes hexadécimaux et les négations se transposent tels quels. Midjourney accepte les paramètres de format dans la commande, DALL·E reformule parfois les blocs longs. Nano Banana 2.1 dérive vers le comic à contours noirs dès qu’on lui donne une image de référence : dans ce cas, rester en texte seul.",
+      "Parce que c’est le socle qui fait tenir une série. Si la palette, la technique ou la caméra changent d’un visuel à l’autre, les dix affiches ne se ressemblent plus. Le composeur les affiche en lecture seule et ne laisse varier que le format, le cadrage, le sujet et l’arrière-plan.",
   },
   {
-    question: "Faut-il une photo de l’acteur en référence ?",
+    question: "Faut-il joindre une image de référence ?",
     answer:
-      "Non, et c’est même ce qui évite la dérive. Le prompt texte suffit à obtenir un cadrage et une lumière cohérents. Une image de référence fait basculer certains modèles vers un rendu BD, avec des contours noirs autour des silhouettes.",
+      "Oui, le prompt commence par « Image 1 is the style master ». L’image jointe donne le grain, la lumière et la finition : le texte, lui, décrit la scène. Sans référence, gardez la même palette et la même technique, mais attendez-vous à un rendu moins tenu d’un visuel à l’autre.",
   },
   {
-    question: "Combien de générations faut-il pour une affiche ?",
+    question: "Pourquoi rester en 4:5 alors que d’autres formats existent ?",
     answer:
-      "Compter quatre à huit essais. La règle qui fait gagner du temps : une seule variable modifiée par essai. Si vous changez à la fois la pose, le décor et la lumière, vous ne saurez pas ce qui a cassé le rendu.",
+      "Le style a été réglé sur ce cadre. En 2:3, en 16:9 ou en 9:16, la composition se recompose et le transfert de style baisse. Les autres formats restent utiles pour une bannière ou une story, mais la série se génère en 4:5, puis se recadre.",
   },
   {
-    question: "Puis-je réutiliser ces visuels et ces prompts ?",
+    question: "Le prompt fonctionne-t-il avec Midjourney, DALL·E ou Nano Banana ?",
     answer:
-      "Les prompts sont libres, recopiez-les et adaptez-les à votre projet. Les visuels de la série sont un travail de fan art, sans lien avec l’éditeur du jeu, et les personnes représentées ne cautionnent pas ce travail. Aucune reproduction commerciale sans accord écrit.",
+      "La structure en blocs se transpose partout. Midjourney préfère les paramètres de format dans la commande et tronque parfois les prompts longs ; DALL·E reformule. Gardez l’ordre des blocs et la ligne finale, c’est ce qui limite la dérive. Sur un modèle qui glisse vers le comic, renforcez « never around the figures ».",
   },
   {
-    question: "Pourquoi du 4:5 et pas du 2:3 ?",
+    question: "Que faire si le modèle écrit du texte sur la voiture ?",
     answer:
-      "Parce que la série a été réglée sur ce format. Le transfert de style dépend du cadre : en 2:3 ou en 16:9, le cadrage se déséquilibre, la ligne d’horizon descend et la lumière change de place. Générez en 4:5, recadrez ensuite si besoin.",
+      "Ajoutez « no lettering anywhere, plain colour panels only » à la ligne BACKGROUND. La consigne finale « No text, no logo. » reste en place : elle ferme la lecture, elle ne remplace pas la précision du décor.",
   },
   {
-    question: "Combien de temps pour décliner dix acteurs ?",
+    question: "Puis-je réutiliser ces prompts et ces visuels ?",
     answer:
-      "Une ligne SCENE à écrire par visuel, soit une à deux minutes de rédaction. Le temps long reste la génération et la sélection : comptez une demi-journée pour dix affiches propres, sans compter les retouches.",
+      "Les prompts sont libres : copiez-les, adaptez-les, changez d’acteur. La série est un travail de fan art, sans lien avec l’éditeur du jeu, et les personnes représentées ne cautionnent pas ce travail. Aucune reproduction commerciale sans accord écrit.",
   },
 ];
 
 const SOMMAIRE = [
-  { href: "#serie", label: "La série" },
-  { href: "#prompt", label: "Le prompt complet" },
-  { href: "#blocs", label: "Pourquoi il fonctionne" },
-  { href: "#scenes", label: "Changer la scène" },
-  { href: "#adapter", label: "Adapter à votre projet" },
-  { href: "#erreurs", label: "Les six erreurs" },
-  { href: "#modele", label: "Modèle et réglages" },
+  { href: "#composeur", label: "Le composeur" },
+  { href: "#socle", label: "Le socle verrouillé" },
+  { href: "#variables", label: "Cadrages et formats" },
+  { href: "#pieges", label: "Les pièges" },
+  { href: "#methode", label: "La méthode" },
   { href: "#faq", label: "Questions" },
 ];
 
-/** Ne garde que les visuels réellement déposés dans public/. */
-function visuelsDisponibles() {
-  return manifest.items.filter((item) => {
-    const fichier = path.join(process.cwd(), "public", manifest.dir, item.file);
-    return fs.existsSync(fichier);
-  });
-}
+const BLOCS = [
+  {
+    ordre: "01",
+    nom: "STYLE MASTER",
+    role: "Dit que l’image jointe est un maître de style, pas une inspiration.",
+    casse: "Poster glossy, matière inventée.",
+  },
+  {
+    ordre: "02",
+    nom: "FORMAT",
+    role: "Fixe le cadre et le pixel : vertical 4:5, 1024 × 1280.",
+    casse: "Recadrage après coup, style dilué.",
+  },
+  {
+    ordre: "03",
+    nom: "PALETTE",
+    role: "Six hex et une hiérarchie : deux teintes de fond, deux médianes, un clair, un accent.",
+    casse: "Rose bonbon, violet néon.",
+  },
+  {
+    ordre: "04",
+    nom: "TECHNIQUE",
+    role: "Décrit le rendu en positif et en négatif : aplats fermés, dégradés doux, trait fin localisé.",
+    casse: "Comic, 3D, photo.",
+  },
+  {
+    ordre: "05",
+    nom: "NO",
+    role: "Liste noire courte : contours, cel shading, peau plastique, fond flou.",
+    casse: "Contours noirs autour des silhouettes.",
+  },
+  {
+    ordre: "06",
+    nom: "CAMERA",
+    role: "Contre-plongée unique, dix à quinze degrés, verticales droites.",
+    casse: "Trapèze, horizon flottant.",
+  },
+  {
+    ordre: "07",
+    nom: "FRAMING",
+    role: "La distance et la coupe : plan large, américain, taille, gros plan, pied.",
+    casse: "Personnages plein cadre, effet poster.",
+  },
+  {
+    ordre: "08",
+    nom: "SUBJECT",
+    role: "Traits, tenue, accessoire tenu bas, un seul geste.",
+    casse: "Pose générique, visage lisse.",
+  },
+  {
+    ordre: "09",
+    nom: "BACKGROUND",
+    role: "Deux plans maximum, le reste en silhouettes, sol mouillé qui porte le ciel.",
+    casse: "Décor confus, figure noyée.",
+  },
+  {
+    ordre: "10",
+    nom: "No text, no logo.",
+    role: "Ferme la lecture sur la contrainte la plus dure à tenir.",
+    casse: "Texte inventé sur la voiture.",
+  },
+];
+
+const PIEGES = [
+  {
+    symptome: "Contours noirs, cel shading",
+    cause: "Le modèle lit « illustration » comme « comic »",
+    fix: "Renforcer « never around the figures »",
+  },
+  {
+    symptome: "Peau plastique, fondu brillant",
+    cause: "« airbrushed » mal compris",
+    fix: "« matte skin, hard terminator line »",
+  },
+  {
+    symptome: "Rose bonbon, violet néon",
+    cause: "Dérive GTA Miami",
+    fix: "Les hex de PALETTE, jamais un nom de couleur seul",
+  },
+  {
+    symptome: "Texte inventé sur la voiture",
+    cause: "Le modèle meuble",
+    fix: "« no lettering anywhere, plain colour panels only »",
+  },
+  {
+    symptome: "Trapèze, verticales penchées",
+    cause: "Caméra mal contrainte",
+    fix: "« verticals stay vertical, no keystone »",
+  },
+  {
+    symptome: "Personnage plein cadre, effet poster",
+    cause: "Pas de cadrage",
+    fix: "La ligne FRAMING est obligatoire, jamais vide",
+  },
+  {
+    symptome: "Série incohérente",
+    cause: "Socle modifié entre deux prompts",
+    fix: "Socle verrouillé côté page, non éditable",
+  },
+  {
+    symptome: "Style perdu",
+    cause: "Format différent de la référence",
+    fix: "Rester en 4:5 pour la série",
+  },
+];
+
+const METHODE = [
+  {
+    num: "01",
+    titre: "Joindre la référence",
+    texte:
+      "Une planche déjà validée, en 4:5. C’est elle qui donne le grain, la lumière et la finition. Le prompt ne la remplace pas, il la prolonge.",
+  },
+  {
+    num: "02",
+    titre: "Choisir l’acteur",
+    texte:
+      "Trois profils livrés, ou le vôtre : nom et traits, tenue, accessoire et posture, arrière-plan. Un champ vide disparaît avec sa virgule, la phrase reste propre.",
+  },
+  {
+    num: "03",
+    titre: "Régler le cadre",
+    texte:
+      "Un cadrage, un format. C’est ici que se joue la différence entre un portrait et un key art : la ligne FRAMING n’est jamais vide, la caméra ne bouge jamais.",
+  },
+  {
+    num: "04",
+    titre: "Générer, puis décliner",
+    texte:
+      "Copier le prompt, garder l’image de référence jointe, changer uniquement le sujet et l’arrière-plan pour les visuels suivants. Le socle reste intact.",
+  },
+];
 
 export function PromptsKeyArt() {
-  const visuels = visuelsDisponibles();
+  const heros = ACTORS[0]!;
 
   return (
     <>
-      <header className="page">
+      <header className={styles.hero}>
+        <div className={styles.heroGlow} aria-hidden="true" />
         <div className="wrap">
-          <div className="page-head">
-            <p className="kick">Ressources · Direction artistique</p>
-            <h1 className={styles.titre}>
-              Des affiches façon key&nbsp;art
-              <br /> de jeu, et le <span className={styles.accent}>prompt</span>
-              <br /> pour les refaire
-            </h1>
-            <div className={styles.headMeta}>
-              <p className="intro">
-                Dix acteurs tamouls, un même cadrage, un seul prompt. Le texte complet à
-                copier, la logique de chaque bloc, et la méthode pour changer le sujet sans
-                casser le style.
+          <div className={styles.heroGrid}>
+            <div className={styles.heroCopy}>
+              <p className={styles.kicker}>
+                Ressources · Direction artistique · Composeur {PROMPT_VERSION}
               </p>
-              <p className={styles.byline}>
-                Par Sujeepan Sabesan · 2 décembre 2026 · 8 min de lecture
+              <h1 className={styles.heroTitle}>
+                Une affiche façon <span>GTA VI</span>, et son prompt, en trois clics.
+              </h1>
+              <p className={styles.heroLead}>
+                Choisissez un acteur, un cadrage, un format. Le style reste verrouillé, seule la
+                scène change. Vous copiez le prompt, l’image se génère ailleurs : la série tient
+                parce que le socle ne bouge jamais.
+              </p>
+              <div className={styles.heroActions}>
+                <a className={styles.heroBtn} href="#composeur">
+                  Composer mon prompt <span aria-hidden="true">↓</span>
+                </a>
+                <a className={styles.heroLink} href="#socle">
+                  Comprendre le socle
+                </a>
+              </div>
+              <dl className={styles.heroStats}>
+                <div>
+                  <dt>Socle</dt>
+                  <dd>5 blocs fixes</dd>
+                </div>
+                <div>
+                  <dt>Variables</dt>
+                  <dd>4 lignes</dd>
+                </div>
+                <div>
+                  <dt>Combinaisons</dt>
+                  <dd>60</dd>
+                </div>
+                <div>
+                  <dt>Longueur</dt>
+                  <dd>≈ 1 900 signes</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className={styles.heroVisual}>
+              <div className={styles.heroPlate}>
+                <KeyArtPlate
+                  actor={heros}
+                  framing="american"
+                  format="4:5"
+                  label="Aperçu de composition : Ajith Kumar, plan américain, format 4:5."
+                  idPrefix="hero"
+                />
+                <div className={styles.heroPlateTop}>
+                  <span>Planche 01</span>
+                  <span>4:5</span>
+                </div>
+                <div className={styles.heroPlateBottom}>
+                  <span className={styles.heroPlateName}>Ajith Kumar</span>
+                  <span className={styles.heroPlateRole}>Pilote · plan américain</span>
+                </div>
+              </div>
+              <p className={styles.heroCaption}>
+                Aperçu de composition généré par la page. L’image finale se produit dans votre
+                modèle, avec la référence jointe.
               </p>
             </div>
           </div>
         </div>
       </header>
 
-      <section className="section">
+      <section className={styles.composerSection} id="composeur">
+        <div className="wrap">
+          <div className={styles.sectionHead}>
+            <p className={styles.sectionNum}>01 · Le composeur</p>
+            <h2 className={styles.sectionTitle}>
+              Vous choisissez la scène. Le style ne bouge pas.
+            </h2>
+            <p className={styles.sectionLead}>
+              Tout se passe dans votre navigateur : aucun prompt n’est envoyé ni enregistré sur le
+              serveur. Les cinq blocs de style sont en lecture seule, les quatre lignes variables
+              se composent à droite.
+            </p>
+          </div>
+          <KeyArtComposer />
+        </div>
+      </section>
+
+      <section className="section" id="socle">
         <div className="wrap">
           <div className="sec-head rv">
-            <div className="sec-num">En bref</div>
+            <div className="sec-num">02 · Le socle</div>
             <div>
-              <h2>{aeo.question}</h2>
-              <p>{aeo.answer}</p>
+              <h2>Dix blocs, un seul ordre</h2>
+              <p>
+                Un modèle lit le début et la fin, il perd le milieu. Le style doit ouvrir, la
+                contrainte finale doit fermer. Entre les deux, chaque bloc remplace une intention
+                par une consigne observable.
+              </p>
+            </div>
+          </div>
+
+          <div className={`legal ${styles.legalInner}`}>
+            <nav className="toc" aria-label="Sommaire de la page">
+              <p className={styles.tocLabel}>Sommaire</p>
+              {SOMMAIRE.map((item) => (
+                <a key={item.href} href={item.href}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="prose">
+              <div className="tableWrap">
+                <table>
+                  <caption>L’ordre des blocs, et ce qui casse sans chacun d’eux</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">Bloc</th>
+                      <th scope="col">Ce qu’il verrouille</th>
+                      <th scope="col">Sans lui</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {BLOCS.map((bloc) => (
+                      <tr key={bloc.ordre}>
+                        <td data-label="#">{bloc.ordre}</td>
+                        <th scope="row" data-label="Bloc">
+                          <code>{bloc.nom}</code>
+                        </th>
+                        <td data-label="Ce qu’il verrouille">{bloc.role}</td>
+                        <td data-label="Sans lui">{bloc.casse}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Ce que la palette empêche</h3>
+              <p>
+                Six codes hexadécimaux, pas des noms de couleurs. C’est la différence entre un
+                violet choisi et le violet néon que le modèle associe à Miami. La hiérarchie
+                compte autant que les teintes : deux violets portent le fond, le mauve et le rose
+                poudré les médianes, le crème ne sert que de lumière, et un seul accent chaud par
+                image.
+              </p>
+              <div className={styles.swatches} aria-label="Palette du socle">
+                {[
+                  ["#6665A8", "periwinkle"],
+                  ["#524981", "deep violet"],
+                  ["#7F73B3", "lavender"],
+                  ["#735270", "mauve"],
+                  ["#E09FC0", "dusty pink"],
+                  ["#E6DAD6", "cream"],
+                ].map(([hex, nom]) => (
+                  <span key={hex} className={styles.swatch}>
+                    <span className={styles.puce} style={{ background: hex }} aria-hidden="true" />
+                    <span className={styles.swatchHex}>{hex}</span>
+                    <span className={styles.swatchName}>{nom}</span>
+                  </span>
+                ))}
+              </div>
+
+              <details className={styles.socleDetails}>
+                <summary>Lire les cinq blocs fixes, au caractère près</summary>
+                <div className={styles.socleDetailsBody}>
+                  <p>
+                    Ne reformulez pas ces textes. Une virgule déplacée suffit à faire glisser le
+                    rendu vers le poster ou le comic.
+                  </p>
+                  {LOCKED_BLOCKS.map((bloc) => (
+                    <div key={bloc.key} className={styles.socleBloc}>
+                      <p className={styles.socleLabel}>
+                        <span aria-hidden="true">🔒</span> {bloc.label}
+                      </p>
+                      <pre>{bloc.text}</pre>
+                    </div>
+                  ))}
+                  <p className={styles.paletteNote}>{PALETTE_BLOCK}</p>
+                </div>
+              </details>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="variables">
         <div className="wrap">
-          <div className={styles.conteneur}>
-            <div className={`legal ${styles.legalInner}`}>
-              <nav className="toc" aria-label="Sommaire de la page">
-                <p className={styles.tocLabel}>Sommaire</p>
-                {SOMMAIRE.map((item) => (
-                  <a key={item.href} href={item.href}>
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
+          <div className="sec-head rv">
+            <div className="sec-num">03 · Les variables</div>
+            <div>
+              <h2>Un cadrage est une distance, pas une ambiance</h2>
+              <p>
+                La caméra ne bouge jamais : contre-plongée, dix à quinze degrés, horizon bas,
+                verticales droites. Ce qui change, c’est la distance et la coupe. Cinq presets
+                suffisent à couvrir une série.
+              </p>
+            </div>
+          </div>
 
-              <div className="prose">
-                <p className={styles.lead}>
-                  Une affiche de jeu vidéo ne tient pas à un style, elle tient à une
-                  construction. Quand une génération rate, ce n’est presque jamais la faute du
-                  modèle : c’est le cadrage qui n’a pas été décrit.
-                </p>
-                <p>
-                  La série ci-dessous est un exercice de direction artistique : la même scène,
-                  le même trottoir, la même lumière de fin de jour, dix acteurs du cinéma
-                  tamoul. Le prompt est publié intégralement. Vous pouvez le copier, le
-                  décliner sur votre propre sujet et l’adapter à votre marque.
-                </p>
-
-                <section id="serie" className={styles.serieBloc}>
-                  <h2>La série</h2>
-                  {visuels.length > 0 ? (
-                    <div className={styles.galerie}>
-                      {visuels.map((item) => (
-                        <figure key={item.file} className={styles.shot}>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={`${manifest.dir}/${item.file}`}
-                            alt={`Affiche façon key art : ${item.name}. ${item.caption}`}
-                            width={1024}
-                            height={1280}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                          <figcaption>
-                            <strong>{item.name}</strong> {item.caption}
-                          </figcaption>
-                        </figure>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className={styles.encours}>
-                      Les dix visuels sont en cours de production. Le prompt publié plus bas
-                      produit exactement ce cadrage : ciel sur 30 %, figure centrée sur 70 %,
-                      point de fuite derrière la tête.
-                    </p>
-                  )}
-                  <p className={styles.note}>
-                    Série réalisée en fan art, sans lien avec l’éditeur du jeu ni avec les
-                    personnes représentées, qui ne cautionnent pas ce travail. Les visuels sont
-                    des illustrations générées, pas des photographies.
-                  </p>
-                </section>
-
-                <section id="prompt">
-                  <h2>Le prompt complet</h2>
-                  <p>
-                    Il s’écrit en anglais : les modèles image y répondent plus précisément,
-                    surtout sur les consignes négatives. La structure compte plus que les
-                    adjectifs. Chaque bloc verrouille une décision, et l’ordre des blocs est
-                    lui-même une consigne.
-                  </p>
-
-                  <div className={styles.promptCard}>
-                    <div className={styles.promptHead}>
-                      <span className={styles.promptLabel}>Prompt maître, scène 1</span>
-                      <PromptCopy text={masterPrompt} />
-                    </div>
-                    <pre className={styles.promptPre}>{masterPrompt}</pre>
-                  </div>
-
-                  <div className={styles.palette} aria-label="Palette du prompt">
-                    {palette.map((couleur) => (
-                      <span key={couleur.hex} className={styles.swatch}>
-                        <span
-                          className={styles.puce}
-                          style={{ backgroundColor: couleur.hex }}
-                          aria-hidden="true"
-                        />
-                        <span className={styles.hex}>{couleur.hex}</span>
-                        <span className={styles.swatchName}>{couleur.name}</span>
-                      </span>
+          <div className={`legal ${styles.legalInner}`}>
+            <div />
+            <div className="prose">
+              <div className="tableWrap">
+                <table>
+                  <caption>Les cinq cadrages, du plus large au plus serré</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Cadrage</th>
+                      <th scope="col">Distance</th>
+                      <th scope="col">Ce que la ligne impose</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {FRAMINGS.map((item) => (
+                      <tr key={item.key}>
+                        <th scope="row" data-label="Cadrage">
+                          {item.label}
+                        </th>
+                        <td data-label="Distance">{item.distance}</td>
+                        <td data-label="Ce que la ligne impose">
+                          {item.text.replace(/^FRAMING: /, "")}
+                        </td>
+                      </tr>
                     ))}
-                  </div>
-
-                  <details className={styles.details}>
-                    <summary>Version courte, huit lignes pour débuter</summary>
-                    <div className={styles.detailsBody}>
-                      <p>
-                        Elle garde la grille et la lumière, abandonne le détail du décor. Utile
-                        pour un premier essai ou pour un modèle qui tronque les prompts longs.
-                      </p>
-                      <pre className={styles.promptPre}>{shortPrompt}</pre>
-                      <PromptCopy text={shortPrompt} label="Copier la version courte" />
-                    </div>
-                  </details>
-
-                  <details className={styles.details}>
-                    <summary>Les négatifs à garder tels quels</summary>
-                    <div className={styles.detailsBody}>
-                      <p>
-                        À coller à la fin du prompt, ou dans le champ négatif quand le modèle en
-                        propose un.
-                      </p>
-                      <pre className={styles.promptPre}>{negatives}</pre>
-                      <PromptCopy text={negatives} label="Copier les négatifs" />
-                    </div>
-                  </details>
-                </section>
-
-                <section id="blocs">
-                  <h2>Pourquoi il fonctionne : sept blocs, sept décisions</h2>
-                  <p>
-                    Un modèle image ne devine pas une intention, il exécute une description.
-                    Chaque bloc du prompt remplace une intention par une contrainte
-                    observable. Retirez-en un, et vous verrez précisément ce qui manque.
-                  </p>
-                  <div className="tableWrap">
-                    <table>
-                      <caption>Ce que chaque bloc verrouille, et ce qui casse sans lui</caption>
-                      <thead>
-                        <tr>
-                          <th scope="col">Bloc</th>
-                          <th scope="col">Ce qu’il verrouille</th>
-                          <th scope="col">Sans lui</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {blocks.map((bloc) => (
-                          <tr key={bloc.name}>
-                            <th scope="row" data-label="Bloc">
-                              <code>{bloc.name}</code>
-                            </th>
-                            <td data-label="Ce qu’il verrouille">{bloc.locks}</td>
-                            <td data-label="Sans lui">{bloc.breaks}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <p>
-                    Deux blocs font l’essentiel du travail : la composition en pourcentages et le
-                    point de fuite unique. Ce sont aussi les deux que les prompts trouvés en
-                    ligne oublient le plus souvent.
-                  </p>
-                </section>
-
-                <section id="scenes">
-                  <h2>Changer la scène, garder le style</h2>
-                  <p>
-                    La méthode tient en trois gestes. Copier le prompt maître. Descendre
-                    jusqu’à la dernière ligne, celle qui commence par <code>SCENE</code>.
-                    Remplacer uniquement cette ligne. Tout ce qui est au-dessus reste
-                    identique, virgule comprise.
-                  </p>
-                  <p>
-                    Voici les dix lignes de la série. Elles ne décrivent pas un portrait : elles
-                    décrivent une silhouette, un vêtement, un accessoire tenu bas et une
-                    intention de marche. C’est ce qui donne une scène plutôt qu’une pose.
-                  </p>
-                  <div className={styles.scenes}>
-                    {scenes.map((scene) => (
-                      <article key={scene.n} className={styles.scene}>
-                        <div className={styles.sceneHead}>
-                          <span className={styles.sceneNum}>
-                            {String(scene.n).padStart(2, "0")}
-                          </span>
-                          <h3>{scene.name}</h3>
-                          <PromptCopy text={`SCENE: ${scene.text}`} label="Copier" />
-                        </div>
-                        <p className={styles.sceneText}>
-                          <code>SCENE:</code> {scene.text}
-                        </p>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-
-                <section id="adapter">
-                  <h2>Adapter le prompt à votre projet</h2>
-                  <p>
-                    Le prompt n’est pas un modèle à admirer, c’est un système à variables. Sept
-                    éléments peuvent changer sans que le style parte en morceaux. La règle :
-                    une variable par génération, et on ne touche jamais à la technique.
-                  </p>
-
-                  <h3>1. Changer de ville</h3>
-                  <p>
-                    Remplacez le bloc <code>BACKGROUND</code>, puis repérez dans{" "}
-                    <code>PERSPECTIVE</code> les lignes qui nomment le trottoir, le bord de
-                    route et le rivage : elles doivent décrire le nouveau décor, sinon les
-                    fuyantes contredisent l’image. Gardez la lumière et la palette.
-                  </p>
-
-                  <h3>2. Changer d’époque</h3>
-                  <p>
-                    Jouez sur les vêtements, la voiture et les détails du décor. Ne touchez pas
-                    à <code>TECHNIQUE</code> : une affiche années 1970 garde les mêmes aplats et
-                    le même trait fin, c’est ce qui la rend lisible.
-                  </p>
-
-                  <h3>3. Changer de palette</h3>
-                  <p>
-                    Remplacez les six codes hexadécimaux par ceux de votre charte, en
-                    conservant la hiérarchie : cinq teintes et un clair. Si vous nommez les
-                    couleurs en mots, le modèle dérive vers le néon ou le pastel.
-                  </p>
-
-                  <h3>4. Passer en vertical 9:16</h3>
-                  <p>
-                    Le format change la grille, pas seulement le cadre. Passez le ciel à 25 %
-                    et la figure à 75 %, gardez un seul point de fuite et vérifiez que
-                    l’horizon reste derrière la tête. Un simple recadrage ne suffit pas.
-                  </p>
-
-                  <h3>5. Décliner pour une marque</h3>
-                  <p>
-                    Remplacez la personne par un persona : un artisan, une fondatrice, un
-                    personnage illustré. Même cadrage, même accessoire tenu bas, même lumière.
-                    C’est la partie la plus utile pour une campagne : la série tient parce que
-                    la grille ne bouge pas.
-                  </p>
-
-                  <div className="tableWrap">
-                    <table>
-                      <caption>Quoi changer, quoi préserver</caption>
-                      <thead>
-                        <tr>
-                          <th scope="col">Variable</th>
-                          <th scope="col">Ligne à changer</th>
-                          <th scope="col">Exemple</th>
-                          <th scope="col">À ne pas toucher</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {variables.map((row) => (
-                          <tr key={row.variable}>
-                            <th scope="row" data-label="Variable">
-                              {row.variable}
-                            </th>
-                            <td data-label="Ligne à changer">{row.line}</td>
-                            <td data-label="Exemple">{row.example}</td>
-                            <td data-label="À ne pas toucher">{row.keep}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </section>
-
-                <section id="erreurs">
-                  <h2>Les six erreurs qui donnent une affiche générique</h2>
-                  <p>
-                    Elles reviennent toutes au même point : demander une ambiance au lieu de
-                    décrire une construction. Pour chacune, le symptôme visible et le correctif
-                    exact.
-                  </p>
-                  <ol className={styles.erreurs}>
-                    {mistakes.map((erreur) => (
-                      <li key={erreur.title}>
-                        <h3>{erreur.title}</h3>
-                        <p>
-                          <strong>Symptôme.</strong> {erreur.symptom}
-                        </p>
-                        <p>
-                          <strong>Correctif.</strong> {erreur.fix}
-                        </p>
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-
-                <section id="modele">
-                  <h2>Modèle, format et réglages</h2>
-                  <p>
-                    Ces réglages sont ceux qui ont produit la série. Ils ne sont pas
-                    universels : un autre modèle demandera un autre dosage, mais la structure
-                    du prompt reste valable.
-                  </p>
-                  <ul className={styles.tips}>
-                    {tips.map((tip) => (
-                      <li key={tip}>{tip}</li>
-                    ))}
-                  </ul>
-                  <p>
-                    Un dernier point, qui n’est pas technique : ces affiches sont un travail de
-                    direction artistique. Le prompt les rend reproductibles, il ne décide ni du
-                    cadrage, ni de la palette, ni de ce qu’on veut raconter. C’est là que se
-                    joue la différence entre dix essais et dix affiches.
-                  </p>
-                  <p>
-                    Si vous voulez la même rigueur sur une identité complète,{" "}
-                    <Link href={serviceHref("direction-artistique")}>
-                      la direction artistique
-                    </Link>{" "}
-                    part du même principe : une grille, une palette, des règles écrites. Et si
-                    vous utilisez l’IA en production,{" "}
-                    <Link href={routes.agentsIa}>les automatisations</Link> montrent comment
-                    cadrer ces outils sans perdre la main sur le rendu.
-                  </p>
-                </section>
-
-                <Faq items={faqItems} />
+                  </tbody>
+                </table>
               </div>
+
+              <h3>Les quatre formats, et le prix du changement</h3>
+              <p>
+                Le format de la référence est le 4:5. Un autre cadre ne recadre pas seulement :
+                il recompose. L’horizon descend, la figure change de poids, et le transfert de
+                style baisse. La page le signale à chaque fois, elle ne l’interdit pas.
+              </p>
+              <div className={styles.formatGrid}>
+                {FORMATS.map((item) => (
+                  <div key={item.key} className={styles.formatCard}>
+                    <span
+                      className={styles.formatShape}
+                      style={{ aspectRatio: String(item.ratio) }}
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className={styles.formatName}>{item.label}</p>
+                      <p className={styles.formatText}>{item.text.replace(/^FORMAT: /, "")}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <h3>Deux cohérences à surveiller</h3>
+              <ul>
+                <li>
+                  <strong>Gros plan et décor chargé.</strong> En close-up, l’arrière-plan doit se
+                  réduire à deux formes plates. Le composeur affiche un avertissement, il ne
+                  bloque pas : c’est vous qui décidez.
+                </li>
+                <li>
+                  <strong>Plan pied et robe fendue.</strong> Sur Nayanthara, le plan pied avec
+                  robe à fente haute est à éviter. La note s’affiche, la page ne censure rien.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="pieges">
+        <div className="wrap">
+          <div className="sec-head rv">
+            <div className="sec-num">04 · Les pièges</div>
+            <div>
+              <h2>Huit symptômes, huit correctifs</h2>
+              <p>
+                Ils reviennent tous au même point : demander une ambiance au lieu de décrire une
+                construction. Pour chaque symptôme, la cause probable et la phrase exacte à
+                ajouter.
+              </p>
+            </div>
+          </div>
+
+          <div className={`legal ${styles.legalInner}`}>
+            <div />
+            <div className="prose">
+              <div className="tableWrap">
+                <table>
+                  <caption>Ce qu’on voit, pourquoi, et quoi écrire</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Symptôme</th>
+                      <th scope="col">Cause</th>
+                      <th scope="col">Correctif</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {PIEGES.map((item) => (
+                      <tr key={item.symptome}>
+                        <th scope="row" data-label="Symptôme">
+                          {item.symptome}
+                        </th>
+                        <td data-label="Cause">{item.cause}</td>
+                        <td data-label="Correctif">
+                          <code>{item.fix}</code>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="methode">
+        <div className="wrap">
+          <div className="sec-head rv">
+            <div className="sec-num">05 · La méthode</div>
+            <div>
+              <h2>Quatre gestes, dans cet ordre</h2>
+              <p>
+                Le prompt ne décide ni du cadrage, ni de la palette, ni de ce que vous voulez
+                raconter. Il rend la décision reproductible. C’est là que se joue la différence
+                entre dix essais et dix affiches.
+              </p>
+            </div>
+          </div>
+
+          <div className={`legal ${styles.legalInner}`}>
+            <div />
+            <div className="prose">
+              <ol className={styles.methode}>
+                {METHODE.map((etape) => (
+                  <li key={etape.num}>
+                    <span className={styles.methodeNum}>{etape.num}</span>
+                    <div>
+                      <h3>{etape.titre}</h3>
+                      <p>{etape.texte}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <p>
+                Pour une campagne complète, le même principe sert une identité : une grille, une
+                palette, des règles écrites. C’est le travail de{" "}
+                <Link href={serviceHref("direction-artistique")}>direction artistique</Link>. Et si
+                l’IA entre en production,{" "}
+                <Link href={routes.agentsIa}>les automatisations</Link> montrent comment cadrer
+                ces outils sans perdre la main sur le rendu.
+              </p>
+
+              <Faq items={faqItems} />
             </div>
           </div>
         </div>

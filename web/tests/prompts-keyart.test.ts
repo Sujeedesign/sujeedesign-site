@@ -1,43 +1,164 @@
 import { describe, expect, it } from "vitest";
+import { aeo, faqItems, pageMeta } from "@/components/pages/PromptsKeyArt";
 import {
-  aeo,
-  faqItems,
-  pageMeta,
-} from "@/components/pages/PromptsKeyArt";
-import {
-  blocks,
-  masterPrompt,
-  negatives,
-  palette,
-  scenes,
-  variables,
-} from "@/components/pages/keyartPrompts";
+  ACTORS,
+  CAMERA,
+  EXCLUSIONS,
+  FINAL_LINE,
+  FORMATS,
+  FRAMINGS,
+  PALETTE_BLOCK,
+  STYLE,
+  TECHNIQUE,
+  buildPrompt,
+  buildSubject,
+  warningsFor,
+} from "@/components/pages/keyartV3";
 import { routes } from "@/lib/routes";
 import sitemap from "@/app/sitemap";
 
-describe("page prompts key art", () => {
+const blocs = (prompt: string) => prompt.trimEnd().split("\n\n");
+
+describe("page composeur key art", () => {
   it("garde un titre et une description dans les limites SEO", () => {
     expect(pageMeta.title.length).toBeLessThanOrEqual(60);
     expect(pageMeta.description.length).toBeLessThanOrEqual(155);
   });
 
-  it("décrit dix scènes nommées, sans préfixe dupliqué", () => {
-    expect(scenes).toHaveLength(10);
-    expect(new Set(scenes.map((s) => s.name)).size).toBe(10);
-    for (const scene of scenes) {
-      expect(scene.text).not.toMatch(/^SCENE:/);
-      expect(scene.text).toContain("No text, no logo.");
+  it("copie le socle au caractère près", () => {
+    expect(STYLE).toContain("Image 1 is the style master, not inspiration.");
+    expect(PALETTE_BLOCK).toContain("#6665A8");
+    expect(TECHNIQUE).toContain("never around the figures");
+    expect(EXCLUSIONS).toContain("no neon purple".replace("no ", ""));
+    expect(CAMERA).toContain("low angle only");
+    expect(CAMERA).toContain("no keystone");
+    expect(FINAL_LINE).toBe("No text, no logo.");
+  });
+
+  it("décrit trois acteurs dont le sujet reconstruit est identique", () => {
+    expect(ACTORS).toHaveLength(3);
+    for (const actor of ACTORS) {
+      expect(buildSubject(actor)).toBe(actor.subject);
     }
   });
 
-  it("garde le prompt maître et ses garde-fous", () => {
-    expect(masterPrompt).toContain("one single vanishing point");
-    expect(masterPrompt).toContain("30 percent");
-    expect(masterPrompt.endsWith("No text, no logo.")).toBe(true);
-    expect(negatives).toContain("no pastel wash");
-    expect(palette).toHaveLength(6);
-    expect(blocks).toHaveLength(7);
-    expect(variables).toHaveLength(7);
+  it("respecte l'ordre des dix blocs", () => {
+    const prompt = buildPrompt({
+      format: "4:5",
+      framing: "american",
+      subject: ACTORS[0]!.subject,
+      background: ACTORS[0]!.background,
+    });
+    const liste = blocs(prompt);
+    expect(liste).toHaveLength(10);
+    expect(liste[0]).toBe(STYLE);
+    expect(liste[1]!.startsWith("FORMAT: vertical 4:5")).toBe(true);
+    expect(liste[2]).toBe(PALETTE_BLOCK);
+    expect(liste[3]).toBe(TECHNIQUE);
+    expect(liste[4]).toBe(EXCLUSIONS);
+    expect(liste[5]).toBe(CAMERA);
+    expect(liste[6]!.startsWith("FRAMING: medium shot")).toBe(true);
+    expect(liste[7]!.startsWith("SUBJECT: ")).toBe(true);
+    expect(liste[8]!.startsWith("BACKGROUND: ")).toBe(true);
+    expect(liste[9]).toBe(FINAL_LINE);
+    expect(prompt.endsWith("No text, no logo.\n")).toBe(true);
+  });
+
+  it("sort les 60 combinaisons sans bloc vide ni virgule double", () => {
+    let total = 0;
+    for (const format of FORMATS) {
+      for (const framing of FRAMINGS) {
+        for (const actor of ACTORS) {
+          const prompt = buildPrompt({
+            format: format.key,
+            framing: framing.key,
+            subject: actor.subject,
+            background: actor.background,
+          });
+          total += 1;
+          expect(prompt).not.toMatch(/\n\n\n/);
+          expect(prompt).not.toMatch(/,\s*,/);
+          expect(prompt).not.toMatch(/[ \t]+,/);
+          expect(prompt).not.toMatch(/\n /);
+          expect(prompt).not.toMatch(/[\u2018\u2019\u201C\u201D\u2014]/);
+          expect(blocs(prompt)).toHaveLength(10);
+        }
+      }
+    }
+    expect(total).toBe(60);
+  });
+
+  it("ne change que la ligne FRAMING quand le cadrage change", () => {
+    const base = buildPrompt({
+      format: "4:5",
+      framing: "american",
+      subject: ACTORS[1]!.subject,
+      background: ACTORS[1]!.background,
+    });
+    for (const framing of FRAMINGS) {
+      if (framing.key === "american") continue;
+      const autre = buildPrompt({
+        format: "4:5",
+        framing: framing.key,
+        subject: ACTORS[1]!.subject,
+        background: ACTORS[1]!.background,
+      });
+      const a = blocs(base);
+      const b = blocs(autre);
+      const ecarts = a.map((ligne, index) => (ligne === b[index] ? null : index)).filter((i) => i !== null);
+      expect(ecarts).toEqual([6]);
+    }
+  });
+
+  it("ne change que la ligne FORMAT quand le format change", () => {
+    const base = buildPrompt({
+      format: "4:5",
+      framing: "close",
+      subject: ACTORS[2]!.subject,
+      background: ACTORS[2]!.background,
+    });
+    for (const format of FORMATS) {
+      if (format.key === "4:5") continue;
+      const autre = buildPrompt({
+        format: format.key,
+        framing: "close",
+        subject: ACTORS[2]!.subject,
+        background: ACTORS[2]!.background,
+      });
+      const a = blocs(base);
+      const b = blocs(autre);
+      const ecarts = a.map((ligne, index) => (ligne === b[index] ? null : index)).filter((i) => i !== null);
+      expect(ecarts).toEqual([1]);
+    }
+  });
+
+  it("supprime le champ vide avec sa virgule", () => {
+    expect(
+      buildSubject({
+        traits: "Nayanthara, hair in a low bun",
+        outfit: "",
+        posture: "pistol held low",
+      }),
+    ).toBe("Nayanthara, hair in a low bun, pistol held low.");
+    expect(buildSubject({ traits: "", outfit: " ", posture: "" })).toBe("");
+  });
+
+  it("avertit sur le format et sur le gros plan chargé", () => {
+    const calme = warningsFor({
+      format: "4:5",
+      framing: "american",
+      subject: ACTORS[0]!.subject,
+      background: ACTORS[0]!.background,
+    });
+    expect(calme).toHaveLength(0);
+
+    const charge = warningsFor({
+      format: "16:9",
+      framing: "close",
+      subject: ACTORS[0]!.subject,
+      background: ACTORS[0]!.background,
+    });
+    expect(charge.map((a) => a.id)).toEqual(["format", "close"]);
   });
 
   it("propose une FAQ unique, sans doublon avec le bloc En bref", () => {
