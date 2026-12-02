@@ -343,8 +343,8 @@ export function PromptsKeyArt() {
                   <img
                     src={actor.image}
                     alt={`Key art ${actor.nom} : ${actor.scene}.`}
-                    width={1600}
-                    height={900}
+                    width={904}
+                    height={1130}
                     loading={index === 0 ? "eager" : "lazy"}
                   />
                 </div>
@@ -477,63 +477,52 @@ export function PromptsKeyArt() {
             <p className={styles.sectionNum}>04 · La galerie</p>
             <h2 className={styles.sectionTitle}>La planche contact</h2>
             <p className={styles.sectionLead}>
-              Sept key arts, serrés comme des tirages sur une même planche. Cliquez sur un visuel
-              pour le télécharger en pleine résolution.
+              Sept key arts en 4:5, le format de la série. Cliquez sur un visuel pour le
+              télécharger en pleine résolution.
             </p>
           </div>
 
-          <div className={styles.sheet}>
-            <div className={styles.sheetGrid}>
-              {GALLERY.map((item, index) => (
-                <figure key={item.file} className={styles.sheetCard}>
-                  <a
-                    className={styles.sheetLink}
-                    href={`/assets/keyart/${item.file}.jpg`}
-                    download={`key-art-${item.file.replace("serie-", "")}.jpg`}
-                    aria-label={`Télécharger ${item.titre} en JPEG`}
-                  >
-                    <img
-                      src={`/assets/keyart/${item.file}.webp`}
-                      alt={`Key art ${item.titre}, ${item.meta}.`}
-                      width={1600}
-                      height={900}
-                      loading="lazy"
-                    />
-                    <span className={styles.sheetNum}>{String(index + 1).padStart(2, "0")}</span>
-                    <span className={styles.sheetDl} aria-hidden="true">
-                      ↓
-                    </span>
-                  </a>
-                  <figcaption className={styles.sheetCap}>
-                    <b>{item.titre}</b>
-                    <span>{item.meta}</span>
-                  </figcaption>
-                </figure>
-              ))}
-              <figure className={`${styles.sheetCard} ${styles.sheetCardCta}`}>
-                <a className={styles.sheetCta} href="#composeur">
-                  <span className={styles.sheetNum}>08</span>
-                  <span className={styles.sheetCtaText}>
-                    La huitième, c’est la vôtre
-                  </span>
-                  <span className={styles.sheetCtaArrow} aria-hidden="true">
-                    →
+          <div className={styles.lane}>
+            {GALLERY.map((item, index) => (
+              <figure key={item.file} className={styles.laneCard}>
+                <a
+                  className={styles.laneMedia}
+                  href={`/assets/keyart/${item.file}.jpg`}
+                  download={`key-art-${item.file.replace("serie-", "")}.jpg`}
+                  aria-label={`Télécharger ${item.titre} en JPEG`}
+                >
+                  <img
+                    src={`/assets/keyart/${item.file}.webp`}
+                    alt={`Key art ${item.titre}, ${item.meta}.`}
+                    width={904}
+                    height={1130}
+                    loading="lazy"
+                  />
+                  <span className={styles.laneNum}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.laneDl}>
+                    Télécharger <span aria-hidden="true">↓</span>
                   </span>
                 </a>
-                <figcaption className={styles.sheetCap}>
-                  <b>Votre visuel</b>
-                  <span>à composer</span>
+                <figcaption className={styles.laneCap}>
+                  <b>{item.titre}</b>
+                  <span>{item.meta}</span>
                 </figcaption>
               </figure>
-            </div>
+            ))}
           </div>
 
+          <a className={styles.laneCta} href="#composeur">
+            <span className={styles.laneCtaText}>La huitième, c’est la vôtre</span>
+            <span className={styles.laneCtaArrow} aria-hidden="true">
+              Composer le prompt →
+            </span>
+          </a>
+
           <p className={styles.galleryNote}>
-            Sept key arts, format 16:9, à télécharger d’un clic. Les prompts, eux, sortent en 4:5 :
-            c’est le format qui tient le mieux la référence. Téléchargement libre pour un usage
-            personnel : fond d’écran, maquette, référence de style. Pas de revente ni d’usage
-            commercial sans accord écrit. Les visuels sont un travail de fan art, sans lien avec
-            l’éditeur du jeu.
+            Sept key arts au format 4:5, à télécharger d’un clic : fond d’écran de téléphone,
+            maquette, référence de style. Téléchargement libre pour un usage personnel. Pas de
+            revente ni d’usage commercial sans accord écrit. Les visuels sont un travail de fan
+            art, sans lien avec l’éditeur du jeu.
           </p>
         </div>
       </section>
