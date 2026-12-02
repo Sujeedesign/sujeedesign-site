@@ -276,4 +276,19 @@ describe("modèle unique, référence, galerie", () => {
       expect((await stat(webp)).size).toBeGreaterThan(50000);
     }
   });
+
+  it("affiche la galerie en 16:9 avec les originaux, pas les crops 4:5", async () => {
+    const page = await readFile("components/pages/PromptsKeyArt.tsx", "utf8");
+    expect(page).toContain("wide-${slug}.jpg");
+    expect(page).toContain("/assets/keyart/wide-");
+    expect(page).not.toContain("/assets/keyart/serie-${slug}.jpg");
+    const css = await readFile("components/pages/PromptsKeyArt.module.css", "utf8");
+    const bloc = css.slice(css.indexOf(".wallCard {"));
+    expect(bloc.slice(0, 260)).toContain("aspect-ratio: 16 / 9");
+    expect(bloc.slice(0, 260)).toContain("border-radius: var(--r)");
+    for (const file of ["ajith","anupama","nayanthara","trishavijay","rajini","samantha","trisha"]) {
+      const jpg = join(process.cwd(), `public/assets/keyart/wide-${file}.jpg`);
+      expect((await stat(jpg)).size).toBeGreaterThan(60000);
+    }
+  });
 });
