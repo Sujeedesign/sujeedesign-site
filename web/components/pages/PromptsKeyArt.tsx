@@ -217,6 +217,9 @@ const GALLERY = [
   { file: "serie-anupama", titre: "Anupama Druv", meta: "avenue de Chennai" },
   { file: "serie-nayanthara", titre: "Nayanthara", meta: "rooftop" },
   { file: "serie-trishavijay", titre: "Trisha & Vijay", meta: "route côtière" },
+  { file: "serie-rajini", titre: "Rajinikanth", meta: "rue de Chennai" },
+  { file: "serie-samantha", titre: "Samantha", meta: "plage urbaine" },
+  { file: "serie-trisha", titre: "Trisha", meta: "station-service" },
 ];
 
 const HEX_LIST =
@@ -472,47 +475,65 @@ export function PromptsKeyArt() {
         <div className="wrap">
           <div className={styles.sectionHead}>
             <p className={styles.sectionNum}>04 · La galerie</p>
-            <h2 className={styles.sectionTitle}>Les key arts de la série</h2>
+            <h2 className={styles.sectionTitle}>La planche contact</h2>
             <p className={styles.sectionLead}>
-              Les visuels de la série, en pleine résolution. Pour un fond d’écran, une référence de
-              style, ou pour comparer deux compositions côte à côte.
+              Sept key arts, serrés comme des tirages sur une même planche. Cliquez sur un visuel
+              pour le télécharger en pleine résolution.
             </p>
           </div>
 
-          <div className={styles.galleryGrid}>
-            {GALLERY.map((item) => (
-              <figure key={item.file} className={styles.galleryCard}>
-                <a
-                  className={styles.galleryLink}
-                  href={`/assets/keyart/${item.file}.jpg`}
-                  download={`key-art-${item.file.replace("serie-", "")}.jpg`}
-                  aria-label={`Télécharger ${item.titre} en JPEG`}
-                >
-                  <img
-                    src={`/assets/keyart/${item.file}.webp`}
-                    alt={`Key art ${item.titre}, ${item.meta}.`}
-                    width={1600}
-                    height={900}
-                    loading="lazy"
-                  />
-                  <span className={styles.galleryDl}>
-                    Télécharger <span aria-hidden="true">↓</span>
+          <div className={styles.sheet}>
+            <div className={styles.sheetGrid}>
+              {GALLERY.map((item, index) => (
+                <figure key={item.file} className={styles.sheetCard}>
+                  <a
+                    className={styles.sheetLink}
+                    href={`/assets/keyart/${item.file}.jpg`}
+                    download={`key-art-${item.file.replace("serie-", "")}.jpg`}
+                    aria-label={`Télécharger ${item.titre} en JPEG`}
+                  >
+                    <img
+                      src={`/assets/keyart/${item.file}.webp`}
+                      alt={`Key art ${item.titre}, ${item.meta}.`}
+                      width={1600}
+                      height={900}
+                      loading="lazy"
+                    />
+                    <span className={styles.sheetNum}>{String(index + 1).padStart(2, "0")}</span>
+                    <span className={styles.sheetDl} aria-hidden="true">
+                      ↓
+                    </span>
+                  </a>
+                  <figcaption className={styles.sheetCap}>
+                    <b>{item.titre}</b>
+                    <span>{item.meta}</span>
+                  </figcaption>
+                </figure>
+              ))}
+              <figure className={`${styles.sheetCard} ${styles.sheetCardCta}`}>
+                <a className={styles.sheetCta} href="#composeur">
+                  <span className={styles.sheetNum}>08</span>
+                  <span className={styles.sheetCtaText}>
+                    La huitième, c’est la vôtre
+                  </span>
+                  <span className={styles.sheetCtaArrow} aria-hidden="true">
+                    →
                   </span>
                 </a>
-                <figcaption className={styles.galleryMeta}>
-                  <b>{item.titre}</b>
-                  <span>{item.meta} · fond d’écran 16:9</span>
+                <figcaption className={styles.sheetCap}>
+                  <b>Votre visuel</b>
+                  <span>à composer</span>
                 </figcaption>
               </figure>
-            ))}
+            </div>
           </div>
 
           <p className={styles.galleryNote}>
-            Les visuels sont des fonds d’écran 16:9, recadrés depuis un rendu 4:5 pour tenir sur un
-            écran. Les prompts, eux, sortent en 4:5 : c’est le format qui tient le mieux la référence.
-            Téléchargement libre pour un usage personnel : fond d’écran, maquette, référence de
-            style. Pas de revente ni d’usage commercial sans accord écrit. Les visuels sont un
-            travail de fan art, sans lien avec l’éditeur du jeu.
+            Sept key arts, format 16:9, à télécharger d’un clic. Les prompts, eux, sortent en 4:5 :
+            c’est le format qui tient le mieux la référence. Téléchargement libre pour un usage
+            personnel : fond d’écran, maquette, référence de style. Pas de revente ni d’usage
+            commercial sans accord écrit. Les visuels sont un travail de fan art, sans lien avec
+            l’éditeur du jeu.
           </p>
         </div>
       </section>

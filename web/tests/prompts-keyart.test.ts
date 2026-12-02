@@ -244,6 +244,15 @@ describe("modèle unique, référence, galerie", () => {
     expect(avec.split("\n\n").length).toBe(sans.split("\n\n").length);
   });
 
+  it("n’affiche plus les dimensions des visuels", async () => {
+    const page = await readFile(
+      join(process.cwd(), "components/pages/PromptsKeyArt.tsx"),
+      "utf8",
+    );
+    expect(page).not.toContain("2008 × 1130");
+    expect(page).not.toContain("JPG 2008");
+  });
+
   it("sert la référence téléchargeable de la série", async () => {
     const chemin = join(process.cwd(), "public/assets/keyart/reference.jpg");
     const { size } = await stat(chemin);
@@ -251,7 +260,15 @@ describe("modèle unique, référence, galerie", () => {
   });
 
   it("livre les quatre key arts de la galerie", async () => {
-    const files = ["serie-ajith", "serie-anupama", "serie-nayanthara", "serie-trishavijay"];
+    const files = [
+      "serie-ajith",
+      "serie-anupama",
+      "serie-nayanthara",
+      "serie-trishavijay",
+      "serie-rajini",
+      "serie-samantha",
+      "serie-trisha",
+    ];
     for (const file of files) {
       const jpg = join(process.cwd(), `public/assets/keyart/${file}.jpg`);
       const webp = join(process.cwd(), `public/assets/keyart/${file}.webp`);
