@@ -20,7 +20,7 @@ import styles from "./PromptsKeyArt.module.css";
 export const pageMeta = {
   title: "Composeur de prompt key art façon GTA VI",
   description:
-    "Trois prompts complets prêts à copier, puis un composeur pour changer d’acteur, de cadrage et de format sans casser le style de la série.",
+    "Quatre prompts complets prêts à copier, puis un composeur pour changer d’acteur, de cadrage et de format sans casser le style de la série.",
 };
 
 export const aeo = {
@@ -197,7 +197,7 @@ const METHODE = [
     num: "02",
     titre: "Partir d’un prompt de la série",
     texte:
-      "Copiez l’un des trois prompts complets, générez, comparez. Vous obtenez une base tenue avant de personnaliser quoi que ce soit.",
+      "Copiez l’un des quatre prompts complets, générez, comparez. Vous obtenez une base tenue avant de personnaliser quoi que ce soit.",
   },
   {
     num: "03",
@@ -214,11 +214,10 @@ const METHODE = [
 ];
 
 const GALLERY = [
-  { file: "plan-large", titre: "Plan large", meta: "caméra 8 m" },
-  { file: "plan-americain", titre: "Plan américain", meta: "caméra 4 m" },
-  { file: "plan-taille", titre: "Plan taille", meta: "caméra 3 m" },
-  { file: "gros-plan", titre: "Gros plan", meta: "caméra 1,5 m" },
-  { file: "plan-pied", titre: "Plan pied", meta: "caméra 6 m" },
+  { file: "serie-ajith", titre: "Ajith Kumar", meta: "voie des stands" },
+  { file: "serie-anupama", titre: "Anupama Druv", meta: "avenue de Mumbai" },
+  { file: "serie-nayanthara", titre: "Nayanthara", meta: "rooftop" },
+  { file: "serie-trishavijay", titre: "Trisha & Vijay", meta: "route côtière" },
 ];
 
 const HEX_LIST =
@@ -259,7 +258,7 @@ export function PromptsKeyArt() {
                 Une affiche façon <span>GTA VI</span>, et son prompt, en trois clics.
               </h1>
               <p className={styles.heroLead}>
-                Trois prompts complets sont prêts à copier, réglés pour {IMAGE_MODEL} et pour lui
+                Quatre prompts complets sont prêts à copier, réglés pour {IMAGE_MODEL} et pour lui
                 seul. Une image de référence reste obligatoire : c’est elle que le socle
                 échantillonne.
               </p>
@@ -272,12 +271,6 @@ export function PromptsKeyArt() {
                 </a>
               </div>
             </div>
-
-            <div
-              className={styles.heroMedia}
-              role="img"
-              aria-label="Key art de la série : un duo masqué avance devant une station-service, heure bleue à Chennai."
-            />
           </div>
         </div>
         <p className={styles.heroCredit}>Key art de la série · Chennai, heure bleue</p>
@@ -306,7 +299,7 @@ export function PromptsKeyArt() {
                 <div className={styles.ruleDlRow}>
                   <img
                     className={styles.ruleThumb}
-                    src="/assets/keyart/hero-reference.webp"
+                    src="/assets/keyart/reference.jpg"
                     alt="Aperçu de la référence : duo masqué devant une station-service, heure bleue."
                     width={160}
                     height={160}
@@ -314,11 +307,11 @@ export function PromptsKeyArt() {
                   />
                   <a
                     className={styles.ruleDl}
-                    href="/assets/keyart/hero-reference.jpg"
+                    href="/assets/keyart/reference.jpg"
                     download="key-art-reference.jpg"
                   >
                     Télécharger la référence
-                    <span>JPG 1280 × 1280</span>
+                    <span>JPG 2560 × 2560</span>
                   </a>
                 </div>
               </div>
@@ -331,10 +324,10 @@ export function PromptsKeyArt() {
         <div className="wrap">
           <div className={styles.sectionHead}>
             <p className={styles.sectionNum}>01 · La série</p>
-            <h2 className={styles.sectionTitle}>Trois prompts complets, prêts à copier</h2>
+            <h2 className={styles.sectionTitle}>Quatre prompts complets, prêts à copier</h2>
             <p className={styles.sectionLead}>
-              Plan américain, format 4:5, une seule image de référence. Copiez le prompt, joignez
-              la planche, générez. Les trois sortent du même socle : c’est ce qui fait la série.
+              Plan américain, une seule image de référence. Copiez le prompt, joignez la référence,
+              générez. Les quatre sortent du même socle : c’est ce qui fait la série.
             </p>
           </div>
 
@@ -342,12 +335,12 @@ export function PromptsKeyArt() {
             {serie.map(({ actor, prompt }, index) => (
               <article key={actor.id} className={styles.serieCard}>
                 <div className={styles.serieThumb}>
-                  <KeyArtPlate
-                    actor={actor}
-                    framing={DEFAULT_FRAMING}
-                    format={DEFAULT_FORMAT}
-                    label={`Aperçu de composition : ${actor.nom}, plan américain.`}
-                    idPrefix={`serie-${actor.id}`}
+                  <img
+                    src={actor.image}
+                    alt={`Key art ${actor.nom} : ${actor.scene}.`}
+                    width={1600}
+                    height={900}
+                    loading={index === 0 ? "eager" : "lazy"}
                   />
                 </div>
                 <div className={styles.serieBody}>
@@ -370,7 +363,7 @@ export function PromptsKeyArt() {
           </div>
 
           <p className={styles.serieNote}>
-            Ces trois prompts sont en plan américain et en 4:5. Pour un autre cadrage ou un autre
+            Ces quatre prompts sont en plan américain et en 4:5. Pour un autre cadrage ou un autre
             format, passez par le composeur : il réécrit uniquement la ligne concernée.
           </p>
         </div>
@@ -516,11 +509,10 @@ export function PromptsKeyArt() {
         <div className="wrap">
           <div className={styles.sectionHead}>
             <p className={styles.sectionNum}>05 · La galerie</p>
-            <h2 className={styles.sectionTitle}>Les planches, en grand, à télécharger</h2>
+            <h2 className={styles.sectionTitle}>Les quatre key arts, en 2008 × 1130</h2>
             <p className={styles.sectionLead}>
-              Chaque cadrage existe en PNG, 1024 × 1280. Prenez-les comme fond d’écran, comme
-              référence de style pour votre propre série, ou pour comparer deux compositions côte
-              à côte.
+              Les visuels de la série, en pleine résolution. Pour un fond d’écran, une référence de
+              style, ou pour comparer deux compositions côte à côte.
             </p>
           </div>
 
@@ -529,15 +521,15 @@ export function PromptsKeyArt() {
               <figure key={item.file} className={styles.galleryCard}>
                 <a
                   className={styles.galleryLink}
-                  href={`/assets/keyart/${item.file}.png`}
-                  download={`key-art-${item.file}.png`}
-                  aria-label={`Télécharger ${item.titre}, PNG 1024 par 1280`}
+                  href={`/assets/keyart/${item.file}.jpg`}
+                  download={`key-art-${item.file.replace("serie-", "")}.jpg`}
+                  aria-label={`Télécharger ${item.titre}, JPEG 2008 par 1130`}
                 >
                   <img
-                    src={`/assets/keyart/${item.file}.png`}
-                    alt={`${item.titre} de la série key art, silhouette en contre-plongée.`}
-                    width={1024}
-                    height={1280}
+                    src={`/assets/keyart/${item.file}.webp`}
+                    alt={`Key art ${item.titre}, ${item.meta}.`}
+                    width={1600}
+                    height={900}
                     loading="lazy"
                   />
                   <span className={styles.galleryDl}>
@@ -546,20 +538,10 @@ export function PromptsKeyArt() {
                 </a>
                 <figcaption className={styles.galleryMeta}>
                   <b>{item.titre}</b>
-                  <span>{item.meta} · PNG 1024 × 1280</span>
+                  <span>{item.meta} · JPG 2008 × 1130</span>
                 </figcaption>
               </figure>
             ))}
-            <a className={styles.galleryCta} href="#composeur">
-              <span className={styles.galleryCtaNum}>06</span>
-              <span className={styles.galleryCtaText}>
-                <b>La sixième planche, c’est la vôtre.</b>
-                <span>Passez au composeur, choisissez le cadrage et repartez avec le prompt.</span>
-              </span>
-              <span className={styles.galleryCtaArrow} aria-hidden="true">
-                ↓
-              </span>
-            </a>
           </div>
 
           <p className={styles.galleryNote}>

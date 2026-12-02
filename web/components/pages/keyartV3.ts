@@ -163,54 +163,73 @@ export type Actor = {
   subject: string;
   accent: string;
   silhouette: "driver" | "rickshaw" | "gown" | "neutral";
+  /** Key art final de la série, servi par la page. */
+  image: string;
 };
 
 export const ACTORS: Actor[] = [
   {
     id: "ajith",
     nom: "Ajith Kumar",
-    role: "Pilote, écurie Ajith Kumar Racing",
-    scene: "Porsche 911 GT3 Cup, pit straight au crépuscule",
-    traits: "Ajith Kumar, short silver-grey hair, trimmed grey beard",
+    role: "Pilote, voie des stands",
+    scene: "Pit lane au crépuscule, GT blanche à livrée rouge et jaune",
+    traits: "Ajith Kumar, short silver-grey hair swept back, trimmed grey beard and moustache",
     outfit:
-      "white team race suit with red collar and red-and-yellow chevrons down the legs",
-    posture: "white helmet under one arm, standing still",
+      "white race suit with a red collar, red cuffs and red-and-yellow chevrons down the legs",
+    posture:
+      "white helmet with a mirrored visor held under one arm, left hand on his hip, chin slightly raised, standing still",
     background:
-      "His Porsche 911 GT3 Cup on the pit straight at dusk, angular red, white and yellow livery, tall rear wing, pit wall and empty grandstand flattened to silhouettes, wet asphalt carrying the sky.",
-    subject:
-      "Ajith Kumar, short silver-grey hair, trimmed grey beard, white team race suit with red collar and red-and-yellow chevrons down the legs, white helmet under one arm, standing still.",
+      "The pit lane of a modern circuit at dusk, grey garage doors and a glass balcony on the left, a low white GT car with red and yellow livery and a tall rear wing behind him, empty grandstands and light towers flattened to silhouettes, asphalt carrying the sky.",
+    subject: "Ajith Kumar, short silver-grey hair swept back, trimmed grey beard and moustache, white race suit with a red collar, red cuffs and red-and-yellow chevrons down the legs, white helmet with a mirrored visor held under one arm, left hand on his hip, chin slightly raised, standing still.",
     accent: "#E09FC0",
     silhouette: "driver",
+    image: "/assets/keyart/serie-ajith.webp",
   },
   {
-    id: "rajini",
-    nom: "Rajinikanth",
-    role: "Chauffeur de tuk-tuk",
-    scene: "Auto-rickshaw, rue mouillée de Chennai",
-    traits: "Rajinikanth, silver-grey hair swept back, thick moustache",
-    outfit: "pale khaki shirt with rolled sleeves, dark cotton lungi, towel over one shoulder",
-    posture: "AK47 held low along his thigh, muzzle down, standing still",
+    id: "anupama",
+    nom: "Anupama Druv",
+    role: "Duo masqué, Mumbai",
+    scene: "Avenue au crépuscule, gare CST et phare en fond",
+    traits: "Anupama Druv, long voluminous brown curls, beside a man with short brown hair",
+    outfit: "her fitted white crop tee, frayed light denim shorts and a red paisley bandana over the lower face, his oversized grey-blue tee printed with a temple, beige trousers and a dark navy bandana pulled over his nose",
+    posture: "the two walking straight at the lens, her black pistol held low along her thigh, his hands on his bandana",
     background:
-      "A green-and-yellow auto-rickshaw behind him, door open, meter lamp lit, wet Chennai street, palms, power lines and a tea stall flattened to silhouettes.",
-    subject:
-      "Rajinikanth, silver-grey hair swept back, thick moustache, pale khaki shirt with rolled sleeves, dark cotton lungi, towel over one shoulder, AK47 held low along his thigh, muzzle down, standing still.",
-    accent: "#7F73B3",
-    silhouette: "rickshaw",
+      "A wide Mumbai avenue at dusk, gothic railway terminus with its clock tower on the left, blue buses, yellow-and-black taxis and auto-rickshaws flattened to silhouettes, palms and street lamps, a red-and-white lighthouse and a busy beach on the right, a contrail across a magenta sky.",
+    subject: "Anupama Druv, long voluminous brown curls, beside a man with short brown hair, her fitted white crop tee, frayed light denim shorts and a red paisley bandana over the lower face, his oversized grey-blue tee printed with a temple, beige trousers and a dark navy bandana pulled over his nose, the two walking straight at the lens, her black pistol held low along her thigh, his hands on his bandana.",
+    accent: "#735270",
+    silhouette: "neutral",
+    image: "/assets/keyart/serie-anupama.webp",
   },
   {
     id: "nayanthara",
     nom: "Nayanthara",
     role: "Robe de soirée, pistolet",
-    scene: "Rooftop de Chennai, Ambassador portière ouverte",
-    traits: "Nayanthara, hair in a low bun, small red bindi",
-    outfit: "black satin evening gown with a high slit",
-    posture: "slim black pistol held low along her thigh, mid-step, gaze off-camera",
+    scene: "Rooftop fleuri, gopuram au loin",
+    traits: "Nayanthara, dark brown hair in a low loose ponytail, small bindi, drop earrings",
+    outfit: "black satin evening gown with a draped cowl neck and a high slit",
+    posture:
+      "slim black pistol held low along her thigh, shoulders back, mid-step, gaze off-camera",
     background:
-      "A Chennai rooftop terrace at dusk, low parapet, the city and palms flattened to silhouettes below, a white Ambassador at the kerb with its door open, wet concrete carrying the sky.",
-    subject:
-      "Nayanthara, hair in a low bun, small red bindi, black satin evening gown with a high slit, slim black pistol held low along her thigh, mid-step, gaze off-camera.",
+      "A luxury rooftop terrace at dusk, white pillars and magenta bougainvillea cascading on the left, glass bay windows and a grey outdoor sofa, a south Indian gopuram tower rising over white houses and palms on the right, the city flattened to silhouettes.",
+    subject: "Nayanthara, dark brown hair in a low loose ponytail, small bindi, drop earrings, black satin evening gown with a draped cowl neck and a high slit, slim black pistol held low along her thigh, shoulders back, mid-step, gaze off-camera.",
     accent: "#E6DAD6",
     silhouette: "gown",
+    image: "/assets/keyart/serie-nayanthara.webp",
+  },
+  {
+    id: "trisha",
+    nom: "Trisha & Vijay",
+    role: "Duo en sari, route côtière",
+    scene: "Route mouillée, Ambassador portière ouverte",
+    traits: "Trisha, fine features, bindi, wavy brown hair in the wind, beside Vijay in black sunglasses",
+    outfit: "her magenta sari with a gold border and a black cropped blouse, gold jewellery, his open-collar black shirt and beige chinos",
+    posture: "the two striding at the lens, her black pistol held low in her right hand, her left hand lifting the sari, his shoulders forward",
+    background:
+      "A wet coastal road at sunset, a white Ambassador with its rear door wide open behind them, a brutalist apartment block and power lines on the left, the ocean, a red-and-white lighthouse on a rocky jetty and palms on the right, sun on the horizon, puddles carrying the sky.",
+    subject: "Trisha, fine features, bindi, wavy brown hair in the wind, beside Vijay in black sunglasses, her magenta sari with a gold border and a black cropped blouse, gold jewellery, his open-collar black shirt and beige chinos, the two striding at the lens, her black pistol held low in her right hand, her left hand lifting the sari, his shoulders forward.",
+    accent: "#E09FC0",
+    silhouette: "neutral",
+    image: "/assets/keyart/serie-trishavijay.webp",
   },
 ];
 
@@ -228,6 +247,7 @@ export const emptyCustomActor = (): Actor => ({
   subject: "",
   accent: "#E09FC0",
   silhouette: "driver",
+  image: "",
 });
 
 /** Nettoie un fragment : pas d'espace avant virgule, pas de virgule orpheline. */

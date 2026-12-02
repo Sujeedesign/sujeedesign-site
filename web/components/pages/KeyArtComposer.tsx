@@ -274,7 +274,7 @@ export function KeyArtComposer() {
             </p>
             <a
               className={styles.stepDl}
-              href="/assets/keyart/hero-reference.jpg"
+              href="/assets/keyart/reference.jpg"
               download="key-art-reference.jpg"
             >
               Télécharger la référence de la série

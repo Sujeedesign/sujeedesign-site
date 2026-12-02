@@ -37,8 +37,8 @@ describe("page composeur key art", () => {
     expect(FINAL_LINE).toBe("No text, no logo.");
   });
 
-  it("décrit trois acteurs dont le sujet reconstruit est identique", () => {
-    expect(ACTORS).toHaveLength(3);
+  it("décrit quatre acteurs dont le sujet reconstruit est identique", () => {
+    expect(ACTORS).toHaveLength(4);
     for (const actor of ACTORS) {
       expect(buildSubject(actor)).toBe(actor.subject);
     }
@@ -66,7 +66,7 @@ describe("page composeur key art", () => {
     expect(prompt.endsWith("No text, no logo.\n")).toBe(true);
   });
 
-  it("sort les 60 combinaisons sans bloc vide ni virgule double", () => {
+  it("sort les 80 combinaisons sans bloc vide ni virgule double", () => {
     let total = 0;
     for (const format of FORMATS) {
       for (const framing of FRAMINGS) {
@@ -87,7 +87,7 @@ describe("page composeur key art", () => {
         }
       }
     }
-    expect(total).toBe(60);
+    expect(total).toBe(80);
   });
 
   it("ne change que la ligne FRAMING quand le cadrage change", () => {
@@ -193,17 +193,18 @@ describe("modèle unique, référence, galerie", () => {
   });
 
   it("sert la référence téléchargeable de la série", async () => {
-    const chemin = join(process.cwd(), "public/assets/keyart/hero-reference.jpg");
+    const chemin = join(process.cwd(), "public/assets/keyart/reference.jpg");
     const { size } = await stat(chemin);
     expect(size).toBeGreaterThan(150000);
   });
 
-  it("livre les cinq planches de la galerie en PNG", async () => {
-    const files = ["plan-large", "plan-americain", "plan-taille", "gros-plan", "plan-pied"];
+  it("livre les quatre key arts de la galerie", async () => {
+    const files = ["serie-ajith", "serie-anupama", "serie-nayanthara", "serie-trishavijay"];
     for (const file of files) {
-      const chemin = join(process.cwd(), `public/assets/keyart/${file}.png`);
-      const { size } = await stat(chemin);
-      expect(size).toBeGreaterThan(20000);
+      const jpg = join(process.cwd(), `public/assets/keyart/${file}.jpg`);
+      const webp = join(process.cwd(), `public/assets/keyart/${file}.webp`);
+      expect((await stat(jpg)).size).toBeGreaterThan(150000);
+      expect((await stat(webp)).size).toBeGreaterThan(50000);
     }
   });
 });
