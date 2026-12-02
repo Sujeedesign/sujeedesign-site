@@ -272,6 +272,13 @@ export function KeyArtComposer() {
               Sans cette image, le socle n’a rien à échantillonner : la palette, le grain et la
               lumière partent à la dérive.
             </p>
+            <a
+              className={styles.stepDl}
+              href="/assets/keyart/hero-reference.jpg"
+              download="key-art-reference.jpg"
+            >
+              Télécharger la référence de la série
+            </a>
           </fieldset>
 
           <fieldset className={styles.step}>

@@ -192,6 +192,12 @@ describe("modèle unique, référence, galerie", () => {
     expect(page).toContain('id="galerie"');
   });
 
+  it("sert la référence téléchargeable de la série", async () => {
+    const chemin = join(process.cwd(), "public/assets/keyart/hero-reference.jpg");
+    const { size } = await stat(chemin);
+    expect(size).toBeGreaterThan(150000);
+  });
+
   it("livre les cinq planches de la galerie en PNG", async () => {
     const files = ["plan-large", "plan-americain", "plan-taille", "gros-plan", "plan-pied"];
     for (const file of files) {

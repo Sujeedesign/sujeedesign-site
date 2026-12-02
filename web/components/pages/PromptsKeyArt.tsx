@@ -242,6 +242,15 @@ export function PromptsKeyArt() {
         <div className="wrap">
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
+              <div className={styles.modelBadge}>
+                <span className={styles.modelMark} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                    <path d="M12 1.6l2.3 6.4 6.4 2.3-6.4 2.3L12 19l-2.3-6.4L3.3 10.3l6.4-2.3L12 1.6z" />
+                  </svg>
+                </span>
+                <span className={styles.modelName}>{IMAGE_MODEL}</span>
+                <span className={styles.modelTag}>modèle unique</span>
+              </div>
               <p className={styles.kicker}>
                 Ressources · Direction artistique
                 <span className={styles.kickerMore}> · Composeur {PROMPT_VERSION}</span>
@@ -262,26 +271,13 @@ export function PromptsKeyArt() {
                   Composer mon prompt
                 </a>
               </div>
-              <dl className={styles.heroStats}>
-                <div>
-                  <dt>Prompts prêts</dt>
-                  <dd>3</dd>
-                </div>
-                <div>
-                  <dt>Cadrages</dt>
-                  <dd>5</dd>
-                </div>
-                <div>
-                  <dt>Formats</dt>
-                  <dd>4</dd>
-                </div>
-                <div>
-                  <dt>Combinaisons</dt>
-                  <dd>60</dd>
-                </div>
-              </dl>
             </div>
 
+            <div
+              className={styles.heroMedia}
+              role="img"
+              aria-label="Key art de la série : un duo masqué avance devant une station-service, heure bleue à Chennai."
+            />
           </div>
         </div>
         <p className={styles.heroCredit}>Key art de la série · Chennai, heure bleue</p>
@@ -302,10 +298,29 @@ export function PromptsKeyArt() {
             </div>
             <div className={styles.rule}>
               <span className={styles.ruleNum}>02</span>
-              <div>
+              <div className={styles.ruleBody}>
                 <p className={styles.ruleTitle}>Une référence obligatoire</p>
-                <p className={styles.ruleText}>{REFERENCE_RULE} Sans elle, le prompt n’a rien à
-                  échantillonner.</p>
+                <p className={styles.ruleText}>
+                  {REFERENCE_RULE} Sans elle, le prompt n’a rien à échantillonner.
+                </p>
+                <div className={styles.ruleDlRow}>
+                  <img
+                    className={styles.ruleThumb}
+                    src="/assets/keyart/hero-reference.webp"
+                    alt="Aperçu de la référence : duo masqué devant une station-service, heure bleue."
+                    width={160}
+                    height={160}
+                    loading="lazy"
+                  />
+                  <a
+                    className={styles.ruleDl}
+                    href="/assets/keyart/hero-reference.jpg"
+                    download="key-art-reference.jpg"
+                  >
+                    Télécharger la référence
+                    <span>JPG 1280 × 1280</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
