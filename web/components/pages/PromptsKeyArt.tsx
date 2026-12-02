@@ -535,9 +535,7 @@ export function PromptsKeyArt() {
 
       <section className={styles.faqSection} id="faq">
         <div className="wrap">
-          <div className={styles.faqInner}>
-            <Faq items={faqItems} />
-          </div>
+          <Faq items={faqItems} />
         </div>
       </section>
 

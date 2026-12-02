@@ -1544,10 +1544,6 @@
   border-top: 1px solid var(--line);
 }
 
-.faqInner {
-  max-width: 960px;
-}
-
 .ctaCopy {
   display: grid;
   gap: 8px;
