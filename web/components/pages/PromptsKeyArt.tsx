@@ -2,7 +2,6 @@ import Link from "next/link";
 import Faq from "@/components/Faq";
 import { routes, serviceHref } from "@/lib/routes";
 import { KeyArtComposer } from "./KeyArtComposer";
-import { KeyArtPlate } from "./KeyArtPlate";
 import { PromptCopyButton } from "./PromptCopyButton";
 import {
   ACTORS,
@@ -20,7 +19,7 @@ import styles from "./PromptsKeyArt.module.css";
 export const pageMeta = {
   title: "Composeur de prompt key art façon GTA VI",
   description:
-    "Quatre prompts complets prêts à copier, puis un composeur pour changer d’acteur, de cadrage et de format sans casser le style de la série.",
+    "Quatre prompts complets prêts à copier, puis un composeur pour changer de sujet, de cadrage et de format sans casser le style de la série.",
 };
 
 export const aeo = {
@@ -58,7 +57,7 @@ export const faqItems = [
   {
     question: "Puis-je réutiliser ces prompts et ces visuels ?",
     answer:
-      "Les prompts sont libres : copiez-les, adaptez-les, changez d’acteur. La série est un travail de fan art, sans lien avec l’éditeur du jeu, et les personnes représentées ne cautionnent pas ce travail. Aucune reproduction commerciale sans accord écrit.",
+      "Les prompts sont libres : copiez-les, adaptez-les, changez de sujet. La série est un travail de fan art, sans lien avec l’éditeur du jeu, et les personnes représentées ne cautionnent pas ce travail. Aucune reproduction commerciale sans accord écrit.",
   },
 ];
 
@@ -203,7 +202,7 @@ const METHODE = [
     num: "03",
     titre: "Changer une variable",
     texte:
-      "Un cadrage, un format, un acteur. Une seule ligne à la fois : c’est la condition pour savoir ce qui a produit l’écart.",
+      "Un cadrage, un format, un sujet. Une seule ligne à la fois : c’est la condition pour savoir ce qui a produit l’écart.",
   },
   {
     num: "04",
@@ -224,7 +223,6 @@ const HEX_LIST =
   "periwinkle #6665A8, deep violet #524981, lavender #7F73B3, mauve #735270, dusty pink #E09FC0, cream #E6DAD6";
 
 export function PromptsKeyArt() {
-  const heros = ACTORS[0]!;
   const serie = ACTORS.map((actor) => ({
     actor,
     prompt: buildPrompt({
@@ -466,49 +464,10 @@ export function PromptsKeyArt() {
         </div>
       </section>
 
-      <section className={styles.framingSection} id="cadrages">
-        <div className="wrap">
-          <div className={styles.sectionHead}>
-            <p className={styles.sectionNum}>04 · Les cadrages</p>
-            <h2 className={styles.sectionTitle}>Un cadrage est une distance, pas une ambiance</h2>
-            <p className={styles.sectionLead}>
-              La caméra ne bouge jamais : contre-plongée, dix à quinze degrés, horizon bas,
-              verticales droites. Ce qui change, c’est la distance et la coupe.
-            </p>
-          </div>
-        </div>
-        <div className={styles.filmstrip}>
-          {FRAMINGS.map((item) => (
-            <figure key={item.key} className={styles.shot}>
-              <div className={styles.shotPlate}>
-                <KeyArtPlate
-                  actor={heros}
-                  framing={item.key}
-                  format={DEFAULT_FORMAT}
-                  label={`Cadrage ${item.label}, planche d’exemple.`}
-                  idPrefix={`shot-${item.key}`}
-                />
-              </div>
-              <figcaption>
-                <span className={styles.shotName}>{item.label}</span>
-                <span className={styles.shotMeta}>caméra {item.distance}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <div className="wrap">
-          <p className={styles.filmstripNote}>
-            Le format de la série reste le 4:5. En 2:3, 16:9 ou 9:16, la composition se recompose
-            et le transfert de style baisse : le composeur le signale à chaque changement. Ces
-            cinq planches se téléchargent en grand dans <a href="#galerie">la galerie</a>.
-          </p>
-        </div>
-      </section>
-
       <section className={styles.gallerySection} id="galerie">
         <div className="wrap">
           <div className={styles.sectionHead}>
-            <p className={styles.sectionNum}>05 · La galerie</p>
+            <p className={styles.sectionNum}>04 · La galerie</p>
             <h2 className={styles.sectionTitle}>Les quatre key arts, en 2008 × 1130</h2>
             <p className={styles.sectionLead}>
               Les visuels de la série, en pleine résolution. Pour un fond d’écran, une référence de
@@ -555,7 +514,7 @@ export function PromptsKeyArt() {
       <section className={styles.trapsSection} id="pieges">
         <div className="wrap">
           <div className={styles.sectionHead}>
-            <p className={styles.sectionNum}>06 · Les pièges</p>
+            <p className={styles.sectionNum}>05 · Les pièges</p>
             <h2 className={styles.sectionTitle}>Huit symptômes, huit correctifs</h2>
             <p className={styles.sectionLead}>
               Ils reviennent tous au même point : demander une ambiance au lieu de décrire une
@@ -580,7 +539,7 @@ export function PromptsKeyArt() {
       <section className={styles.methodSection} id="methode">
         <div className="wrap">
           <div className={styles.methodHead}>
-            <p className={styles.sectionNumDark}>07 · La méthode</p>
+            <p className={styles.sectionNumDark}>06 · La méthode</p>
             <h2 className={styles.sectionTitleDark}>Quatre gestes, dans cet ordre</h2>
           </div>
           <ol className={styles.methodGrid}>

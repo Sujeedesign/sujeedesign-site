@@ -237,22 +237,6 @@ export const ACTORS: Actor[] = [
   },
 ];
 
-export const CUSTOM_ID = "custom";
-
-export const emptyCustomActor = (): Actor => ({
-  id: CUSTOM_ID,
-  nom: "Votre acteur",
-  role: "Acteur personnalisé",
-  scene: "Décor à définir",
-  traits: "",
-  outfit: "",
-  posture: "",
-  background: "",
-  subject: "",
-  accent: "#E09FC0",
-  silhouette: "driver",
-  image: "",
-});
 
 /** Nettoie un fragment : pas d'espace avant virgule, pas de virgule orpheline. */
 function cleanFragment(value: string): string {
