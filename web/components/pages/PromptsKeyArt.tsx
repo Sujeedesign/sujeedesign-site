@@ -312,6 +312,10 @@ export function PromptsKeyArt() {
                     <span>JPG 2560 × 2560</span>
                   </a>
                 </div>
+                <p className={styles.ruleText}>
+                  Référence : key art officiel de GTA VI, Rockstar Games. Utilisée ici comme maître
+                  de style pour une étude, sans affiliation avec l’éditeur.
+                </p>
               </div>
             </div>
           </div>
@@ -505,9 +509,10 @@ export function PromptsKeyArt() {
 
           <p className={styles.galleryNote}>
             Les visuels présentés ici sont des démonstrations en 16:9 ; les prompts, eux, sortent en
-            4:5. Téléchargement libre pour un usage personnel : fond d’écran, maquette, référence de
-            style. Pas de revente ni d’usage commercial sans accord écrit. Les visuels sont un
-            travail de fan art, sans lien avec l’éditeur du jeu.
+            4:5. Ils ont été produits avec la version précédente du socle et seront régénérés avec la
+            technique peinte. Téléchargement libre pour un usage personnel : fond d’écran, maquette,
+            référence de style. Pas de revente ni d’usage commercial sans accord écrit. Les visuels
+            sont un travail de fan art, sans lien avec l’éditeur du jeu.
           </p>
         </div>
       </section>
