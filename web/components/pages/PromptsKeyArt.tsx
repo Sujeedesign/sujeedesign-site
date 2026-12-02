@@ -239,12 +239,12 @@ export function PromptsKeyArt() {
   return (
     <>
       <header className={styles.hero}>
-        <div className={styles.heroGlow} aria-hidden="true" />
         <div className="wrap">
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <p className={styles.kicker}>
-                Ressources · Direction artistique · Composeur {PROMPT_VERSION}
+                Ressources · Direction artistique
+                <span className={styles.kickerMore}> · Composeur {PROMPT_VERSION}</span>
               </p>
               <h1 className={styles.heroTitle}>
                 Une affiche façon <span>GTA VI</span>, et son prompt, en trois clics.
@@ -282,31 +282,9 @@ export function PromptsKeyArt() {
               </dl>
             </div>
 
-            <div className={styles.heroVisual}>
-              <div className={styles.heroPlate}>
-                <KeyArtPlate
-                  actor={heros}
-                  framing={DEFAULT_FRAMING}
-                  format={DEFAULT_FORMAT}
-                  label="Aperçu de composition : Ajith Kumar, plan américain, format 4:5."
-                  idPrefix="hero"
-                />
-                <div className={styles.heroPlateTop}>
-                  <span>Planche 01</span>
-                  <span>4:5</span>
-                </div>
-                <div className={styles.heroPlateBottom}>
-                  <span className={styles.heroPlateName}>Ajith Kumar</span>
-                  <span className={styles.heroPlateRole}>Pilote · plan américain</span>
-                </div>
-              </div>
-              <p className={styles.heroCaption}>
-                Aperçu de composition généré par la page. L’image finale est générée dans votre
-                modèle, avec la référence jointe.
-              </p>
-            </div>
           </div>
         </div>
+        <p className={styles.heroCredit}>Key art de la série · Chennai, heure bleue</p>
       </header>
 
       <section className={styles.rulesBand} aria-label="Conditions d’utilisation des prompts">
