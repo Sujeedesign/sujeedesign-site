@@ -31,7 +31,7 @@ type Draft = {
   background: string;
 };
 
-type Copied = "prompt" | "socle" | null;
+type Copied = "prompt" | null;
 
 function draftFrom(actor: Actor): Draft {
   return {
@@ -197,7 +197,6 @@ export function KeyArtComposer() {
   }
 
   const blocs = prompt.trimEnd().split("\n\n");
-  const socleTexte = LOCKED_BLOCKS.map((bloc) => bloc.text).join("\n\n");
 
   return (
     <div className={styles.shell}>
@@ -353,6 +352,18 @@ export function KeyArtComposer() {
               </div>
             </div>
           </details>
+
+          <div className={styles.legend}>
+            <p className={styles.legendTitle}>Ce qui est verrouillé</p>
+            <ul>
+              {LOCKED_BLOCKS.map((bloc) => (
+                <li key={bloc.key}>{bloc.label}</li>
+              ))}
+            </ul>
+            <p className={styles.legendFoot}>
+              Seuls le format, le cadrage, le sujet et l’arrière-plan changent.
+            </p>
+          </div>
         </div>
 
         <aside className={styles.preview} aria-label="Aperçu du prompt">
@@ -440,30 +451,11 @@ export function KeyArtComposer() {
             </ul>
           ) : null}
 
-          <details className={styles.socle}>
-            <summary>
-              <span aria-hidden="true">🔒</span> Voir le socle verrouillé
-              <span className={styles.socleMeta}>5 blocs, non modifiables</span>
-            </summary>
-            <div className={styles.socleBody}>
-              <p>
-                Ces cinq blocs sont identiques au caractère près d’un prompt à l’autre. C’est ce
-                qui fait tenir une série de dix visuels.
-              </p>
-              <button type="button" className={styles.linkBtn} onClick={() => copy(socleTexte, "socle")}>
-                {copied === "socle" ? "Socle copié" : "Copier le socle seul"}
-              </button>
-              {LOCKED_BLOCKS.map((bloc) => (
-                <div key={bloc.key} className={styles.socleBloc}>
-                  <p className={styles.socleLabel}>
-                    <span aria-hidden="true">🔒</span> {bloc.label}
-                  </p>
-                  <p className={styles.socleRole}>{bloc.role}</p>
-                  <pre>{bloc.text}</pre>
-                </div>
-              ))}
-            </div>
-          </details>
+          <p className={styles.socleLink}>
+            <span aria-hidden="true">🔒</span> Socle verrouillé : cinq blocs identiques d’un
+            prompt à l’autre.{" "}
+            <a href="#socle">Voir les dix blocs</a>
+          </p>
         </aside>
       </div>
     </div>
