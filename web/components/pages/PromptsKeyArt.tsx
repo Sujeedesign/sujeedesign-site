@@ -472,7 +472,7 @@ export function PromptsKeyArt() {
         <div className="wrap">
           <div className={styles.sectionHead}>
             <p className={styles.sectionNum}>04 · La galerie</p>
-            <h2 className={styles.sectionTitle}>Les quatre key arts, en 2008 × 1130</h2>
+            <h2 className={styles.sectionTitle}>Les key arts de la série</h2>
             <p className={styles.sectionLead}>
               Les visuels de la série, en pleine résolution. Pour un fond d’écran, une référence de
               style, ou pour comparer deux compositions côte à côte.
@@ -486,7 +486,7 @@ export function PromptsKeyArt() {
                   className={styles.galleryLink}
                   href={`/assets/keyart/${item.file}.jpg`}
                   download={`key-art-${item.file.replace("serie-", "")}.jpg`}
-                  aria-label={`Télécharger ${item.titre}, JPEG 2008 par 1130`}
+                  aria-label={`Télécharger ${item.titre} en JPEG`}
                 >
                   <img
                     src={`/assets/keyart/${item.file}.webp`}
@@ -501,7 +501,7 @@ export function PromptsKeyArt() {
                 </a>
                 <figcaption className={styles.galleryMeta}>
                   <b>{item.titre}</b>
-                  <span>{item.meta} · fond d’écran 16:9 · JPG 2008 × 1130</span>
+                  <span>{item.meta} · fond d’écran 16:9</span>
                 </figcaption>
               </figure>
             ))}
