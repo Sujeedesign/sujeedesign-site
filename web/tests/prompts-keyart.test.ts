@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
-import { aeo, faqItems, pageMeta } from "@/components/pages/PromptsKeyArt";
+import { CONTENT, DEFAULT_LANG, aeo, faqItems, pageMeta } from "@/components/pages/keyartContent";
 import {
   ACTORS,
   CAMERA,
@@ -224,8 +224,9 @@ describe("modèle unique, référence, galerie", () => {
       join(process.cwd(), "components/pages/PromptsKeyArt.tsx"),
       "utf8",
     );
-    expect(page).toContain("Un seul modèle");
-    expect(page).toContain("Une référence obligatoire");
+    expect(CONTENT.fr.rules.modelTitle).toContain("Un seul modèle");
+    expect(CONTENT.fr.rules.refTitle).toContain("Une référence obligatoire");
+    expect(CONTENT.en.rules.modelTitle).toContain("One model only");
     expect(page).toContain('id="galerie"');
   });
 
@@ -251,6 +252,11 @@ describe("modèle unique, référence, galerie", () => {
     );
     expect(page).not.toContain("2008 × 1130");
     expect(page).not.toContain("JPG 2008");
+    const content = await readFile(
+      join(process.cwd(), "components/pages/keyartContent.ts"),
+      "utf8",
+    );
+    expect(content).not.toContain("2008 × 1130");
   });
 
   it("sert la référence téléchargeable de la série", async () => {
@@ -290,5 +296,57 @@ describe("modèle unique, référence, galerie", () => {
       const jpg = join(process.cwd(), `public/assets/keyart/wide-${file}.jpg`);
       expect((await stat(jpg)).size).toBeGreaterThan(60000);
     }
+  });
+});
+
+describe("page bilingue", () => {
+  it("parle anglais par défaut", () => {
+    expect(DEFAULT_LANG).toBe("en");
+    expect(pageMeta.title).toBe(CONTENT.en.meta.title);
+    expect(aeo.question).toBe(CONTENT.en.aeo.question);
+    expect(faqItems[0]!.question).toBe(CONTENT.en.faq[0]!.question);
+  });
+
+  it("couvre exactement les mêmes clés en français et en anglais", () => {
+    const keys = (value: unknown, prefix = ""): string[] =>
+      value && typeof value === "object"
+        ? Object.entries(value as Record<string, unknown>).flatMap(([key, child]) =>
+            keys(child, `${prefix}${key}.`),
+          )
+        : [`${prefix}${value as string}`.replace(/=.+$/, "")];
+    const fr = Object.keys(CONTENT.fr as Record<string, unknown>);
+    const en = Object.keys(CONTENT.en as Record<string, unknown>);
+    expect(en).toEqual(fr);
+    expect(keys(CONTENT.en).length).toBe(keys(CONTENT.fr).length);
+    expect(CONTENT.fr.faq).toHaveLength(CONTENT.en.faq.length);
+    expect(CONTENT.fr.traps.items).toHaveLength(CONTENT.en.traps.items.length);
+    expect(CONTENT.fr.method.steps).toHaveLength(CONTENT.en.method.steps.length);
+  });
+
+  it("garde les prompts en anglais, quelle que soit la langue de l’interface", async () => {
+    const { buildPrompt } = await import("../components/pages/keyartV3");
+    const prompt = buildPrompt({
+      format: "4:5",
+      framing: "american",
+      subject: "Sarah Connor",
+      background: "gas station at dusk",
+    });
+    expect(prompt).toContain("No text, no logo.");
+    expect(prompt).not.toMatch(/[àâçéèêëîïôûùüÿœ]/i);
+    // Les libellés d'interface sont traduits, le prompt ne l'est jamais.
+    expect(CONTENT.fr.composer.framings.american.label).toBe("Plan américain");
+    expect(CONTENT.en.composer.framings.american.label).toBe("American shot");
+  });
+
+  it("expose un sélecteur à deux drapeaux, bascule au survol et au clic", async () => {
+    const switcher = await readFile("components/pages/KeyArtLang.tsx", "utf8");
+    expect(switcher).toContain("FlagFR");
+    expect(switcher).toContain("FlagEN");
+    expect(switcher).toContain("onMouseEnter");
+    expect(switcher).toContain("onClick");
+    expect(switcher).toContain('aria-label={c.sw[item]}');
+    const css = await readFile("components/pages/PromptsKeyArt.module.css", "utf8");
+    expect(css).toContain(".langSwitch {");
+    expect(css).toContain("position: fixed");
   });
 });

@@ -2079,3 +2079,123 @@
     justify-content: center;
   }
 }
+
+
+/* ---------------------------------------------------------------- langue */
+
+.langSwitch {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(10, 10, 11, 0.12);
+  box-shadow: 0 14px 34px rgba(10, 10, 11, 0.14);
+  backdrop-filter: blur(10px);
+  transform: translateY(-50%);
+}
+
+.langBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 44px;
+  padding: 4px 0 3px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  cursor: pointer;
+  opacity: 0.62;
+  filter: saturate(0.55);
+  transition: opacity 0.16s ease, filter 0.16s ease, background 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.langBtn svg {
+  display: block;
+  width: 34px;
+  height: 23px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.langCode {
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: var(--ink, #0a0a0b);
+  transition: color 0.16s ease;
+}
+
+.langBtn:hover {
+  opacity: 0.85;
+  filter: saturate(0.8);
+}
+
+.langBtnOn {
+  opacity: 1;
+  filter: none;
+  background: #0a0a0b;
+  box-shadow: 0 0 0 2px #c9340f;
+}
+
+.langBtnOn .langCode {
+  color: #fff;
+}
+
+.langBtn:focus-visible {
+  outline: 2px solid #0a0a0b;
+  outline-offset: 2px;
+  opacity: 1;
+  filter: none;
+}
+
+.langSpacer {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .langSwitch {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: calc(12px + var(--keyart-lang-lift, 0px) + env(safe-area-inset-bottom, 0px));
+    padding: 4px;
+    gap: 4px;
+    transform: translateX(-50%);
+    flex-direction: row;
+  }
+
+  .langBtn {
+    width: 38px;
+    padding: 3px 0 2px;
+  }
+
+  .langBtn svg {
+    width: 30px;
+    height: 20px;
+  }
+
+  .langCode {
+    font-size: 8px;
+  }
+
+  /* Le sélecteur est fixe : on réserve sa hauteur en fin de page. */
+  .langSpacer {
+    display: block;
+    height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .langBtn {
+    transition: none;
+  }
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { PromptsKeyArt, aeo, faqItems, pageMeta } from "@/components/pages/PromptsKeyArt";
+import { PromptsKeyArt } from "@/components/pages/PromptsKeyArt";
+import { aeo, faqItems, pageMeta } from "@/components/pages/keyartContent";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { pageMetadata } from "@/lib/page-metadata";

@@ -20,6 +20,7 @@ import {
   type FramingKey,
 } from "./keyartV3";
 import { KeyArtPlate } from "./KeyArtPlate";
+import { useKeyArtLang } from "./KeyArtLang";
 import styles from "./PromptsKeyArt.module.css";
 
 const STORAGE_KEY = "keyart-v4-sujet";
@@ -68,6 +69,7 @@ function FramingGlyph({ framing }: { framing: FramingKey }) {
 }
 
 export function KeyArtComposer() {
+  const { lang, c } = useKeyArtLang();
   const [framing, setFraming] = useState<FramingKey>(DEFAULT_FRAMING);
   const [format, setFormat] = useState<FormatKey>(DEFAULT_FORMAT);
   const [draft, setDraft] = useState<Draft>(DRAFT_VIDE);
@@ -155,9 +157,9 @@ export function KeyArtComposer() {
   const actor: Actor = useMemo(
     () => ({
       id: "sujet",
-      nom: nom || "Votre sujet",
-      role: draft.faceRef ? "Visage : @Image2" : "Sujet libre",
-      scene: draft.background ? draft.background.slice(0, 60) : "Décor à définir",
+      nom: nom || c.composer.emptyName,
+      role: draft.faceRef ? c.composer.roleFace : c.composer.roleFree,
+      scene: draft.background ? draft.background.slice(0, 60) : c.composer.emptyScene,
       traits: draft.traits,
       outfit: draft.outfit,
       posture: draft.posture,
@@ -167,7 +169,7 @@ export function KeyArtComposer() {
       silhouette: "neutral",
       image: "",
     }),
-    [nom, draft, subject],
+    [nom, draft, subject, c],
   );
 
   async function copy(text: string, kind: Copied) {
@@ -221,32 +223,31 @@ export function KeyArtComposer() {
           <fieldset className={styles.step}>
             <legend className={styles.stepHead}>
               <span className={styles.stepNum}>00</span>
-              <span className={styles.stepTitle}>La référence</span>
+              <span className={styles.stepTitle}>{c.composer.refStep}</span>
               <span className={styles.stepHint}>@Image1</span>
             </legend>
             <div className={styles.refRow}>
               <img
                 className={styles.refThumb}
                 src="/assets/keyart/reference.jpg"
-                alt="Référence de style de la série."
+                alt={c.composer.refAlt}
                 width={1200}
                 height={1200}
                 loading="lazy"
               />
               <div className={styles.refText}>
                 <p className={styles.refLead}>
-                  Joignez cette image en <b>@Image1</b>, dans la même conversation que le prompt.
+                  {c.composer.refLead.split("@Image1")[0]}
+                  <b>@Image1</b>
+                  {c.composer.refLead.split("@Image1")[1]}
                 </p>
-                <p className={styles.stepNote}>
-                  C’est elle que le socle échantillonne : palette, grain, lumière. Le prompt ne
-                  décrit que la scène.
-                </p>
+                <p className={styles.stepNote}>{c.composer.refNote}</p>
                 <a
                   className={styles.stepDl}
                   href="/assets/keyart/reference.jpg"
                   download="key-art-reference.jpg"
                 >
-                  Télécharger la référence
+                  {c.composer.refDl}
                 </a>
               </div>
             </div>
@@ -255,16 +256,16 @@ export function KeyArtComposer() {
           <fieldset className={styles.step}>
             <legend className={styles.stepHead}>
               <span className={styles.stepNum}>01</span>
-              <span className={styles.stepTitle}>Le sujet</span>
-              <span className={styles.stepHint}>un nom suffit</span>
+              <span className={styles.stepTitle}>{c.composer.subjectStep}</span>
+              <span className={styles.stepHint}>{c.composer.subjectHint}</span>
             </legend>
             <label className={styles.field}>
-              <span>Nom ou description du sujet</span>
+              <span>{c.composer.nameLabel}</span>
               <input
                 type="text"
                 value={draft.nom}
                 onChange={(event) => editDraft({ nom: event.target.value })}
-                placeholder="Ex. Ajith Kumar, ou votre prénom"
+                placeholder={c.composer.namePlaceholder}
               />
             </label>
 
@@ -275,18 +276,16 @@ export function KeyArtComposer() {
                 onChange={(event) => editDraft({ faceRef: event.target.checked })}
               />
               <span>
-                Ma photo de visage est jointe en <b>@Image2</b>. Le prompt demande de reprendre la
-                ressemblance.
+                {c.composer.faceCheck.split("@Image2")[0]}
+                <b>@Image2</b>
+                {c.composer.faceCheck.split("@Image2")[1]}
               </span>
             </label>
 
-            <p className={styles.stepNote}>
-              Laissez vide pour un personnage inventé. Les deux images restent dans la
-              conversation : rien à téléverser ici.
-            </p>
+            <p className={styles.stepNote}>{c.composer.faceNote}</p>
 
             <button type="button" className={styles.reset} onClick={resetDraft}>
-              Réinitialiser
+              {c.composer.reset}
             </button>
           </fieldset>
 
@@ -297,55 +296,55 @@ export function KeyArtComposer() {
           >
             <summary>
               <span className={styles.stepNum}>+</span>
-              <span className={styles.stepTitle}>Préciser le personnage</span>
-              <span className={styles.stepHint}>facultatif</span>
+              <span className={styles.stepTitle}>{c.composer.adjust}</span>
+              <span className={styles.stepHint}>{c.composer.adjustHint}</span>
             </summary>
             <div className={styles.adjustBody}>
               <label className={styles.field}>
-                <span>Traits du visage et des cheveux</span>
+                <span>{c.composer.traitsLabel}</span>
                 <input
                   type="text"
                   value={draft.traits}
                   onChange={(event) => editDraft({ traits: event.target.value })}
-                  placeholder="cheveux courts gris, barbe taillée"
+                  placeholder={c.composer.traitsPlaceholder}
                 />
               </label>
               <label className={styles.field}>
-                <span>Tenue</span>
+                <span>{c.composer.outfitLabel}</span>
                 <input
                   type="text"
                   value={draft.outfit}
                   onChange={(event) => editDraft({ outfit: event.target.value })}
-                  placeholder="white race suit with red collar"
+                  placeholder={c.composer.outfitPlaceholder}
                 />
               </label>
               <label className={styles.field}>
-                <span>Accessoire et posture</span>
+                <span>{c.composer.postureLabel}</span>
                 <input
                   type="text"
                   value={draft.posture}
                   onChange={(event) => editDraft({ posture: event.target.value })}
-                  placeholder="helmet under one arm, standing still"
+                  placeholder={c.composer.posturePlaceholder}
                 />
               </label>
               <label className={styles.field}>
-                <span>Arrière-plan</span>
+                <span>{c.composer.bgLabel}</span>
                 <textarea
                   rows={3}
                   value={draft.background}
                   onChange={(event) => editDraft({ background: event.target.value })}
-                  placeholder="pit lane au crépuscule, voiture derrière"
+                  placeholder={c.composer.bgPlaceholder}
                 />
               </label>
-              <p className={styles.adjustFoot}>Un champ vide disparaît avec sa virgule.</p>
+              <p className={styles.adjustFoot}>{c.composer.adjustFoot}</p>
             </div>
           </details>
 
           <fieldset className={styles.step}>
             <legend className={styles.stepHead}>
               <span className={styles.stepNum}>02</span>
-              <span className={styles.stepTitle}>Le cadrage</span>
-              <span className={styles.stepHint}>c’est la distance</span>
+              <span className={styles.stepTitle}>{c.composer.framingStep}</span>
+              <span className={styles.stepHint}>{c.composer.framingHint}</span>
             </legend>
             <div className={styles.framings}>
               {FRAMINGS.map((item) => (
@@ -357,21 +356,19 @@ export function KeyArtComposer() {
                   onClick={() => setFraming(item.key)}
                 >
                   <FramingGlyph framing={item.key} />
-                  <span className={styles.optionLabel}>{item.label}</span>
+                  <span className={styles.optionLabel}>{c.composer.framings[item.key].label}</span>
                   <span className={styles.optionMeta}>{item.distance}</span>
                 </button>
               ))}
             </div>
-            <p className={styles.stepNote}>
-              La caméra ne bouge pas : contre-plongée, dix à quinze degrés. Seule la distance change.
-            </p>
+            <p className={styles.stepNote}>{c.composer.framingNote}</p>
           </fieldset>
 
           <fieldset className={styles.step}>
             <legend className={styles.stepHead}>
               <span className={styles.stepNum}>03</span>
-              <span className={styles.stepTitle}>Le format</span>
-              <span className={styles.stepHint}>le prompt sort en 4:5</span>
+              <span className={styles.stepTitle}>{c.composer.formatStep}</span>
+              <span className={styles.stepHint}>{c.composer.formatHint}</span>
             </legend>
             <div className={styles.formats}>
               {FORMATS.map((item) => (
@@ -387,7 +384,7 @@ export function KeyArtComposer() {
                     style={{ aspectRatio: String(item.ratio) }}
                     aria-hidden="true"
                   />
-                  <span className={styles.optionLabel}>{item.label}</span>
+                  <span className={styles.optionLabel}>{c.composer.formats[item.key]}</span>
                 </button>
               ))}
             </div>
@@ -396,10 +393,10 @@ export function KeyArtComposer() {
           <div className={styles.promptCard}>
             <div className={styles.promptHead}>
               <div>
-                <p className={styles.promptKicker}>Prompt assemblé</p>
+                <p className={styles.promptKicker}>{c.composer.promptKicker}</p>
                 <p className={styles.promptCount}>
-                  {prompt.length.toLocaleString("fr-FR")} caractères · {IMAGE_MODEL} · socle
-                  verrouillé
+                  {prompt.length.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")}{" "}
+                  {c.composer.promptCount} · {IMAGE_MODEL} · {c.composer.promptLock}
                 </p>
               </div>
               <div className={styles.promptActions}>
@@ -409,7 +406,7 @@ export function KeyArtComposer() {
                   onClick={() => copy(prompt, "prompt")}
                   disabled={!hasSubject}
                 >
-                  {copied === "prompt" ? "Copié" : "Copier"}
+                  {copied === "prompt" ? c.composer.copied : c.composer.copy}
                 </button>
                 <button
                   type="button"
@@ -423,7 +420,7 @@ export function KeyArtComposer() {
             </div>
 
             {!hasSubject && (
-              <p className={styles.promptHint}>Commence par un nom ou une description.</p>
+              <p className={styles.promptHint}>{c.composer.hint}</p>
             )}
 
             <button
@@ -432,7 +429,7 @@ export function KeyArtComposer() {
               aria-expanded={promptOpen}
               onClick={() => setPromptOpen((open) => !open)}
             >
-              {promptOpen ? "Masquer le prompt" : "Voir le prompt"}
+              {promptOpen ? c.composer.hide : c.composer.show}
             </button>
 
             <pre className={`${styles.promptPre} ${promptOpen ? styles.promptOpen : ""}`}>
@@ -466,24 +463,22 @@ export function KeyArtComposer() {
           </ul>
 
           <p className={styles.socleLink}>
-            <span aria-hidden="true">🔒</span> Socle verrouillé : cinq blocs identiques d’un prompt
-            à l’autre. <a href="#socle">Voir les dix blocs</a>
+            <span aria-hidden="true">🔒</span> {c.composer.socleLink}{" "}
+            <a href="#socle">{c.composer.socleLinkCta}</a>
           </p>
 
           <div className={styles.legend}>
-            <p className={styles.legendTitle}>Ce qui est verrouillé</p>
+            <p className={styles.legendTitle}>{c.composer.legendTitle}</p>
             <ul>
               {LOCKED_BLOCKS.map((bloc) => (
                 <li key={bloc.key}>{bloc.label}</li>
               ))}
             </ul>
-            <p className={styles.legendFoot}>
-              Seuls le format, le cadrage, le sujet et l’arrière-plan changent.
-            </p>
+            <p className={styles.legendFoot}>{c.composer.legendFoot}</p>
           </div>
         </div>
 
-        <aside className={styles.preview} aria-label="Aperçu du prompt">
+        <aside className={styles.preview} aria-label={c.composer.previewAria}>
           <div
             className={styles.plate}
             style={
@@ -497,13 +492,13 @@ export function KeyArtComposer() {
               actor={actor}
               framing={framing}
               format={format}
-              label={`Aperçu de composition : ${actor.nom}, ${framingInfo.label}, format ${format}.`}
+              label={`${c.composer.plateLabel}: ${actor.nom}, ${c.composer.framings[framing].label}, ${format}.`}
               idPrefix="composer"
             />
             <div className={styles.plateTop}>
-              <span>Key art · aperçu</span>
+              <span>{c.composer.plateKicker}</span>
               <span>
-                {format} · {framingInfo.short}
+                {format} · {c.composer.framings[framing].short}
               </span>
             </div>
             <div className={styles.plateBottom}>
@@ -511,9 +506,7 @@ export function KeyArtComposer() {
               <span className={styles.plateRole}>{actor.role}</span>
             </div>
           </div>
-          <p className={styles.plateCaption}>
-            Aperçu de composition, pas l’image finale. Le prompt se lit dans la colonne de gauche.
-          </p>
+          <p className={styles.plateCaption}>{c.composer.plateNote}</p>
         </aside>
       </div>
     </div>

@@ -1,233 +1,63 @@
+"use client";
+
 import Link from "next/link";
 import Faq from "@/components/Faq";
 import { routes, serviceHref } from "@/lib/routes";
 import { KeyArtComposer } from "./KeyArtComposer";
+import { KeyArtLangProvider, KeyArtLangSwitch, useKeyArtLang } from "./KeyArtLang";
 import { PromptCopyButton } from "./PromptCopyButton";
+import { COMPOSER_VERSION, type Copy } from "./keyartContent";
 import {
   ACTORS,
   DEFAULT_FORMAT,
   DEFAULT_FRAMING,
-  FRAMINGS,
   IMAGE_MODEL,
   LOCKED_BLOCKS,
-  REFERENCE_RULE,
-  PROMPT_VERSION,
   buildPrompt,
 } from "./keyartV3";
 import styles from "./PromptsKeyArt.module.css";
 
-export const pageMeta = {
-  title: "Composeur de prompt key art façon GTA VI",
-  description:
-    "Quatre prompts complets prêts à copier, puis un composeur pour changer de sujet, de cadrage et de format sans casser le style de la série.",
-};
-
-export const aeo = {
-  question: "Comment écrire le prompt d’une affiche façon key art de jeu vidéo ?",
-  answer:
-    "On sépare ce qui définit le style de ce qui décrit la scène. Cinq blocs restent verrouillés : style master, palette en hexadécimaux, technique décrite en positif et en négatif, exclusions, caméra en contre-plongée. Quatre lignes seulement changent : format, cadrage, sujet, arrière-plan. Le prompt s’ouvre sur le style et se ferme sur « No text, no logo. », parce qu’un modèle lit le début et la fin et perd le milieu.",
-};
-
-export const faqItems = [
-  {
-    question: "Pourquoi les cinq blocs fixes ne sont-ils pas modifiables ?",
-    answer:
-      "Parce que c’est le socle qui fait tenir une série. Si la palette, la technique ou la caméra changent d’un visuel à l’autre, les dix affiches ne se ressemblent plus. Le composeur les affiche en lecture seule et ne laisse varier que le format, le cadrage, le sujet et l’arrière-plan.",
-  },
-  {
-    question: "Faut-il joindre une image de référence ?",
-    answer:
-      "Oui, et ce n’est pas optionnel. Le prompt commence par « @Image1 is the style master » : l’image jointe donne le grain, la lumière et la finition, le texte ne décrit que la scène. Sans elle, la palette et la technique n’ont rien à échantillonner et le rendu part à la dérive.",
-  },
-  {
-    question: "Pourquoi rester en 4:5 alors que d’autres formats existent ?",
-    answer:
-      "Le style a été réglé sur ce cadre. En 2:3, en 16:9 ou en 9:16, la composition se recompose et le transfert de style baisse. Les autres formats restent utiles pour une bannière ou une story, mais la série se génère en 4:5, puis se recadre.",
-  },
-  {
-    question: `Le prompt fonctionne-t-il avec un autre modèle que ${IMAGE_MODEL} ?`,
-    answer:
-      `Non. La série a été réglée sur ${IMAGE_MODEL} : c’est ce modèle qui rend les formes fermées, les dégradés propres et la palette sans dérive. Ailleurs, les blocs restent lisibles mais le rendu glisse vers le comic, la 3D ou le poster brillant. Si vous changez de modèle, attendez-vous à retoucher la technique et les exclusions.`,
-  },
-  {
-    question: "Que faire si le modèle écrit du texte sur la voiture ?",
-    answer:
-      "Ajoutez « no lettering anywhere, plain colour panels only » à la ligne BACKGROUND. La consigne finale « No text, no logo. » reste en place : elle ferme la lecture, elle ne remplace pas la précision du décor.",
-  },
-  {
-    question: "Puis-je réutiliser ces prompts et ces visuels ?",
-    answer:
-      "Les prompts sont libres : copiez-les, adaptez-les, changez de sujet. La série est un travail de fan art, sans lien avec l’éditeur du jeu, et les personnes représentées ne cautionnent pas ce travail. Aucune reproduction commerciale sans accord écrit.",
-  },
+const PALETTE: Array<[string, string]> = [
+  ["#6665A8", "periwinkle"],
+  ["#524981", "deep violet"],
+  ["#7F73B3", "lavender"],
+  ["#735270", "mauve"],
+  ["#E09FC0", "dusty pink"],
+  ["#E6DAD6", "cream"],
 ];
 
-const BLOCS: Array<{
-  ordre: string;
-  nom: string;
-  role: string;
-  casse: string;
-  locked: boolean;
-  finale?: boolean;
-}> = [
-  {
-    ordre: "01",
-    nom: "STYLE MASTER",
-    role: "Dit que l’image jointe est un maître de style, pas une inspiration.",
-    casse: "Poster glossy, matière inventée.",
-    locked: true,
-  },
-  {
-    ordre: "02",
-    nom: "FORMAT",
-    role: "Fixe le cadre et le pixel : vertical 4:5, 1024 × 1280.",
-    casse: "Recadrage après coup, style dilué.",
-    locked: false,
-  },
-  {
-    ordre: "03",
-    nom: "PALETTE",
-    role: "Six hex et une hiérarchie : deux teintes de fond, deux médianes, un clair, un accent.",
-    casse: "Rose bonbon, violet néon.",
-    locked: true,
-  },
-  {
-    ordre: "04",
-    nom: "TECHNIQUE",
-    role: "Décrit le rendu en positif et en négatif : formes fermées, dégradés maîtrisés, bord net sur la figure.",
-    casse: "Comic, 3D, photo.",
-    locked: true,
-  },
-  {
-    ordre: "05",
-    nom: "NO",
-    role: "Liste noire courte : contours, cel shading, peau plastique, fond flou.",
-    casse: "Contours noirs autour des silhouettes.",
-    locked: true,
-  },
-  {
-    ordre: "06",
-    nom: "CAMERA",
-    role: "Contre-plongée unique, dix à quinze degrés, verticales droites.",
-    casse: "Trapèze, horizon flottant.",
-    locked: true,
-  },
-  {
-    ordre: "07",
-    nom: "FRAMING",
-    role: "La distance et la coupe : plan large, américain, taille, gros plan, pied.",
-    casse: "Personnages plein cadre, effet poster.",
-    locked: false,
-  },
-  {
-    ordre: "08",
-    nom: "SUBJECT",
-    role: "Traits, tenue, accessoire tenu bas, un seul geste.",
-    casse: "Pose générique, visage lisse.",
-    locked: false,
-  },
-  {
-    ordre: "09",
-    nom: "BACKGROUND",
-    role: "Deux plans maximum, le reste en silhouettes, sol mouillé qui porte le ciel.",
-    casse: "Décor confus, figure noyée.",
-    locked: false,
-  },
-  {
-    ordre: "10",
-    nom: "No text, no logo.",
-    role: "Ferme la lecture sur la contrainte la plus dure à tenir.",
-    casse: "Texte inventé sur la voiture.",
-    locked: false,
-    finale: true,
-  },
+const HEX_LIST = PALETTE.map(([hex, nom]) => `${nom} ${hex}`).join(", ");
+
+/** Ordre verrouillé des dix blocs ; seuls les textes changent avec la langue. */
+const BLOCS: Array<{ ordre: keyof Copy["socle"]["blocs"]; nom: string; locked: boolean; finale?: boolean }> = [
+  { ordre: "01", nom: "STYLE MASTER", locked: true },
+  { ordre: "02", nom: "FORMAT", locked: false },
+  { ordre: "03", nom: "PALETTE", locked: true },
+  { ordre: "04", nom: "TECHNIQUE", locked: true },
+  { ordre: "05", nom: "NO", locked: true },
+  { ordre: "06", nom: "CAMERA", locked: true },
+  { ordre: "07", nom: "FRAMING", locked: false },
+  { ordre: "08", nom: "SUBJECT", locked: false },
+  { ordre: "09", nom: "BACKGROUND", locked: false },
+  { ordre: "10", nom: "No text, no logo.", locked: false, finale: true },
 ];
 
-const PIEGES = [
-  {
-    symptome: "Contours noirs, cel shading",
-    cause: "Le modèle lit « illustration » comme « comic »",
-    fix: "Renforcer « never around the figures »",
-  },
-  {
-    symptome: "Peau plastique, fondu brillant",
-    cause: "Le modèle glisse vers le rendu 3D ou l’aérographe",
-    fix: "Ajouter « matte skin, hard terminator line »",
-  },
-  {
-    symptome: "Rose bonbon, violet néon",
-    cause: "Dérive GTA Miami",
-    fix: "Les hex de PALETTE, jamais un nom de couleur seul",
-  },
-  {
-    symptome: "Texte inventé sur la voiture",
-    cause: "Le modèle meuble",
-    fix: "« no lettering anywhere, plain colour panels only »",
-  },
-  {
-    symptome: "Trapèze, verticales penchées",
-    cause: "Caméra mal contrainte",
-    fix: "« verticals stay vertical, no keystone »",
-  },
-  {
-    symptome: "Personnage plein cadre, effet poster",
-    cause: "Pas de cadrage",
-    fix: "La ligne FRAMING est obligatoire, jamais vide",
-  },
-  {
-    symptome: "Série incohérente",
-    cause: "Socle modifié entre deux prompts",
-    fix: "Socle verrouillé côté page, non éditable",
-  },
-  {
-    symptome: "Style perdu",
-    cause: "Format différent de la référence",
-    fix: "Rester en 4:5 pour la série",
-  },
+const GALLERY: Array<{ file: string; slug: keyof Copy["gallery"]["metas"]; titre: string }> = [
+  { file: "serie-ajith", slug: "ajith", titre: "Ajith Kumar" },
+  { file: "serie-anupama", slug: "anupama", titre: "Anupama Druv" },
+  { file: "serie-nayanthara", slug: "nayanthara", titre: "Nayanthara" },
+  { file: "serie-trishavijay", slug: "trishavijay", titre: "Trisha & Vijay" },
+  { file: "serie-rajini", slug: "rajini", titre: "Rajinikanth" },
+  { file: "serie-samantha", slug: "samantha", titre: "Samantha" },
+  { file: "serie-trisha", slug: "trisha", titre: "Trisha" },
 ];
 
-const METHODE = [
-  {
-    num: "01",
-    titre: "Joindre la référence",
-    texte:
-      "Une référence carrée 1:1, que le prompt recompose en 4:5. C’est elle qui donne le grain, la lumière et la finition. Le prompt ne la remplace pas, il la prolonge.",
-  },
-  {
-    num: "02",
-    titre: "Partir d’un prompt de la série",
-    texte:
-      "Copiez l’un des quatre prompts complets, générez, comparez. Vous obtenez une base tenue avant de personnaliser quoi que ce soit.",
-  },
-  {
-    num: "03",
-    titre: "Changer une variable",
-    texte:
-      "Un cadrage, un format, un sujet. Une seule ligne à la fois : c’est la condition pour savoir ce qui a produit l’écart.",
-  },
-  {
-    num: "04",
-    titre: "Décliner sans casser",
-    texte:
-      "Gardez le socle tel quel et ne remplacez que le sujet et l’arrière-plan. Dix visuels plus tard, la série tient toujours.",
-  },
-];
+function KeyArtPage() {
+  const { c } = useKeyArtLang();
 
-const GALLERY = [
-  { file: "serie-ajith", titre: "Ajith Kumar", meta: "voie des stands" },
-  { file: "serie-anupama", titre: "Anupama Druv", meta: "avenue de Chennai" },
-  { file: "serie-nayanthara", titre: "Nayanthara", meta: "rooftop" },
-  { file: "serie-trishavijay", titre: "Trisha & Vijay", meta: "route côtière" },
-  { file: "serie-rajini", titre: "Rajinikanth", meta: "rue de Chennai" },
-  { file: "serie-samantha", titre: "Samantha", meta: "plage urbaine" },
-  { file: "serie-trisha", titre: "Trisha", meta: "station-service" },
-];
-
-const HEX_LIST =
-  "periwinkle #6665A8, deep violet #524981, lavender #7F73B3, mauve #735270, dusty pink #E09FC0, cream #E6DAD6";
-
-export function PromptsKeyArt() {
   const serie = ACTORS.map((actor) => ({
     actor,
+    copy: c.serie.roles[actor.id as keyof Copy["serie"]["roles"]],
     prompt: buildPrompt({
       format: DEFAULT_FORMAT,
       framing: DEFAULT_FRAMING,
@@ -238,6 +68,8 @@ export function PromptsKeyArt() {
 
   return (
     <>
+      <KeyArtLangSwitch />
+
       <header className={styles.hero}>
         <div className="wrap">
           <div className={styles.heroGrid}>
@@ -249,59 +81,55 @@ export function PromptsKeyArt() {
                   </svg>
                 </span>
                 <span className={styles.modelName}>{IMAGE_MODEL}</span>
-                <span className={styles.modelTag}>modèle unique</span>
+                <span className={styles.modelTag}>{c.hero.badge}</span>
               </div>
               <p className={styles.kicker}>
-                Ressources · Direction artistique
-                <span className={styles.kickerMore}> · Composeur {PROMPT_VERSION}</span>
+                {c.hero.kicker}
+                <span className={styles.kickerMore}>
+                  {" "}
+                  · {c.hero.kickerMore} {COMPOSER_VERSION}
+                </span>
               </p>
               <h1 className={styles.heroTitle}>
-                Une affiche façon <span>GTA VI</span>, et son prompt, en trois clics.
+                {c.hero.titlePre}
+                <span>{c.hero.titleAccent}</span>
+                {c.hero.titlePost}
               </h1>
-              <p className={styles.heroLead}>
-                Quatre prompts complets sont prêts à copier, réglés pour {IMAGE_MODEL} et pour lui
-                seul. Une image de référence reste obligatoire : c’est elle que le socle
-                échantillonne.
-              </p>
+              <p className={styles.heroLead}>{c.hero.lead}</p>
               <div className={styles.heroActions}>
                 <a className={styles.heroBtn} href="#serie">
-                  Voir la série <span aria-hidden="true">↓</span>
+                  {c.hero.ctaPrimary} <span aria-hidden="true">↓</span>
                 </a>
                 <a className={styles.heroLink} href="#composeur">
-                  Composer mon prompt
+                  {c.hero.ctaSecondary}
                 </a>
               </div>
             </div>
           </div>
         </div>
-        <p className={styles.heroCredit}>Key art de la série · Chennai, heure bleue</p>
+        <p className={styles.heroCredit}>{c.hero.credit}</p>
       </header>
 
-      <section className={styles.rulesBand} aria-label="Conditions d’utilisation des prompts">
+      <section className={styles.rulesBand} aria-label={c.rules.aria}>
         <div className="wrap">
           <div className={styles.rulesGrid}>
             <div className={styles.rule}>
               <span className={styles.ruleNum}>01</span>
               <div>
-                <p className={styles.ruleTitle}>Un seul modèle : {IMAGE_MODEL}</p>
-                <p className={styles.ruleText}>
-                  La série a été réglée sur ce modèle. Ailleurs, le rendu glisse vers le comic ou
-                  le poster brillant.
-                </p>
+                <p className={styles.ruleTitle}>{c.rules.modelTitle}</p>
+                <p className={styles.ruleText}>{c.rules.modelText}</p>
               </div>
             </div>
             <div className={styles.rule}>
               <span className={styles.ruleNum}>02</span>
               <div className={styles.ruleBody}>
-                <p className={styles.ruleTitle}>Une référence obligatoire</p>
-                <p className={styles.ruleText}>
-                  {REFERENCE_RULE} Sans elle, le prompt n’a rien à échantillonner.
-                </p>
+                <p className={styles.ruleTitle}>{c.rules.refTitle}</p>
+                <p className={styles.ruleText}>{c.rules.refText}</p>
                 <div className={styles.ruleDlRow}>
                   <img
                     className={styles.ruleThumb}
                     src="/assets/keyart/reference.jpg"
-                    alt="Aperçu de la référence : duo masqué devant une station-service, heure bleue."
+                    alt={c.rules.refAlt}
                     width={160}
                     height={160}
                     loading="lazy"
@@ -311,14 +139,11 @@ export function PromptsKeyArt() {
                     href="/assets/keyart/reference.jpg"
                     download="key-art-reference.jpg"
                   >
-                    Télécharger la référence
-                    <span>JPG 2560 × 2560</span>
+                    {c.rules.refDl}
+                    <span>{c.rules.refMeta}</span>
                   </a>
                 </div>
-                <p className={styles.ruleText}>
-                  Référence : key art officiel de GTA VI, Rockstar Games. Utilisée ici comme maître
-                  de style pour une étude, sans affiliation avec l’éditeur.
-                </p>
+                <p className={styles.ruleText}>{c.rules.credit}</p>
               </div>
             </div>
           </div>
@@ -328,38 +153,37 @@ export function PromptsKeyArt() {
       <section className={styles.serieSection} id="serie">
         <div className="wrap">
           <div className={styles.sectionHead}>
-            <p className={styles.sectionNum}>01 · La série</p>
-            <h2 className={styles.sectionTitle}>Quatre prompts complets, prêts à copier</h2>
-            <p className={styles.sectionLead}>
-              Plan américain, une seule image de référence. Copiez le prompt, joignez la référence,
-              générez. Les quatre sortent du même socle : c’est ce qui fait la série.
-            </p>
+            <p className={styles.sectionNum}>{c.serie.num}</p>
+            <h2 className={styles.sectionTitle}>{c.serie.title}</h2>
+            <p className={styles.sectionLead}>{c.serie.lead}</p>
           </div>
 
           <div className={styles.serieGrid}>
-            {serie.map(({ actor, prompt }, index) => (
+            {serie.map(({ actor, copy, prompt }, index) => (
               <article key={actor.id} className={styles.serieCard}>
                 <div className={styles.serieThumb}>
                   <img
                     src={actor.image}
-                    alt={`Key art ${actor.nom} : ${actor.scene}.`}
+                    alt={`${actor.nom}: ${copy.scene}.`}
                     width={904}
                     height={1130}
                     loading={index === 0 ? "eager" : "lazy"}
                   />
                 </div>
                 <div className={styles.serieBody}>
-                  <p className={styles.serieNum}>Planche {String(index + 1).padStart(2, "0")}</p>
+                  <p className={styles.serieNum}>
+                    {c.serie.plate} {String(index + 1).padStart(2, "0")}
+                  </p>
                   <h3 className={styles.serieName}>{actor.nom}</h3>
-                  <p className={styles.serieRole}>{actor.role}</p>
-                  <p className={styles.serieScene}>{actor.scene}</p>
+                  <p className={styles.serieRole}>{copy.role}</p>
+                  <p className={styles.serieScene}>{copy.scene}</p>
                   <PromptCopyButton
                     text={prompt}
                     filename={`prompt-keyart-${actor.id}.txt`}
-                    label="Copier le prompt"
+                    label={c.serie.copy}
                   />
                   <details className={styles.seriePrompt}>
-                    <summary>Lire le prompt complet</summary>
+                    <summary>{c.serie.read}</summary>
                     <pre>{prompt}</pre>
                   </details>
                 </div>
@@ -367,24 +191,16 @@ export function PromptsKeyArt() {
             ))}
           </div>
 
-          <p className={styles.serieNote}>
-            Ces quatre prompts sont en plan américain et en 4:5. Pour un autre cadrage ou un autre
-            format, passez par le composeur : il réécrit uniquement la ligne concernée.
-          </p>
+          <p className={styles.serieNote}>{c.serie.note}</p>
         </div>
       </section>
 
       <section className={styles.composerSection} id="composeur">
         <div className="wrap">
           <div className={styles.sectionHeadDark}>
-            <p className={styles.sectionNum}>02 · Le composeur</p>
-            <h2 className={styles.sectionTitleDark}>
-              Vous choisissez la scène. Le style ne bouge pas.
-            </h2>
-            <p className={styles.sectionLeadDark}>
-              Tout se passe dans votre navigateur : aucun prompt n’est envoyé ni enregistré sur le
-              serveur. Cinq blocs sont verrouillés, quatre lignes se composent avec vos choix.
-            </p>
+            <p className={styles.sectionNum}>{c.composer.num}</p>
+            <h2 className={styles.sectionTitleDark}>{c.composer.title}</h2>
+            <p className={styles.sectionLeadDark}>{c.composer.lead}</p>
           </div>
           <KeyArtComposer />
         </div>
@@ -394,23 +210,13 @@ export function PromptsKeyArt() {
         <div className="wrap">
           <div className={styles.socleGrid}>
             <div className={styles.socleAside}>
-              <p className={styles.sectionNum}>03 · Le socle</p>
-              <h2 className={styles.socleTitle}>Dix blocs, un seul ordre</h2>
-              <p className={styles.socleIntro}>
-                Un modèle lit le début et la fin, il perd le milieu. Cinq blocs fixes ouvrent le
-                prompt, une ligne finale le ferme, quatre lignes seulement décrivent la scène.
-              </p>
+              <p className={styles.sectionNum}>{c.socle.num}</p>
+              <h2 className={styles.socleTitle}>{c.socle.title}</h2>
+              <p className={styles.socleIntro}>{c.socle.intro}</p>
               <div className={styles.paletteCard}>
-                <p className={styles.paletteLabel}>Palette échantillonnée</p>
+                <p className={styles.paletteLabel}>{c.socle.paletteLabel}</p>
                 <div className={styles.paletteChips}>
-                  {[
-                    ["#6665A8", "periwinkle"],
-                    ["#524981", "deep violet"],
-                    ["#7F73B3", "lavender"],
-                    ["#735270", "mauve"],
-                    ["#E09FC0", "dusty pink"],
-                    ["#E6DAD6", "cream"],
-                  ].map(([hex, nom]) => (
+                  {PALETTE.map(([hex, nom]) => (
                     <span key={hex} className={styles.paletteChip}>
                       <span
                         className={styles.paletteDot}
@@ -425,37 +231,49 @@ export function PromptsKeyArt() {
                 <PromptCopyButton
                   text={HEX_LIST}
                   filename="palette-keyart.txt"
-                  label="Copier la palette"
+                  label={c.socle.copyPalette}
                   variant="ghost"
                 />
               </div>
             </div>
 
             <div className={styles.blocList}>
-              {BLOCS.map((bloc) => (
-                <div key={bloc.ordre} className={styles.blocRow}>
-                  <span className={styles.blocIndex}>{bloc.ordre}</span>
-                  <div className={styles.blocContent}>
-                    <p className={styles.blocName}>
-                      <code>{bloc.nom}</code>
-                      <span className={bloc.locked ? styles.tagLocked : bloc.finale ? styles.tagFinale : styles.tagVar}>
-                        {bloc.locked ? "fixe" : bloc.finale ? "ligne finale" : "variable"}
-                      </span>
-                    </p>
-                    <p className={styles.blocRole}>{bloc.role}</p>
-                    <p className={styles.blocCasse}>
-                      <span>Sans lui</span> {bloc.casse}
-                    </p>
+              {BLOCS.map((bloc) => {
+                const texte = c.socle.blocs[bloc.ordre];
+                return (
+                  <div key={bloc.ordre} className={styles.blocRow}>
+                    <span className={styles.blocIndex}>{bloc.ordre}</span>
+                    <div className={styles.blocContent}>
+                      <p className={styles.blocName}>
+                        <code>{bloc.nom}</code>
+                        <span
+                          className={
+                            bloc.locked
+                              ? styles.tagLocked
+                              : bloc.finale
+                                ? styles.tagFinale
+                                : styles.tagVar
+                          }
+                        >
+                          {bloc.locked
+                            ? c.socle.tagLocked
+                            : bloc.finale
+                              ? c.socle.tagFinal
+                              : c.socle.tagVariable}
+                        </span>
+                      </p>
+                      <p className={styles.blocRole}>{texte.role}</p>
+                      <p className={styles.blocCasse}>
+                        <span>{c.socle.without}</span> {texte.casse}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
               <details className={styles.socleDetails}>
-                <summary>Lire les cinq blocs fixes et la ligne finale, au caractère près</summary>
+                <summary>{c.socle.details}</summary>
                 <div className={styles.socleDetailsBody}>
-                  <p>
-                    Ne reformulez pas ces textes. Une virgule déplacée suffit à faire glisser le
-                    rendu vers le poster ou le comic.
-                  </p>
+                  <p>{c.socle.detailsIntro}</p>
                   {LOCKED_BLOCKS.map((bloc) => (
                     <div key={bloc.key} className={styles.socleBloc}>
                       <p className={styles.socleLabel}>
@@ -474,28 +292,26 @@ export function PromptsKeyArt() {
       <section className={styles.gallerySection} id="galerie">
         <div className="wrap">
           <div className={styles.sectionHead}>
-            <p className={styles.sectionNum}>04 · La galerie</p>
-            <h2 className={styles.sectionTitle}>La planche contact</h2>
-            <p className={styles.sectionLead}>
-              Sept key arts en 16:9. Cliquez sur un visuel pour le télécharger en pleine
-              résolution.
-            </p>
+            <p className={styles.sectionNum}>{c.gallery.num}</p>
+            <h2 className={styles.sectionTitle}>{c.gallery.title}</h2>
+            <p className={styles.sectionLead}>{c.gallery.lead}</p>
           </div>
 
           <div className={styles.wall}>
             {GALLERY.map((item, index) => {
               const slug = item.file.replace("serie-", "");
+              const meta = c.gallery.metas[item.slug];
               return (
                 <a
                   key={item.file}
                   className={styles.wallCard}
                   href={`/assets/keyart/wide-${slug}.jpg`}
                   download={`key-art-${slug}.jpg`}
-                  aria-label={`Télécharger ${item.titre}, ${item.meta}, en JPEG`}
+                  aria-label={`${c.gallery.dlAria} ${item.titre}, ${meta}, JPEG`}
                 >
                   <img
                     src={`/assets/keyart/wide-${slug}.webp`}
-                    alt={`Key art ${item.titre}, ${item.meta}.`}
+                    alt={`${item.titre}, ${meta}.`}
                     width={1600}
                     height={900}
                     loading="lazy"
@@ -503,42 +319,34 @@ export function PromptsKeyArt() {
                   <span className={styles.wallNum}>{String(index + 1).padStart(2, "0")}</span>
                   <span className={styles.wallBody}>
                     <span className={styles.wallName}>{item.titre}</span>
-                    <span className={styles.wallMeta}>{item.meta}</span>
+                    <span className={styles.wallMeta}>{meta}</span>
                   </span>
                   <span className={styles.wallDl}>
-                    Télécharger <span aria-hidden="true">↓</span>
+                    {c.gallery.dl} <span aria-hidden="true">↓</span>
                   </span>
                 </a>
               );
             })}
           </div>
 
-          <p className={styles.galleryNote}>
-            Sept key arts au format 16:9, à télécharger d’un clic : fond d’écran d’ordinateur,
-            maquette, référence de style. Téléchargement libre pour un usage personnel. Pas de
-            revente ni d’usage commercial sans accord écrit. Les visuels sont un travail de fan
-            art, sans lien avec l’éditeur du jeu.
-          </p>
+          <p className={styles.galleryNote}>{c.gallery.note}</p>
         </div>
       </section>
 
       <section className={styles.trapsSection} id="pieges">
         <div className="wrap">
           <div className={styles.sectionHead}>
-            <p className={styles.sectionNum}>05 · Les pièges</p>
-            <h2 className={styles.sectionTitle}>Huit symptômes, huit correctifs</h2>
-            <p className={styles.sectionLead}>
-              Ils reviennent tous au même point : demander une ambiance au lieu de décrire une
-              construction. Pour chaque symptôme, la cause probable et la phrase à ajouter.
-            </p>
+            <p className={styles.sectionNum}>{c.traps.num}</p>
+            <h2 className={styles.sectionTitle}>{c.traps.title}</h2>
+            <p className={styles.sectionLead}>{c.traps.lead}</p>
           </div>
           <div className={styles.trapGrid}>
-            {PIEGES.map((item) => (
+            {c.traps.items.map((item) => (
               <article key={item.symptome} className={styles.trapCard}>
                 <h3>{item.symptome}</h3>
                 <p className={styles.trapCause}>{item.cause}</p>
                 <p className={styles.trapFix}>
-                  <span>Correctif</span>
+                  <span>{c.traps.fix}</span>
                   <code>{item.fix}</code>
                 </p>
               </article>
@@ -550,11 +358,11 @@ export function PromptsKeyArt() {
       <section className={styles.methodSection} id="methode">
         <div className="wrap">
           <div className={styles.methodHead}>
-            <p className={styles.sectionNumDark}>06 · La méthode</p>
-            <h2 className={styles.sectionTitleDark}>Quatre gestes, dans cet ordre</h2>
+            <p className={styles.sectionNumDark}>{c.method.num}</p>
+            <h2 className={styles.sectionTitleDark}>{c.method.title}</h2>
           </div>
           <ol className={styles.methodGrid}>
-            {METHODE.map((etape) => (
+            {c.method.steps.map((etape) => (
               <li key={etape.num}>
                 <span className={styles.methodNum}>{etape.num}</span>
                 <h3>{etape.titre}</h3>
@@ -563,19 +371,18 @@ export function PromptsKeyArt() {
             ))}
           </ol>
           <p className={styles.methodNote}>
-            Pour une campagne complète, le même principe sert une identité : une grille, une
-            palette, des règles écrites. C’est le travail de{" "}
-            <Link href={serviceHref("direction-artistique")}>direction artistique</Link>. Et si
-            l’IA entre en production,{" "}
-            <Link href={routes.agentsIa}>les automatisations</Link> montrent comment cadrer ces
-            outils sans perdre la main sur le rendu.
+            {c.method.note}
+            <Link href={serviceHref("direction-artistique")}>{c.method.linkA}</Link>
+            {c.method.noteB}
+            <Link href={routes.agentsIa}>{c.method.linkB}</Link>
+            {c.method.noteC}
           </p>
         </div>
       </section>
 
       <section className={styles.faqSection} id="faq">
         <div className="wrap">
-          <Faq items={faqItems} />
+          <Faq items={c.faq} title={c.faqTitle} />
         </div>
       </section>
 
@@ -584,23 +391,30 @@ export function PromptsKeyArt() {
           <div className="bandcta bandcta--dark cta-glow">
             <div className="glow" aria-hidden="true" />
             <div className={styles.ctaCopy}>
-              <p>Un prompt vous donne une image. Une direction artistique vous donne une série.</p>
-              <p className={styles.ctaText}>
-                Cadrage, palette, règles de déclinaison : le même travail sert une campagne, un
-                site ou une identité complète. Parlons de ce que vous voulez produire.
-              </p>
+              <p>{c.cta.line}</p>
+              <p className={styles.ctaText}>{c.cta.text}</p>
             </div>
             <div className={styles.ctaLinks}>
               <Link className="btn-fill btn-fill--light" href={routes.contact}>
-                Parler de votre projet <span aria-hidden="true">↗</span>
+                {c.cta.primary} <span aria-hidden="true">↗</span>
               </Link>
               <Link className="btn-line btn-line--light" href={routes.agentsIa}>
-                Voir l’offre IA et automatisations
+                {c.cta.secondary}
               </Link>
             </div>
           </div>
         </div>
       </section>
+
+      <div className={styles.langSpacer} aria-hidden="true" />
     </>
+  );
+}
+
+export function PromptsKeyArt() {
+  return (
+    <KeyArtLangProvider>
+      <KeyArtPage />
+    </KeyArtLangProvider>
   );
 }
