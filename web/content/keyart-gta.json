@@ -1,0 +1,18 @@
+{
+  "series": "Key art façon jeu open-world, série tamoule",
+  "ratio": "4:5",
+  "dir": "/assets/img/keyart-gta",
+  "note": "Seules les entrées dont le fichier existe sont affichées. Déposer les JPG 1024x1280 dans public/assets/img/keyart-gta/.",
+  "items": [
+    { "file": "rajinikanth.jpg", "name": "Rajinikanth", "caption": "Le parrain de Madras, beedi tenue bas, route côtière mouillée." },
+    { "file": "ajith-kumar.jpg", "name": "Ajith Kumar", "caption": "Casque à la main, cuir noir, même trottoir, même heure." },
+    { "file": "kamal-haasan.jpg", "name": "Kamal Haasan", "caption": "Lin crème, journal plié, geste suspendu." },
+    { "file": "vijay.jpg", "name": "Vijay", "caption": "Lunettes au col, mains dans les poches, menton haut." },
+    { "file": "suriya.jpg", "name": "Suriya", "caption": "Kurta noire, manchette ajustée, regard hors caméra." },
+    { "file": "vikram.jpg", "name": "Vikram", "caption": "Veste olive, sacoche de cuir, cheveux noués." },
+    { "file": "dhanush.jpg", "name": "Dhanush", "caption": "Tiffin en acier, chemise à carreaux, lunettes sans monture." },
+    { "file": "sivakarthikeyan.jpg", "name": "Sivakarthikeyan", "caption": "Veste en jean, casque audio autour du cou." },
+    { "file": "trisha.jpg", "name": "Trisha", "caption": "Saree rose poudré, jasmin, téléphone tenu bas." },
+    { "file": "nayanthara.jpg", "name": "Nayanthara", "caption": "Robe chemise noire, sandales plates, lunettes entre deux doigts." }
+  ]
+}

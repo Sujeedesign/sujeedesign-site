@@ -62,13 +62,13 @@ describe("hub ressources", () => {
     expect(hrefs).toContain(routes.modeleCahierDesCharges);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     expect(screen.getByText("Budget d'une identité visuelle")).toBeInTheDocument();
-    expect(container.querySelectorAll("h2")).toHaveLength(3);
+    expect(container.querySelectorAll("h2")).toHaveLength(4);
   });
 
-  it("affiche sept cartes, chacune avec sa cover", () => {
+  it("affiche huit cartes, sept photos et une tuile typographique", () => {
     const { container } = render(<RessourcesHub />);
     const cartes = container.querySelectorAll("a[class*=card]");
-    expect(cartes).toHaveLength(7);
+    expect(cartes).toHaveLength(8);
     const images = [...container.querySelectorAll("img[src*=\"/covers/\"]")];
     expect(images).toHaveLength(7);
     for (const img of images) {
@@ -78,11 +78,12 @@ describe("hub ressources", () => {
       expect(img.getAttribute("width")).toBe("1200");
       expect(img.getAttribute("height")).toBe("896");
     }
+    expect(container).toHaveTextContent("Key art");
   });
 
   it("annonce le bon nombre de pages", () => {
     const { container } = render(<RessourcesHub />);
-    expect(container).toHaveTextContent("6 pages");
+    expect(container).toHaveTextContent("8 pages");
     expect(container).not.toHaveTextContent("Quatre pages");
   });
 

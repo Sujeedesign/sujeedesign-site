@@ -125,6 +125,40 @@
   transform: scale(1.03);
 }
 
+/* Tuile de repli quand la page n’a pas encore de photo de couverture. */
+.coverType {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: clamp(14px, 2vw, 22px);
+  background: #12121a;
+  color: #f1efe9;
+}
+
+.coverKicker {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(241, 239, 233, 0.6);
+}
+
+.coverWord {
+  font-family: var(--display, var(--sans, inherit));
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.coverSub {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(241, 239, 233, 0.6);
+}
+
 .body {
   display: grid;
   grid-template-rows: auto auto 1fr auto;

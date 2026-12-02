@@ -5,7 +5,7 @@ import styles from "./RessourcesHub.module.css";
 export const pageMeta = {
   title: "Ressources gratuites : guides de prix et outils",
   description:
-    "Sept outils gratuits pour cadrer un projet avant le devis : guides de prix, calculateur, test de logo, contraste, brief et cahier des charges. Sans inscription.",
+    "Huit outils gratuits pour cadrer un projet avant le devis : guides de prix, calculateur, test de logo, contraste, brief, cahier des charges et prompts.",
 };
 
 /**
@@ -33,8 +33,8 @@ type Entree = {
   title: string;
   text: string;
   more: string;
-  cover: Cover;
-  alt: string;
+  cover?: Cover;
+  alt?: string;
 };
 
 /** Trois pages pour situer un budget. */
@@ -120,24 +120,42 @@ const PREPARER: Entree[] = [
     cover: "cahier-des-charges",
     alt: "Ordinateur portable affichant la couverture d'un cahier des charges de site internet, dans un bureau.",
   },
+  {
+    href: routes.promptsKeyArtGta,
+    num: "08",
+    kind: "Prompts",
+    title: "Prompts d'une série key art",
+    text:
+      "Un prompt complet, bloc par bloc, et dix scènes à adapter à votre sujet. Méthode pour changer le personnage sans casser le style.",
+    more: "Voir les prompts",
+  },
 ];
 
 function Carte({ entree }: { entree: Entree }) {
-  const base = `/assets/img/covers/${entree.cover}`;
   return (
     <Link href={entree.href} className={styles.card}>
-      <span className={styles.cover}>
-        <img
-          src={`${base}-800.webp`}
-          srcSet={`${base}-480.webp 480w, ${base}-800.webp 800w, ${base}-1200.webp 1200w`}
-          sizes="(max-width: 640px) 92vw, (max-width: 980px) 46vw, 30vw"
-          alt={entree.alt}
-          width={1200}
-          height={896}
-          loading="lazy"
-          decoding="async"
-        />
-      </span>
+      {entree.cover ? (
+        <span className={styles.cover}>
+          <img
+            src={`/assets/img/covers/${entree.cover}-800.webp`}
+            srcSet={`/assets/img/covers/${entree.cover}-480.webp 480w, /assets/img/covers/${entree.cover}-800.webp 800w, /assets/img/covers/${entree.cover}-1200.webp 1200w`}
+            sizes="(max-width: 640px) 92vw, (max-width: 980px) 46vw, 30vw"
+            alt={entree.alt}
+            width={1200}
+            height={896}
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+      ) : (
+        // Pas de photo de couverture : une tuile typographique tient le rôle
+        // sans jamais afficher d'image cassée.
+        <span className={`${styles.cover} ${styles.coverType}`} aria-hidden="true">
+          <span className={styles.coverKicker}>Prompt</span>
+          <span className={styles.coverWord}>Key art</span>
+          <span className={styles.coverSub}>Série · 10 scènes</span>
+        </span>
+      )}
       <span className={styles.body}>
         <span className={styles.cardHead}>
           <span className={styles.num}>{entree.num}</span>
@@ -161,15 +179,15 @@ export function RessourcesHub() {
           <div className="page-head">
             <p className="kick">Ressources</p>
             <h1>
-              Sept outils gratuits
+              Huit outils gratuits
               <br />
               pour <span style={{ color: "var(--accent)" }}>cadrer</span> votre projet
             </h1>
             <p className="intro">
               Ici, pas d&apos;articles de blog. Deux guides de prix, un calculateur de budget,
-              un test de logo, un générateur de brief et un modèle de cahier des charges. Vous
-              en sortez avec un budget situé et un document prêt à envoyer, avant même de
-              demander un devis.
+              un test de logo, un générateur de brief, un modèle de cahier des charges et une
+              série de prompts. Vous en sortez avec un budget situé et un document prêt à
+              envoyer, avant même de demander un devis.
             </p>
           </div>
           <div className={styles.sousHead}>
@@ -179,7 +197,7 @@ export function RessourcesHub() {
               de signer.
             </p>
             <p className={styles.meta}>
-              <span>7 pages</span>
+              <span>8 pages</span>
               <span>Gratuit</span>
               <span>Sans inscription ni e-mail</span>
             </p>
@@ -221,7 +239,8 @@ export function RessourcesHub() {
               <h2 className={styles.blocTitle}>Préparer et vérifier</h2>
               <p className={styles.blocText}>
                 Trois pages pour tester ce que vous avez déjà et écrire ce que vous voulez,
-                avec des documents que vous pouvez envoyer tels quels.
+                avec des documents que vous pouvez envoyer tels quels. La quatrième montre, prompt en
+                main, comment tenir un style sur une série d’images.
               </p>
             </div>
             <div className={styles.grid}>

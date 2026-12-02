@@ -47,6 +47,8 @@ export const routes = {
   testerSonLogo: "/ressources/tester-son-logo",
   /** Vérificateur de contraste WCAG entre deux couleurs. */
   testContraste: "/ressources/test-contraste-couleur",
+  /** Série key art : prompt complet et méthode de déclinaison. */
+  promptsKeyArtGta: "/ressources/prompts-key-art-gta",
   /** Tunnel VTC : guide, fiches gratuites et offre site clé en main. */
   vtc: "/reussir-examen-vtc",
   /** Landing de vente : création de site WordPress, grille de prix par niveau. */
