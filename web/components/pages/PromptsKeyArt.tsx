@@ -214,7 +214,7 @@ const METHODE = [
 
 const GALLERY = [
   { file: "serie-ajith", titre: "Ajith Kumar", meta: "voie des stands" },
-  { file: "serie-anupama", titre: "Anupama Druv", meta: "avenue de Mumbai" },
+  { file: "serie-anupama", titre: "Anupama Druv", meta: "avenue de Chennai" },
   { file: "serie-nayanthara", titre: "Nayanthara", meta: "rooftop" },
   { file: "serie-trishavijay", titre: "Trisha & Vijay", meta: "route côtière" },
 ];
