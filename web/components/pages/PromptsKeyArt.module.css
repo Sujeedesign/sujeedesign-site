@@ -1346,19 +1346,18 @@
   overflow: hidden;
 }
 
+/* Cinq couvertures qui remplissent toute la largeur du conteneur. */
 .filmstrip {
-  display: flex;
-  gap: 14px;
-  padding: 4px var(--pad) 8px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 14px);
+  width: 100%;
+  padding: 0 var(--pad);
 }
 
 .shot {
-  flex: 0 0 clamp(170px, 17vw, 230px);
+  min-width: 0;
   margin: 0;
-  scroll-snap-align: start;
 }
 
 .shotPlate {
@@ -1617,6 +1616,19 @@
 }
 
 @media (max-width: 900px) {
+  .filmstrip {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .shot {
+    flex: 0 0 clamp(160px, 44vw, 220px);
+    scroll-snap-align: start;
+  }
+
   .promptPre {
     display: none;
   }
