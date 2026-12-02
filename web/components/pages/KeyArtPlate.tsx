@@ -7,20 +7,22 @@ import { FORMAT_BY_KEY, type FormatKey, type FramingKey } from "./keyartV3";
  * cadre avant génération.
  */
 
+/* Hauteur de la figure en fraction de la planche, et ordonnée des pieds.
+   Contrainte : baseline - scale reste > 0, sinon la tête sort du cadre. */
 const FRAMING_SCALE: Record<FramingKey, number> = {
-  wide: 0.48,
-  american: 0.98,
-  waist: 1.42,
-  close: 3.05,
-  full: 0.86,
+  wide: 0.55,
+  american: 1.29,
+  waist: 1.93,
+  close: 4.5,
+  full: 0.88,
 };
 
 const FRAMING_BASELINE: Record<FramingKey, number> = {
-  wide: 0.92,
-  american: 1.08,
-  waist: 1.14,
-  close: 1.95,
-  full: 0.96,
+  wide: 0.72,
+  american: 1.38,
+  waist: 2.01,
+  close: 4.55,
+  full: 0.95,
 };
 
 /** Silhouette debout, pieds à y=900, tête à y=0. */

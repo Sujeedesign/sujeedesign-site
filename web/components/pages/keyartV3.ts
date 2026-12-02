@@ -155,7 +155,7 @@ export type Actor = {
   background: string;
   subject: string;
   accent: string;
-  silhouette: "driver" | "rickshaw" | "gown";
+  silhouette: "driver" | "rickshaw" | "gown" | "neutral";
 };
 
 export const ACTORS: Actor[] = [

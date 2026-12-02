@@ -23,8 +23,12 @@ import styles from "./PromptsKeyArt.module.css";
 
 const STORAGE_KEY = "keyart-v3-acteur";
 
+type Genre = "femme" | "homme" | "personne";
+
 type Draft = {
   nom: string;
+  genre: Genre;
+  reference: boolean;
   traits: string;
   outfit: string;
   posture: string;
@@ -33,9 +37,21 @@ type Draft = {
 
 type Copied = "prompt" | null;
 
+const DRAFT_VIDE: Draft = {
+  nom: "",
+  genre: "personne",
+  reference: false,
+  traits: "",
+  outfit: "",
+  posture: "",
+  background: "",
+};
+
 function draftFrom(actor: Actor): Draft {
   return {
     nom: actor.nom,
+    genre: "personne",
+    reference: false,
     traits: actor.traits,
     outfit: actor.outfit,
     posture: actor.posture,
@@ -71,6 +87,7 @@ export function KeyArtComposer() {
   const [saved, setSaved] = useState<Draft | null>(null);
   const [copied, setCopied] = useState<Copied>(null);
   const [promptOpen, setPromptOpen] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -96,18 +113,31 @@ export function KeyArtComposer() {
     return {
       ...(ACTORS[0] as Actor),
       id: CUSTOM_ID,
-      nom: draft.nom.trim() || saved?.nom || "Votre acteur",
-      role: "Acteur personnalisé",
-      scene: "Votre décor",
+      nom: draft.nom.trim() || "Votre acteur",
+      role: "Personnage libre",
+      scene: draft.background ? draft.background.slice(0, 60) : "Décor à définir",
       traits: draft.traits,
       outfit: draft.outfit,
       posture: draft.posture,
       background: draft.background,
       subject: buildSubject(draft),
+      silhouette: draft.genre === "femme" ? "gown" : "neutral",
     };
-  }, [baseActor, draft, saved]);
+  }, [baseActor, draft]);
 
-  const subject = isCustom ? buildSubject(draft) : actor.subject;
+  const subject = isCustom
+    ? buildSubject({
+        traits: [
+          draft.nom.trim(),
+          draft.reference ? "the person in Image 2" : "",
+          draft.traits,
+        ]
+          .filter(Boolean)
+          .join(", "),
+        outfit: draft.outfit,
+        posture: draft.posture,
+      })
+    : actor.subject;
   const background = draft.background;
 
   const prompt = useMemo(
@@ -146,6 +176,7 @@ export function KeyArtComposer() {
     const base = ACTORS[0] as Actor;
     setActorId(base.id);
     setDraft(draftFrom(base));
+    setPanelOpen(false);
     try {
       window.localStorage.removeItem(STORAGE_KEY);
     } catch {
@@ -208,7 +239,7 @@ export function KeyArtComposer() {
               <span className={styles.stepTitle}>L’acteur</span>
               <span className={styles.stepHint}>3 livrés, 1 libre</span>
             </legend>
-            <div className={styles.actors}>
+            <div className={styles.actors} data-count="4">
               {ACTORS.map((item) => (
                 <button
                   key={item.id}
@@ -229,26 +260,118 @@ export function KeyArtComposer() {
                   <span className={styles.actorScene}>{item.scene}</span>
                 </button>
               ))}
-              {saved ? (
-                <button
-                  type="button"
-                  className={`${styles.actor} ${isCustom ? styles.actorOn : ""}`}
-                  aria-pressed={isCustom}
-                  onClick={() => {
-                    setActorId(CUSTOM_ID);
-                    setDraft(saved);
-                  }}
-                >
-                  <span className={styles.actorTop}>
-                    <span className={styles.actorDot} style={{ background: "#E09FC0" }} aria-hidden="true" />
-                    <span className={styles.actorName}>{saved.nom || "Votre acteur"}</span>
-                    <span className={styles.actorFlag}>modifié</span>
+              <button
+                type="button"
+                className={`${styles.actor} ${isCustom ? styles.actorOn : ""}`}
+                aria-pressed={isCustom}
+                onClick={() => {
+                  if (!isCustom) setDraft(saved ?? DRAFT_VIDE);
+                  setActorId(CUSTOM_ID);
+                  setPanelOpen(true);
+                }}
+              >
+                <span className={styles.actorTop}>
+                  <span className={styles.actorDot} style={{ background: "#E09FC0" }} aria-hidden="true" />
+                  <span className={styles.actorName}>
+                    {isCustom && draft.nom.trim() ? draft.nom : "Votre acteur"}
                   </span>
-                  <span className={styles.actorRole}>Votre saisie, gardée dans ce navigateur</span>
-                </button>
-              ) : null}
+                  <span className={styles.actorFlag}>libre</span>
+                </span>
+                <span className={styles.actorRole}>Votre nom, votre genre, votre décor</span>
+                <span className={styles.actorScene}>saisie gardée dans ce navigateur</span>
+              </button>
             </div>
           </fieldset>
+
+          <details
+            className={styles.adjust}
+            open={panelOpen}
+            onToggle={(event) => setPanelOpen(event.currentTarget.open)}
+          >
+            <summary>
+              <span className={styles.stepNum}>04</span>
+              <span className={styles.stepTitle}>Ajuster le personnage</span>
+              <span className={styles.stepHint}>nom, genre, traits</span>
+            </summary>
+            <div className={styles.adjustBody}>
+              <div className={styles.fieldRow}>
+                <label className={styles.field}>
+                  <span>Nom de l’acteur</span>
+                  <input
+                    type="text"
+                    value={draft.nom}
+                    onChange={(event) => editDraft({ nom: event.target.value })}
+                    placeholder="Le nom que vous voulez"
+                  />
+                </label>
+                <label className={styles.field}>
+                  <span>Genre</span>
+                  <select
+                    value={draft.genre}
+                    onChange={(event) => editDraft({ genre: event.target.value as Genre })}
+                  >
+                    <option value="personne">Personne</option>
+                    <option value="femme">Femme</option>
+                    <option value="homme">Homme</option>
+                  </select>
+                </label>
+              </div>
+
+              <label className={styles.check}>
+                <input
+                  type="checkbox"
+                  checked={draft.reference}
+                  onChange={(event) => editDraft({ reference: event.target.checked })}
+                />
+                <span>
+                  Une photo de la personne est jointe, en Image 2. L’aperçu la reprend dans le
+                  sujet du prompt.
+                </span>
+              </label>
+
+              <label className={styles.field}>
+                <span>Traits du visage et des cheveux</span>
+                <input
+                  type="text"
+                  value={draft.traits}
+                  onChange={(event) => editDraft({ traits: event.target.value })}
+                  placeholder="cheveux courts gris, barbe taillée"
+                />
+              </label>
+              <label className={styles.field}>
+                <span>Tenue</span>
+                <input
+                  type="text"
+                  value={draft.outfit}
+                  onChange={(event) => editDraft({ outfit: event.target.value })}
+                  placeholder="black satin evening gown with a high slit"
+                />
+              </label>
+              <label className={styles.field}>
+                <span>Accessoire et posture</span>
+                <input
+                  type="text"
+                  value={draft.posture}
+                  onChange={(event) => editDraft({ posture: event.target.value })}
+                  placeholder="slim black pistol held low along her thigh, mid-step"
+                />
+              </label>
+              <label className={styles.field}>
+                <span>Arrière-plan</span>
+                <textarea
+                  rows={3}
+                  value={draft.background}
+                  onChange={(event) => editDraft({ background: event.target.value })}
+                />
+              </label>
+              <div className={styles.adjustFoot}>
+                <p>Un champ vide disparaît avec sa virgule.</p>
+                <button type="button" className={styles.linkBtn} onClick={resetActor}>
+                  Revenir à Ajith Kumar
+                </button>
+              </div>
+            </div>
+          </details>
 
           <fieldset className={styles.step}>
             <legend className={styles.stepHead}>
@@ -302,98 +425,6 @@ export function KeyArtComposer() {
             </div>
           </fieldset>
 
-          <details className={styles.adjust}>
-            <summary>
-              <span className={styles.stepNum}>04</span>
-              <span className={styles.stepTitle}>Ajuster le personnage</span>
-              <span className={styles.stepHint}>sans casser le socle</span>
-            </summary>
-            <div className={styles.adjustBody}>
-              <label className={styles.field}>
-                <span>Nom et traits</span>
-                <input
-                  type="text"
-                  value={draft.traits}
-                  onChange={(event) => editDraft({ traits: event.target.value })}
-                  placeholder="Nayanthara, hair in a low bun, small red bindi"
-                />
-              </label>
-              <label className={styles.field}>
-                <span>Tenue</span>
-                <input
-                  type="text"
-                  value={draft.outfit}
-                  onChange={(event) => editDraft({ outfit: event.target.value })}
-                  placeholder="black satin evening gown with a high slit"
-                />
-              </label>
-              <label className={styles.field}>
-                <span>Accessoire et posture</span>
-                <input
-                  type="text"
-                  value={draft.posture}
-                  onChange={(event) => editDraft({ posture: event.target.value })}
-                  placeholder="slim black pistol held low along her thigh, mid-step"
-                />
-              </label>
-              <label className={styles.field}>
-                <span>Arrière-plan</span>
-                <textarea
-                  rows={3}
-                  value={draft.background}
-                  onChange={(event) => editDraft({ background: event.target.value })}
-                />
-              </label>
-              <div className={styles.adjustFoot}>
-                <p>Un champ vide disparaît avec sa virgule.</p>
-                <button type="button" className={styles.linkBtn} onClick={resetActor}>
-                  Revenir à Ajith Kumar
-                </button>
-              </div>
-            </div>
-          </details>
-
-          <div className={styles.legend}>
-            <p className={styles.legendTitle}>Ce qui est verrouillé</p>
-            <ul>
-              {LOCKED_BLOCKS.map((bloc) => (
-                <li key={bloc.key}>{bloc.label}</li>
-              ))}
-            </ul>
-            <p className={styles.legendFoot}>
-              Seuls le format, le cadrage, le sujet et l’arrière-plan changent.
-            </p>
-          </div>
-        </div>
-
-        <aside className={styles.preview} aria-label="Aperçu du prompt">
-          <div
-            className={styles.plate}
-            style={
-              {
-                "--ratio": String(formatInfo.ratio),
-                aspectRatio: String(formatInfo.ratio),
-              } as CSSProperties
-            }
-          >
-            <KeyArtPlate
-              actor={actor}
-              framing={framing}
-              format={format}
-              label={`Aperçu de composition : ${actor.nom}, ${framingInfo.label}, format ${format}.`}
-              idPrefix="composer"
-            />
-            <div className={styles.plateTop}>
-              <span>Key art · aperçu</span>
-              <span>
-                {format} · {framingInfo.short}
-              </span>
-            </div>
-            <div className={styles.plateBottom}>
-              <span className={styles.plateName}>{actor.nom}</span>
-              <span className={styles.plateRole}>{actor.role}</span>
-            </div>
-          </div>
 
           <div className={styles.promptCard}>
             <div className={styles.promptHead}>
@@ -456,6 +487,53 @@ export function KeyArtComposer() {
             prompt à l’autre.{" "}
             <a href="#socle">Voir les dix blocs</a>
           </p>
+
+          <div className={styles.legend}>
+            <p className={styles.legendTitle}>Ce qui est verrouillé</p>
+            <ul>
+              {LOCKED_BLOCKS.map((bloc) => (
+                <li key={bloc.key}>{bloc.label}</li>
+              ))}
+            </ul>
+            <p className={styles.legendFoot}>
+              Seuls le format, le cadrage, le sujet et l’arrière-plan changent.
+            </p>
+          </div>
+
+        </div>
+
+        <aside className={styles.preview} aria-label="Aperçu du prompt">
+          <div
+            className={styles.plate}
+            style={
+              {
+                "--ratio": String(formatInfo.ratio),
+                aspectRatio: String(formatInfo.ratio),
+              } as CSSProperties
+            }
+          >
+            <KeyArtPlate
+              actor={actor}
+              framing={framing}
+              format={format}
+              label={`Aperçu de composition : ${actor.nom}, ${framingInfo.label}, format ${format}.`}
+              idPrefix="composer"
+            />
+            <div className={styles.plateTop}>
+              <span>Key art · aperçu</span>
+              <span>
+                {format} · {framingInfo.short}
+              </span>
+            </div>
+            <div className={styles.plateBottom}>
+              <span className={styles.plateName}>{actor.nom}</span>
+              <span className={styles.plateRole}>{actor.role}</span>
+            </div>
+          </div>
+          <p className={styles.plateCaption}>
+            Aperçu de composition, pas l’image finale. Le prompt se lit dans la colonne de gauche.
+          </p>
+
         </aside>
       </div>
     </div>
