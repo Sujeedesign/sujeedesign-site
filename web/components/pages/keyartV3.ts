@@ -5,6 +5,13 @@
 
 export const PROMPT_VERSION = "v3";
 
+/** Modèle avec lequel la série a été réglée. Un seul, les autres dérivent. */
+export const IMAGE_MODEL = "GPT 2.6";
+
+/** Le socle échantillonne l'image jointe : sans référence, rien ne tient. */
+export const REFERENCE_RULE =
+  "Joignez votre planche de référence en Image 1, dans la même conversation que le prompt.";
+
 export const STYLE =
   "Image 1 is the style master, not inspiration. Paint a new plate in the same hand, same finish, same grain, same light logic.";
 

@@ -88,6 +88,8 @@ export function KeyArtComposer() {
   const [copied, setCopied] = useState<Copied>(null);
   const [promptOpen, setPromptOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [refName, setRefName] = useState("");
+  const [refUrl, setRefUrl] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -152,6 +154,16 @@ export function KeyArtComposer() {
 
   const formatInfo = FORMAT_BY_KEY(format);
   const framingInfo = FRAMING_BY_KEY(framing);
+
+  function choisirReference(event: React.ChangeEvent<HTMLInputElement>) {
+    const fichier = event.target.files?.[0];
+    if (!fichier) return;
+    setRefName(fichier.name);
+    setRefUrl((ancienne) => {
+      if (ancienne) URL.revokeObjectURL(ancienne);
+      return URL.createObjectURL(fichier);
+    });
+  }
 
   function chooseActor(next: Actor) {
     setActorId(next.id);
@@ -233,6 +245,35 @@ export function KeyArtComposer() {
     <div className={styles.shell}>
       <div className={styles.grid}>
         <div className={styles.controls}>
+          <fieldset className={styles.step}>
+            <legend className={styles.stepHead}>
+              <span className={styles.stepNum}>00</span>
+              <span className={styles.stepTitle}>La référence</span>
+              <span className={styles.stepHint}>obligatoire</span>
+            </legend>
+            <label className={styles.drop}>
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={choisirReference}
+              />
+              <span className={styles.dropPlus} aria-hidden="true">
+                +
+              </span>
+              <span className={styles.dropText}>
+                <b>{refName || "Choisir une image de référence"}</b>
+                <span>PNG, JPEG ou WebP. Elle sera l’Image 1 de la conversation.</span>
+              </span>
+            </label>
+            {refUrl ? (
+              <img className={styles.refThumb} src={refUrl} alt={`Référence jointe : ${refName}`} />
+            ) : null}
+            <p className={styles.stepNote}>
+              Sans cette image, le socle n’a rien à échantillonner : la palette, le grain et la
+              lumière partent à la dérive.
+            </p>
+          </fieldset>
+
           <fieldset className={styles.step}>
             <legend className={styles.stepHead}>
               <span className={styles.stepNum}>01</span>
@@ -472,15 +513,22 @@ export function KeyArtComposer() {
             </pre>
           </div>
 
-          {warnings.length > 0 ? (
-            <ul className={styles.warnings}>
-              {warnings.map((warning) => (
-                <li key={warning.id} className={warning.ton === "attention" ? styles.warnHot : styles.warnInfo}>
-                  {warning.texte}
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <ul className={styles.warnings}>
+            {!refUrl ? (
+              <li className={styles.warnHot}>
+                Référence manquante : joignez votre planche en Image 1 avant de générer, sinon le
+                prompt ne tient pas.
+              </li>
+            ) : null}
+            {warnings.map((warning) => (
+              <li
+                key={warning.id}
+                className={warning.ton === "attention" ? styles.warnHot : styles.warnInfo}
+              >
+                {warning.texte}
+              </li>
+            ))}
+          </ul>
 
           <p className={styles.socleLink}>
             <span aria-hidden="true">🔒</span> Socle verrouillé : cinq blocs identiques d’un

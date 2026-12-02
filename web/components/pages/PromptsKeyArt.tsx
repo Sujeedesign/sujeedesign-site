@@ -9,7 +9,9 @@ import {
   DEFAULT_FORMAT,
   DEFAULT_FRAMING,
   FRAMINGS,
+  IMAGE_MODEL,
   LOCKED_BLOCKS,
+  REFERENCE_RULE,
   PROMPT_VERSION,
   buildPrompt,
 } from "./keyartV3";
@@ -36,7 +38,7 @@ export const faqItems = [
   {
     question: "Faut-il joindre une image de référence ?",
     answer:
-      "Oui, le prompt commence par « Image 1 is the style master ». L’image jointe donne le grain, la lumière et la finition : le texte, lui, décrit la scène. Sans référence, gardez la même palette et la même technique, mais attendez-vous à un rendu moins tenu d’un visuel à l’autre.",
+      "Oui, et ce n’est pas optionnel. Le prompt commence par « Image 1 is the style master » : l’image jointe donne le grain, la lumière et la finition, le texte ne décrit que la scène. Sans elle, la palette et la technique n’ont rien à échantillonner et le rendu part à la dérive.",
   },
   {
     question: "Pourquoi rester en 4:5 alors que d’autres formats existent ?",
@@ -44,9 +46,9 @@ export const faqItems = [
       "Le style a été réglé sur ce cadre. En 2:3, en 16:9 ou en 9:16, la composition se recompose et le transfert de style baisse. Les autres formats restent utiles pour une bannière ou une story, mais la série se génère en 4:5, puis se recadre.",
   },
   {
-    question: "Le prompt fonctionne-t-il avec Midjourney, DALL·E ou Nano Banana ?",
+    question: `Le prompt fonctionne-t-il avec un autre modèle que ${IMAGE_MODEL} ?`,
     answer:
-      "La structure en blocs se transpose partout. Midjourney préfère les paramètres de format dans la commande et tronque parfois les prompts longs ; DALL·E reformule. Gardez l’ordre des blocs et la ligne finale, c’est ce qui limite la dérive. Sur un modèle qui glisse vers le comic, renforcez « never around the figures ».",
+      `Non. La série a été réglée sur ${IMAGE_MODEL} : c’est ce modèle qui rend les aplats fermés, le trait fin localisé et la palette sans dérive. Ailleurs, les blocs restent lisibles mais le rendu glisse vers le comic, la 3D ou le poster brillant. Si vous changez de modèle, attendez-vous à retoucher la technique et les exclusions.`,
   },
   {
     question: "Que faire si le modèle écrit du texte sur la voiture ?",
@@ -211,6 +213,14 @@ const METHODE = [
   },
 ];
 
+const GALLERY = [
+  { file: "plan-large", titre: "Plan large", meta: "caméra 8 m" },
+  { file: "plan-americain", titre: "Plan américain", meta: "caméra 4 m" },
+  { file: "plan-taille", titre: "Plan taille", meta: "caméra 3 m" },
+  { file: "gros-plan", titre: "Gros plan", meta: "caméra 1,5 m" },
+  { file: "plan-pied", titre: "Plan pied", meta: "caméra 6 m" },
+];
+
 const HEX_LIST =
   "periwinkle #6665A8, deep violet #524981, lavender #7F73B3, mauve #735270, dusty pink #E09FC0, cream #E6DAD6";
 
@@ -240,8 +250,9 @@ export function PromptsKeyArt() {
                 Une affiche façon <span>GTA VI</span>, et son prompt, en trois clics.
               </h1>
               <p className={styles.heroLead}>
-                Trois prompts complets sont prêts à copier. Ensuite, changez l’acteur, le cadrage
-                ou le format : le socle de style reste verrouillé, seule la scène bouge.
+                Trois prompts complets sont prêts à copier, réglés pour {IMAGE_MODEL} et pour lui
+                seul. Une image de référence reste obligatoire : c’est elle que le socle
+                échantillonne.
               </p>
               <div className={styles.heroActions}>
                 <a className={styles.heroBtn} href="#serie">
@@ -297,6 +308,31 @@ export function PromptsKeyArt() {
           </div>
         </div>
       </header>
+
+      <section className={styles.rulesBand} aria-label="Conditions d’utilisation des prompts">
+        <div className="wrap">
+          <div className={styles.rulesGrid}>
+            <div className={styles.rule}>
+              <span className={styles.ruleNum}>01</span>
+              <div>
+                <p className={styles.ruleTitle}>Un seul modèle : {IMAGE_MODEL}</p>
+                <p className={styles.ruleText}>
+                  La série a été réglée sur ce modèle. Ailleurs, le rendu glisse vers le comic ou
+                  le poster brillant.
+                </p>
+              </div>
+            </div>
+            <div className={styles.rule}>
+              <span className={styles.ruleNum}>02</span>
+              <div>
+                <p className={styles.ruleTitle}>Une référence obligatoire</p>
+                <p className={styles.ruleText}>{REFERENCE_RULE} Sans elle, le prompt n’a rien à
+                  échantillonner.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className={styles.serieSection} id="serie">
         <div className="wrap">
@@ -477,7 +513,66 @@ export function PromptsKeyArt() {
         <div className="wrap">
           <p className={styles.filmstripNote}>
             Le format de la série reste le 4:5. En 2:3, 16:9 ou 9:16, la composition se recompose
-            et le transfert de style baisse : le composeur le signale à chaque changement.
+            et le transfert de style baisse : le composeur le signale à chaque changement. Ces
+            cinq planches se téléchargent en grand dans <a href="#galerie">la galerie</a>.
+          </p>
+        </div>
+      </section>
+
+      <section className={styles.gallerySection} id="galerie">
+        <div className="wrap">
+          <div className={styles.sectionHead}>
+            <p className={styles.sectionNum}>05 · La galerie</p>
+            <h2 className={styles.sectionTitle}>Les planches, en grand, à télécharger</h2>
+            <p className={styles.sectionLead}>
+              Chaque cadrage existe en PNG, 1024 × 1280. Prenez-les comme fond d’écran, comme
+              référence de style pour votre propre série, ou pour comparer deux compositions côte
+              à côte.
+            </p>
+          </div>
+
+          <div className={styles.galleryGrid}>
+            {GALLERY.map((item) => (
+              <figure key={item.file} className={styles.galleryCard}>
+                <a
+                  className={styles.galleryLink}
+                  href={`/assets/keyart/${item.file}.png`}
+                  download={`key-art-${item.file}.png`}
+                  aria-label={`Télécharger ${item.titre}, PNG 1024 par 1280`}
+                >
+                  <img
+                    src={`/assets/keyart/${item.file}.png`}
+                    alt={`${item.titre} de la série key art, silhouette en contre-plongée.`}
+                    width={1024}
+                    height={1280}
+                    loading="lazy"
+                  />
+                  <span className={styles.galleryDl}>
+                    Télécharger <span aria-hidden="true">↓</span>
+                  </span>
+                </a>
+                <figcaption className={styles.galleryMeta}>
+                  <b>{item.titre}</b>
+                  <span>{item.meta} · PNG 1024 × 1280</span>
+                </figcaption>
+              </figure>
+            ))}
+            <a className={styles.galleryCta} href="#composeur">
+              <span className={styles.galleryCtaNum}>06</span>
+              <span className={styles.galleryCtaText}>
+                <b>La sixième planche, c’est la vôtre.</b>
+                <span>Passez au composeur, choisissez le cadrage et repartez avec le prompt.</span>
+              </span>
+              <span className={styles.galleryCtaArrow} aria-hidden="true">
+                ↓
+              </span>
+            </a>
+          </div>
+
+          <p className={styles.galleryNote}>
+            Téléchargement libre pour un usage personnel : fond d’écran, maquette, référence de
+            style. Pas de revente ni d’usage commercial sans accord écrit. Les visuels sont un
+            travail de fan art, sans lien avec l’éditeur du jeu.
           </p>
         </div>
       </section>
@@ -485,7 +580,7 @@ export function PromptsKeyArt() {
       <section className={styles.trapsSection} id="pieges">
         <div className="wrap">
           <div className={styles.sectionHead}>
-            <p className={styles.sectionNum}>05 · Les pièges</p>
+            <p className={styles.sectionNum}>06 · Les pièges</p>
             <h2 className={styles.sectionTitle}>Huit symptômes, huit correctifs</h2>
             <p className={styles.sectionLead}>
               Ils reviennent tous au même point : demander une ambiance au lieu de décrire une
@@ -510,7 +605,7 @@ export function PromptsKeyArt() {
       <section className={styles.methodSection} id="methode">
         <div className="wrap">
           <div className={styles.methodHead}>
-            <p className={styles.sectionNumDark}>06 · La méthode</p>
+            <p className={styles.sectionNumDark}>07 · La méthode</p>
             <h2 className={styles.sectionTitleDark}>Quatre gestes, dans cet ordre</h2>
           </div>
           <ol className={styles.methodGrid}>

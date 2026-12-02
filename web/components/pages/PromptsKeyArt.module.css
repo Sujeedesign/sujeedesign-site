@@ -280,6 +280,52 @@
   color: #ff4b1f;
 }
 
+/* ---------- Bandeau des règles ---------------------------------------- */
+
+.rulesBand {
+  background: #0a0a09;
+  color: #f2efe7;
+}
+
+.rulesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(242, 239, 231, 0.16);
+}
+
+.rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 20px 16px;
+  background: #0a0a09;
+}
+
+.ruleNum {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #ff4b1f;
+  padding-top: 2px;
+}
+
+.ruleTitle {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #f6f1ea;
+}
+
+.ruleText {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(242, 239, 231, 0.62);
+}
+
 /* ---------- 01 · La série -------------------------------------------- */
 
 .serieSection {
@@ -764,6 +810,76 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(242, 239, 231, 0.62);
+}
+
+.drop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 15px;
+  border: 1px dashed rgba(230, 218, 214, 0.34);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.drop:hover,
+.drop:focus-within {
+  border-color: #ff4b1f;
+  background: rgba(255, 75, 31, 0.06);
+}
+
+.drop input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dropPlus {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  font-size: 17px;
+  line-height: 1;
+  color: #ff4b1f;
+  border: 1px solid rgba(255, 75, 31, 0.5);
+  border-radius: 2px;
+}
+
+.dropText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dropText b {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #f6f1ea;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropText span {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.05em;
+  color: rgba(242, 239, 231, 0.55);
+}
+
+.refThumb {
+  display: block;
+  width: 96px;
+  height: 120px;
+  margin-top: 10px;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid rgba(230, 218, 214, 0.24);
 }
 
 .field select {
@@ -1402,6 +1518,164 @@
   color: var(--muted);
 }
 
+/* ---------- 05 · Galerie ---------------------------------------------- */
+
+.gallerySection {
+  padding: clamp(44px, 5.5vw, 76px) 0;
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+}
+
+.galleryCard {
+  margin: 0;
+  min-width: 0;
+}
+
+.galleryLink {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #241e3e;
+}
+
+.galleryLink img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease, ease);
+}
+
+.galleryLink:hover img,
+.galleryLink:focus-visible img {
+  transform: scale(1.03);
+}
+
+.galleryDl {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0a0a0b;
+  background: #f7f7f5;
+  border-radius: 2px;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.galleryLink:hover .galleryDl,
+.galleryLink:focus-visible .galleryDl {
+  background: #ff4b1f;
+  color: #0a0a0b;
+}
+
+.galleryCta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  aspect-ratio: 4 / 5;
+  padding: 20px;
+  background: #0a0a09;
+  color: #f6f1ea;
+  border-radius: 2px;
+  transition: background 0.2s ease;
+}
+
+.galleryCta:hover,
+.galleryCta:focus-visible {
+  background: #c9340f;
+}
+
+.galleryCtaNum {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #ff4b1f;
+}
+
+.galleryCta:hover .galleryCtaNum {
+  color: #0a0a0b;
+}
+
+.galleryCtaText {
+  display: grid;
+  gap: 8px;
+}
+
+.galleryCtaText b {
+  font-family: var(--display);
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.galleryCtaText span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(242, 239, 231, 0.66);
+}
+
+.galleryCta:hover .galleryCtaText span {
+  color: rgba(10, 10, 11, 0.72);
+}
+
+.galleryCtaArrow {
+  font-size: 20px;
+  color: #ff4b1f;
+}
+
+.galleryCta:hover .galleryCtaArrow {
+  color: #0a0a0b;
+}
+
+.galleryMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 9px;
+}
+
+.galleryMeta b {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.galleryMeta span {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+
+.galleryNote {
+  margin: 20px 0 0;
+  max-width: 70ch;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 /* ---------- 05 · Pièges ---------------------------------------------- */
 
 .trapsSection {
@@ -1576,7 +1850,8 @@
     position: static;
   }
 
-  .serieGrid {
+  .serieGrid,
+  .galleryGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1662,7 +1937,9 @@
 
   .serieGrid,
   .trapGrid,
-  .methodGrid {
+  .methodGrid,
+  .galleryGrid,
+  .rulesGrid {
     grid-template-columns: 1fr;
   }
 

@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { readFile, stat } from "node:fs/promises";
+import { join } from "node:path";
 import { aeo, faqItems, pageMeta } from "@/components/pages/PromptsKeyArt";
 import {
   ACTORS,
@@ -172,5 +174,30 @@ describe("page composeur key art", () => {
     expect(entries.map((entry) => entry.url)).toContain(
       `https://sujeedesign.com${routes.promptsKeyArtGta}`,
     );
+  });
+});
+
+describe("modèle unique, référence, galerie", () => {
+  it("annonce un seul modèle et la référence obligatoire", async () => {
+    const { IMAGE_MODEL, REFERENCE_RULE } = await import("../components/pages/keyartV3");
+    expect(IMAGE_MODEL).toBe("GPT 2.6");
+    expect(REFERENCE_RULE).toContain("Image 1");
+
+    const page = await readFile(
+      join(process.cwd(), "components/pages/PromptsKeyArt.tsx"),
+      "utf8",
+    );
+    expect(page).toContain("Un seul modèle");
+    expect(page).toContain("Une référence obligatoire");
+    expect(page).toContain('id="galerie"');
+  });
+
+  it("livre les cinq planches de la galerie en PNG", async () => {
+    const files = ["plan-large", "plan-americain", "plan-taille", "gros-plan", "plan-pied"];
+    for (const file of files) {
+      const chemin = join(process.cwd(), `public/assets/keyart/${file}.png`);
+      const { size } = await stat(chemin);
+      expect(size).toBeGreaterThan(20000);
+    }
   });
 });
