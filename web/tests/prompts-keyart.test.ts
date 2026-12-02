@@ -33,7 +33,10 @@ describe("page composeur key art", () => {
     expect(STYLE).toContain("@Image1 is the style master, not inspiration.");
     expect(PALETTE_BLOCK).toContain("#6665A8");
     expect(TECHNIQUE).toContain("never around the figures");
+    expect(TECHNIQUE).toContain("opaque painted key art");
+    expect(TECHNIQUE).toContain("flat sculpted shapes");
     expect(EXCLUSIONS).toContain("no neon purple".replace("no ", ""));
+    expect(EXCLUSIONS).toContain("airbrushed gradients");
     expect(CAMERA).toContain("low angle only");
     expect(CAMERA).toContain("no keystone");
     expect(FINAL_LINE).toBe("No text, no logo.");

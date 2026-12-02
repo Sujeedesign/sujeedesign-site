@@ -20,13 +20,13 @@ export const FACE_REFERENCE =
   "@Image2 is the face reference: keep the likeness, bone structure and skin tone, everything else follows @Image1.";
 
 export const PALETTE_BLOCK =
-  "PALETTE (sample the reference, do not invent): periwinkle #6665A8, deep violet #524981, lavender #7F73B3, mauve #735270, dusty pink #E09FC0, cream #E6DAD6. Mid-key, dirty saturation. No true black, no blown white. Deep periwinkle and violet carry the field, mauve and dusty pink the mid tones, cream only as light, one single hot accent per image and everything else desaturated.";
+  "PALETTE (sample the reference, do not invent): periwinkle #6665A8, deep violet #524981, lavender #7F73B3, mauve #735270, dusty pink #E09FC0, cream #E6DAD6. Mid-key, dirty saturation. No true black, no blown white. Deep periwinkle and violet carry the field, mauve and dusty pink the mid tones, cream only as light, one single hot accent per image and everything else desaturated. Push chroma about twenty percent above the reference, shadows deep and saturated, never grey.";
 
 export const TECHNIQUE =
-  "TECHNIQUE: clean digital illustration, not painting, not comic, not 3D, not photo. Shapes are closed flat regions, each filled with a smooth airbrushed gradient from a lighter to a darker version of the same hue, crisp edge where the shape ends. No brush marks, no canvas, no paper grain, no texture noise. Thin sharp dark lines only on eyes, lips, nostrils, fingers, seams, gun edges and jewelry, never around the figures. Skin smooth and matte, 3 to 4 values per form, hard boundary between lit plane and shadow plane.";
+  "TECHNIQUE: opaque painted key art, not photo, not 3D, not comic, not vector. Broad confident brush strokes visibly following each form, dry scumbled strokes in the sky and haze, palette-knife edges on fabric folds and chrome. Shading is built in flat sculpted shapes, not smooth gradients: every form carries a lit plane, a hard-edged core shadow, a cool reflected band and a rim. Edges stay crisp on the figure and dissolve only in the far haze. Skin matte and slightly dirty, plane changes visible, no cosmetic retouch. Thin sharp dark lines only on eyes, lips, nostrils, fingers, seams, gun edges and jewelry, never around the figures.";
 
 export const EXCLUSIONS =
-  "NO: black ink outlines, cel shading, flat fills, airbrushed plastic skin, blurred background, candy pink, neon purple.";
+  "NO: black ink outlines, cel shading, flat vector fills, airbrushed gradients, plastic skin, glossy 3D render, blurred background, candy pink, neon purple, pastel veil.";
 
 export const CAMERA =
   "CAMERA: low angle only. The lens sits below the figure's eye line, tilted up ten to fifteen degrees. The horizon sits low, verticals stay vertical, no keystone.";
