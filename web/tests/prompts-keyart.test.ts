@@ -28,7 +28,7 @@ describe("page composeur key art", () => {
   });
 
   it("copie le socle au caractère près", () => {
-    expect(STYLE).toContain("Image 1 is the style master, not inspiration.");
+    expect(STYLE).toContain("@Image1 is the style master, not inspiration.");
     expect(PALETTE_BLOCK).toContain("#6665A8");
     expect(TECHNIQUE).toContain("never around the figures");
     expect(EXCLUSIONS).toContain("no neon purple".replace("no ", ""));
@@ -181,7 +181,8 @@ describe("modèle unique, référence, galerie", () => {
   it("annonce un seul modèle et la référence obligatoire", async () => {
     const { IMAGE_MODEL, REFERENCE_RULE } = await import("../components/pages/keyartV3");
     expect(IMAGE_MODEL).toBe("GPT 2.6");
-    expect(REFERENCE_RULE).toContain("Image 1");
+    expect(REFERENCE_RULE).toContain("@Image1");
+    expect(REFERENCE_RULE).toContain("@Image2");
 
     const page = await readFile(
       join(process.cwd(), "components/pages/PromptsKeyArt.tsx"),
@@ -190,6 +191,21 @@ describe("modèle unique, référence, galerie", () => {
     expect(page).toContain("Un seul modèle");
     expect(page).toContain("Une référence obligatoire");
     expect(page).toContain('id="galerie"');
+  });
+
+  it("ajoute @Image2 au sujet seulement si une photo de visage est jointe", () => {
+    const base = {
+      format: "4:5" as const,
+      framing: "waist" as const,
+      subject: "Sarah Connor",
+      background: "gas station at dusk",
+    };
+    const sans = buildPrompt(base);
+    const avec = buildPrompt({ ...base, faceRef: true });
+    expect(sans).toContain("SUBJECT: Sarah Connor");
+    expect(sans).not.toContain("@Image2");
+    expect(avec).toContain("@Image2 is the face reference");
+    expect(avec.split("\n\n").length).toBe(sans.split("\n\n").length);
   });
 
   it("sert la référence téléchargeable de la série", async () => {

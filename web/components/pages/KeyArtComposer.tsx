@@ -2,14 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
-  ACTORS,
-  CUSTOM_ID,
   DEFAULT_FORMAT,
   DEFAULT_FRAMING,
   FORMATS,
   FORMAT_BY_KEY,
   FRAMINGS,
   FRAMING_BY_KEY,
+  IMAGE_MODEL,
   LOCKED_BLOCKS,
   buildPrompt,
   buildSubject,
@@ -21,14 +20,11 @@ import {
 import { KeyArtPlate } from "./KeyArtPlate";
 import styles from "./PromptsKeyArt.module.css";
 
-const STORAGE_KEY = "keyart-v3-acteur";
-
-type Genre = "femme" | "homme" | "personne";
+const STORAGE_KEY = "keyart-v4-sujet";
 
 type Draft = {
   nom: string;
-  genre: Genre;
-  reference: boolean;
+  faceRef: boolean;
   traits: string;
   outfit: string;
   posture: string;
@@ -39,25 +35,12 @@ type Copied = "prompt" | null;
 
 const DRAFT_VIDE: Draft = {
   nom: "",
-  genre: "personne",
-  reference: false,
+  faceRef: false,
   traits: "",
   outfit: "",
   posture: "",
   background: "",
 };
-
-function draftFrom(actor: Actor): Draft {
-  return {
-    nom: actor.nom,
-    genre: "personne",
-    reference: false,
-    traits: actor.traits,
-    outfit: actor.outfit,
-    posture: actor.posture,
-    background: actor.background,
-  };
-}
 
 function FramingGlyph({ framing }: { framing: FramingKey }) {
   const scale: Record<FramingKey, number> = {
@@ -80,16 +63,12 @@ function FramingGlyph({ framing }: { framing: FramingKey }) {
 }
 
 export function KeyArtComposer() {
-  const [actorId, setActorId] = useState<string>("ajith");
   const [framing, setFraming] = useState<FramingKey>(DEFAULT_FRAMING);
   const [format, setFormat] = useState<FormatKey>(DEFAULT_FORMAT);
-  const [draft, setDraft] = useState<Draft>(() => draftFrom(ACTORS[0] as Actor));
-  const [saved, setSaved] = useState<Draft | null>(null);
+  const [draft, setDraft] = useState<Draft>(DRAFT_VIDE);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [copied, setCopied] = useState<Copied>(null);
   const [promptOpen, setPromptOpen] = useState(false);
-  const [panelOpen, setPanelOpen] = useState(false);
-  const [refName, setRefName] = useState("");
-  const [refUrl, setRefUrl] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -97,7 +76,9 @@ export function KeyArtComposer() {
       const brut = window.localStorage.getItem(STORAGE_KEY);
       if (brut) {
         const parsed = JSON.parse(brut) as Draft;
-        if (parsed && typeof parsed.traits === "string") setSaved(parsed);
+        if (parsed && typeof parsed.nom === "string") {
+          setDraft({ ...DRAFT_VIDE, ...parsed });
+        }
       }
     } catch {
       // stockage indisponible : le composeur reste utilisable
@@ -107,95 +88,67 @@ export function KeyArtComposer() {
     };
   }, []);
 
-  const baseActor = ACTORS.find((a) => a.id === actorId);
-  const isCustom = actorId === CUSTOM_ID;
-
-  const actor: Actor = useMemo(() => {
-    if (baseActor) return baseActor;
-    return {
-      ...(ACTORS[0] as Actor),
-      id: CUSTOM_ID,
-      nom: draft.nom.trim() || "Votre acteur",
-      role: "Personnage libre",
-      scene: draft.background ? draft.background.slice(0, 60) : "Décor à définir",
-      traits: draft.traits,
-      outfit: draft.outfit,
-      posture: draft.posture,
-      background: draft.background,
-      subject: buildSubject(draft),
-      silhouette: draft.genre === "femme" ? "gown" : "neutral",
-    };
-  }, [baseActor, draft]);
-
-  const subject = isCustom
-    ? buildSubject({
-        traits: [
-          draft.nom.trim(),
-          draft.reference ? "the person in Image 2" : "",
-          draft.traits,
-        ]
-          .filter(Boolean)
-          .join(", "),
-        outfit: draft.outfit,
-        posture: draft.posture,
-      })
-    : actor.subject;
-  const background = draft.background;
-
-  const prompt = useMemo(
-    () => buildPrompt({ format, framing, subject, background }),
-    [format, framing, subject, background],
-  );
-
-  const warnings = useMemo(
-    () => warningsFor({ format, framing, subject, background }),
-    [format, framing, subject, background],
-  );
-
-  const formatInfo = FORMAT_BY_KEY(format);
-  const framingInfo = FRAMING_BY_KEY(framing);
-
-  function choisirReference(event: React.ChangeEvent<HTMLInputElement>) {
-    const fichier = event.target.files?.[0];
-    if (!fichier) return;
-    setRefName(fichier.name);
-    setRefUrl((ancienne) => {
-      if (ancienne) URL.revokeObjectURL(ancienne);
-      return URL.createObjectURL(fichier);
-    });
-  }
-
-  function chooseActor(next: Actor) {
-    setActorId(next.id);
-    setDraft(draftFrom(next));
-  }
-
   function editDraft(patch: Partial<Draft>) {
     setDraft((current) => {
       const next = { ...current, ...patch };
-      if (actorId !== CUSTOM_ID) setActorId(CUSTOM_ID);
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       } catch {
         // quota ou mode privé : on continue sans persistance
       }
-      setSaved(next);
       return next;
     });
   }
 
-  function resetActor() {
-    const base = ACTORS[0] as Actor;
-    setActorId(base.id);
-    setDraft(draftFrom(base));
-    setPanelOpen(false);
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-    setSaved(null);
-  }
+  const nom = draft.nom.trim();
+
+  const subject = useMemo(
+    () =>
+      buildSubject({
+        traits: nom,
+        outfit: draft.outfit,
+        posture: draft.posture,
+      }) || nom,
+    [nom, draft.outfit, draft.posture],
+  );
+
+  const prompt = useMemo(
+    () =>
+      buildPrompt({
+        format,
+        framing,
+        subject,
+        background: draft.background,
+        faceRef: draft.faceRef,
+      }),
+    [format, framing, subject, draft.background, draft.faceRef],
+  );
+
+  const warnings = useMemo(
+    () => warningsFor({ format, framing, subject, background: draft.background }),
+    [format, framing, subject, draft.background],
+  );
+
+  const formatInfo = FORMAT_BY_KEY(format);
+  const framingInfo = FRAMING_BY_KEY(framing);
+
+  const actor: Actor = useMemo(
+    () => ({
+      id: "sujet",
+      nom: nom || "Votre sujet",
+      role: draft.faceRef ? "Visage : @Image2" : "Sujet libre",
+      scene: draft.background ? draft.background.slice(0, 60) : "Décor à définir",
+      traits: draft.traits,
+      outfit: draft.outfit,
+      posture: draft.posture,
+      background: draft.background,
+      subject,
+      accent: "#E09FC0",
+      silhouette: "neutral",
+      image: "",
+    }),
+    [nom, draft, subject],
+  );
 
   async function copy(text: string, kind: Copied) {
     try {
@@ -222,7 +175,7 @@ export function KeyArtComposer() {
   }
 
   function download() {
-    const nom = (actor.nom || "acteur")
+    const base = (nom || "sujet")
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
@@ -232,7 +185,7 @@ export function KeyArtComposer() {
     const url = URL.createObjectURL(blob);
     const lien = document.createElement("a");
     lien.href = url;
-    lien.download = `prompt-keyart-${nom}-${framing}-${format.replace(":", "x")}.txt`;
+    lien.download = `prompt-keyart-${base}-${framing}-${format.replace(":", "x")}.txt`;
     document.body.appendChild(lien);
     lien.click();
     document.body.removeChild(lien);
@@ -249,134 +202,81 @@ export function KeyArtComposer() {
             <legend className={styles.stepHead}>
               <span className={styles.stepNum}>00</span>
               <span className={styles.stepTitle}>La référence</span>
-              <span className={styles.stepHint}>obligatoire</span>
+              <span className={styles.stepHint}>@Image1</span>
             </legend>
-            <label className={styles.drop}>
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                onChange={choisirReference}
+            <div className={styles.refRow}>
+              <img
+                className={styles.refThumb}
+                src="/assets/keyart/reference.jpg"
+                alt="Référence de style de la série."
+                width={1200}
+                height={1200}
+                loading="lazy"
               />
-              <span className={styles.dropPlus} aria-hidden="true">
-                +
-              </span>
-              <span className={styles.dropText}>
-                <b>{refName || "Choisir une image de référence"}</b>
-                <span>PNG, JPEG ou WebP. Elle sera l’Image 1 de la conversation.</span>
-              </span>
-            </label>
-            {refUrl ? (
-              <img className={styles.refThumb} src={refUrl} alt={`Référence jointe : ${refName}`} />
-            ) : null}
-            <p className={styles.stepNote}>
-              Sans cette image, le socle n’a rien à échantillonner : la palette, le grain et la
-              lumière partent à la dérive.
-            </p>
-            <a
-              className={styles.stepDl}
-              href="/assets/keyart/reference.jpg"
-              download="key-art-reference.jpg"
-            >
-              Télécharger la référence de la série
-            </a>
+              <div className={styles.refText}>
+                <p className={styles.refLead}>
+                  Joignez cette image en <b>@Image1</b>, dans la même conversation que le prompt.
+                </p>
+                <p className={styles.stepNote}>
+                  C’est elle que le socle échantillonne : palette, grain, lumière. Le prompt ne
+                  décrit que la scène.
+                </p>
+                <a
+                  className={styles.stepDl}
+                  href="/assets/keyart/reference.jpg"
+                  download="key-art-reference.jpg"
+                >
+                  Télécharger la référence
+                </a>
+              </div>
+            </div>
           </fieldset>
 
           <fieldset className={styles.step}>
             <legend className={styles.stepHead}>
               <span className={styles.stepNum}>01</span>
-              <span className={styles.stepTitle}>L’acteur</span>
-              <span className={styles.stepHint}>3 livrés, 1 libre</span>
+              <span className={styles.stepTitle}>Le sujet</span>
+              <span className={styles.stepHint}>un nom suffit</span>
             </legend>
-            <div className={styles.actors} data-count="4">
-              {ACTORS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`${styles.actor} ${actorId === item.id ? styles.actorOn : ""}`}
-                  aria-pressed={actorId === item.id}
-                  onClick={() => chooseActor(item)}
-                >
-                  <span className={styles.actorTop}>
-                    <span
-                      className={styles.actorDot}
-                      style={{ background: item.accent }}
-                      aria-hidden="true"
-                    />
-                    <span className={styles.actorName}>{item.nom}</span>
-                  </span>
-                  <span className={styles.actorRole}>{item.role}</span>
-                  <span className={styles.actorScene}>{item.scene}</span>
-                </button>
-              ))}
-              <button
-                type="button"
-                className={`${styles.actor} ${isCustom ? styles.actorOn : ""}`}
-                aria-pressed={isCustom}
-                onClick={() => {
-                  if (!isCustom) setDraft(saved ?? DRAFT_VIDE);
-                  setActorId(CUSTOM_ID);
-                  setPanelOpen(true);
-                }}
-              >
-                <span className={styles.actorTop}>
-                  <span className={styles.actorDot} style={{ background: "#E09FC0" }} aria-hidden="true" />
-                  <span className={styles.actorName}>
-                    {isCustom && draft.nom.trim() ? draft.nom : "Votre acteur"}
-                  </span>
-                  <span className={styles.actorFlag}>libre</span>
-                </span>
-                <span className={styles.actorRole}>Votre nom, votre genre, votre décor</span>
-                <span className={styles.actorScene}>saisie gardée dans ce navigateur</span>
-              </button>
-            </div>
+            <label className={styles.field}>
+              <span>Nom ou description du sujet</span>
+              <input
+                type="text"
+                value={draft.nom}
+                onChange={(event) => editDraft({ nom: event.target.value })}
+                placeholder="Ex. Ajith Kumar, ou votre prénom"
+              />
+            </label>
+
+            <label className={styles.check}>
+              <input
+                type="checkbox"
+                checked={draft.faceRef}
+                onChange={(event) => editDraft({ faceRef: event.target.checked })}
+              />
+              <span>
+                Ma photo de visage est jointe en <b>@Image2</b>. Le prompt demande de reprendre la
+                ressemblance.
+              </span>
+            </label>
+
+            <p className={styles.stepNote}>
+              Laissez vide pour un personnage inventé. Les deux images restent dans la
+              conversation : rien à téléverser ici.
+            </p>
           </fieldset>
 
           <details
             className={styles.adjust}
-            open={panelOpen}
-            onToggle={(event) => setPanelOpen(event.currentTarget.open)}
+            open={detailsOpen}
+            onToggle={(event) => setDetailsOpen(event.currentTarget.open)}
           >
             <summary>
-              <span className={styles.stepNum}>04</span>
-              <span className={styles.stepTitle}>Ajuster le personnage</span>
-              <span className={styles.stepHint}>nom, genre, traits</span>
+              <span className={styles.stepNum}>+</span>
+              <span className={styles.stepTitle}>Préciser le personnage</span>
+              <span className={styles.stepHint}>facultatif</span>
             </summary>
             <div className={styles.adjustBody}>
-              <div className={styles.fieldRow}>
-                <label className={styles.field}>
-                  <span>Nom de l’acteur</span>
-                  <input
-                    type="text"
-                    value={draft.nom}
-                    onChange={(event) => editDraft({ nom: event.target.value })}
-                    placeholder="Le nom que vous voulez"
-                  />
-                </label>
-                <label className={styles.field}>
-                  <span>Genre</span>
-                  <select
-                    value={draft.genre}
-                    onChange={(event) => editDraft({ genre: event.target.value as Genre })}
-                  >
-                    <option value="personne">Personne</option>
-                    <option value="femme">Femme</option>
-                    <option value="homme">Homme</option>
-                  </select>
-                </label>
-              </div>
-
-              <label className={styles.check}>
-                <input
-                  type="checkbox"
-                  checked={draft.reference}
-                  onChange={(event) => editDraft({ reference: event.target.checked })}
-                />
-                <span>
-                  Une photo de la personne est jointe, en Image 2. L’aperçu la reprend dans le
-                  sujet du prompt.
-                </span>
-              </label>
-
               <label className={styles.field}>
                 <span>Traits du visage et des cheveux</span>
                 <input
@@ -392,7 +292,7 @@ export function KeyArtComposer() {
                   type="text"
                   value={draft.outfit}
                   onChange={(event) => editDraft({ outfit: event.target.value })}
-                  placeholder="black satin evening gown with a high slit"
+                  placeholder="white race suit with red collar"
                 />
               </label>
               <label className={styles.field}>
@@ -401,7 +301,7 @@ export function KeyArtComposer() {
                   type="text"
                   value={draft.posture}
                   onChange={(event) => editDraft({ posture: event.target.value })}
-                  placeholder="slim black pistol held low along her thigh, mid-step"
+                  placeholder="helmet under one arm, standing still"
                 />
               </label>
               <label className={styles.field}>
@@ -410,14 +310,10 @@ export function KeyArtComposer() {
                   rows={3}
                   value={draft.background}
                   onChange={(event) => editDraft({ background: event.target.value })}
+                  placeholder="pit lane au crépuscule, voiture derrière"
                 />
               </label>
-              <div className={styles.adjustFoot}>
-                <p>Un champ vide disparaît avec sa virgule.</p>
-                <button type="button" className={styles.linkBtn} onClick={resetActor}>
-                  Revenir à Ajith Kumar
-                </button>
-              </div>
+              <p className={styles.adjustFoot}>Un champ vide disparaît avec sa virgule.</p>
             </div>
           </details>
 
@@ -473,13 +369,13 @@ export function KeyArtComposer() {
             </div>
           </fieldset>
 
-
           <div className={styles.promptCard}>
             <div className={styles.promptHead}>
               <div>
                 <p className={styles.promptKicker}>Prompt assemblé</p>
                 <p className={styles.promptCount}>
-                  {prompt.length.toLocaleString("fr-FR")} caractères · socle verrouillé
+                  {prompt.length.toLocaleString("fr-FR")} caractères · {IMAGE_MODEL} · socle
+                  verrouillé
                 </p>
               </div>
               <div className={styles.promptActions}>
@@ -521,12 +417,6 @@ export function KeyArtComposer() {
           </div>
 
           <ul className={styles.warnings}>
-            {!refUrl ? (
-              <li className={styles.warnHot}>
-                Référence manquante : joignez votre planche en Image 1 avant de générer, sinon le
-                prompt ne tient pas.
-              </li>
-            ) : null}
             {warnings.map((warning) => (
               <li
                 key={warning.id}
@@ -538,9 +428,8 @@ export function KeyArtComposer() {
           </ul>
 
           <p className={styles.socleLink}>
-            <span aria-hidden="true">🔒</span> Socle verrouillé : cinq blocs identiques d’un
-            prompt à l’autre.{" "}
-            <a href="#socle">Voir les dix blocs</a>
+            <span aria-hidden="true">🔒</span> Socle verrouillé : cinq blocs identiques d’un prompt
+            à l’autre. <a href="#socle">Voir les dix blocs</a>
           </p>
 
           <div className={styles.legend}>
@@ -554,7 +443,6 @@ export function KeyArtComposer() {
               Seuls le format, le cadrage, le sujet et l’arrière-plan changent.
             </p>
           </div>
-
         </div>
 
         <aside className={styles.preview} aria-label="Aperçu du prompt">
@@ -588,7 +476,6 @@ export function KeyArtComposer() {
           <p className={styles.plateCaption}>
             Aperçu de composition, pas l’image finale. Le prompt se lit dans la colonne de gauche.
           </p>
-
         </aside>
       </div>
     </div>

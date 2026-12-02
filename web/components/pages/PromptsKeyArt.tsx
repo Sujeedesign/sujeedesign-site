@@ -38,7 +38,7 @@ export const faqItems = [
   {
     question: "Faut-il joindre une image de référence ?",
     answer:
-      "Oui, et ce n’est pas optionnel. Le prompt commence par « Image 1 is the style master » : l’image jointe donne le grain, la lumière et la finition, le texte ne décrit que la scène. Sans elle, la palette et la technique n’ont rien à échantillonner et le rendu part à la dérive.",
+      "Oui, et ce n’est pas optionnel. Le prompt commence par « @Image1 is the style master » : l’image jointe donne le grain, la lumière et la finition, le texte ne décrit que la scène. Sans elle, la palette et la technique n’ont rien à échantillonner et le rendu part à la dérive.",
   },
   {
     question: "Pourquoi rester en 4:5 alors que d’autres formats existent ?",
@@ -378,7 +378,7 @@ export function PromptsKeyArt() {
             </h2>
             <p className={styles.sectionLeadDark}>
               Tout se passe dans votre navigateur : aucun prompt n’est envoyé ni enregistré sur le
-              serveur. Cinq blocs sont verrouillés, quatre lignes se composent à droite.
+              serveur. Cinq blocs sont verrouillés, quatre lignes se composent avec vos choix.
             </p>
           </div>
           <KeyArtComposer />

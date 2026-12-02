@@ -10,10 +10,14 @@ export const IMAGE_MODEL = "GPT 2.6";
 
 /** Le socle échantillonne l'image jointe : sans référence, rien ne tient. */
 export const REFERENCE_RULE =
-  "Joignez votre planche de référence en Image 1, dans la même conversation que le prompt.";
+  "Joignez la référence en @Image1, et votre photo de visage en @Image2 si vous voulez que la ressemblance soit reprise.";
 
 export const STYLE =
-  "Image 1 is the style master, not inspiration. Paint a new plate in the same hand, same finish, same grain, same light logic.";
+  "@Image1 is the style master, not inspiration. Paint a new plate in the same hand, same finish, same grain, same light logic.";
+
+/** Ajouté au SUJET quand une photo de visage est jointe en @Image2. */
+export const FACE_REFERENCE =
+  "@Image2 is the face reference: keep the likeness, bone structure and skin tone, everything else follows @Image1.";
 
 export const PALETTE_BLOCK =
   "PALETTE (sample the reference, do not invent): periwinkle #6665A8, deep violet #524981, lavender #7F73B3, mauve #735270, dusty pink #E09FC0, cream #E6DAD6. Mid-key, dirty saturation. No true black, no blown white. Deep periwinkle and violet carry the field, mauve and dusty pink the mid tones, cream only as light, one single hot accent per image and everything else desaturated.";
@@ -286,6 +290,8 @@ export type PromptInput = {
   framing: FramingKey;
   subject: string;
   background: string;
+  /** Photo de visage jointe en @Image2 : le sujet reprend la ressemblance. */
+  faceRef?: boolean;
 };
 
 /** Ordre verrouillé : le style ouvre, la contrainte finale ferme. */
@@ -294,6 +300,7 @@ export function buildPrompt({
   framing,
   subject,
   background,
+  faceRef = false,
 }: PromptInput): string {
   const formatLigne =
     FORMATS.find((f) => f.key === format)?.text ??
@@ -301,7 +308,7 @@ export function buildPrompt({
   const framingLigne =
     FRAMINGS.find((f) => f.key === framing)?.text ??
     "FRAMING: medium shot, camera four metres back, the figure fills seventy percent of the frame height, cut at mid-thigh, no feet.";
-  const sujet = cleanFragment(subject);
+  const sujet = cleanFragment(faceRef ? `${FACE_REFERENCE} ${subject}` : subject);
   const fond = cleanFragment(background);
 
   const blocs = [
