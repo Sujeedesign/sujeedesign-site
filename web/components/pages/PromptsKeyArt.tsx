@@ -190,7 +190,7 @@ const METHODE = [
     num: "01",
     titre: "Joindre la référence",
     texte:
-      "Une planche déjà validée, en 4:5. C’est elle qui donne le grain, la lumière et la finition. Le prompt ne la remplace pas, il la prolonge.",
+      "Une référence carrée 1:1, que le prompt recompose en 4:5. C’est elle qui donne le grain, la lumière et la finition. Le prompt ne la remplace pas, il la prolonge.",
   },
   {
     num: "02",
@@ -497,14 +497,15 @@ export function PromptsKeyArt() {
                 </a>
                 <figcaption className={styles.galleryMeta}>
                   <b>{item.titre}</b>
-                  <span>{item.meta} · JPG 2008 × 1130</span>
+                  <span>{item.meta} · visuel de démonstration 16:9 · JPG 2008 × 1130</span>
                 </figcaption>
               </figure>
             ))}
           </div>
 
           <p className={styles.galleryNote}>
-            Téléchargement libre pour un usage personnel : fond d’écran, maquette, référence de
+            Les visuels présentés ici sont des démonstrations en 16:9 ; les prompts, eux, sortent en
+            4:5. Téléchargement libre pour un usage personnel : fond d’écran, maquette, référence de
             style. Pas de revente ni d’usage commercial sans accord écrit. Les visuels sont un
             travail de fan art, sans lien avec l’éditeur du jeu.
           </p>

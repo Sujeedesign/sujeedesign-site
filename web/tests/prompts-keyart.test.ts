@@ -12,8 +12,10 @@ import {
   PALETTE_BLOCK,
   STYLE,
   TECHNIQUE,
+  actorDraft,
   buildPrompt,
   buildSubject,
+  buildSubjectFromDraft,
   warningsFor,
 } from "@/components/pages/keyartV3";
 import { routes } from "@/lib/routes";
@@ -134,6 +136,37 @@ describe("page composeur key art", () => {
     }
   });
 
+  it("garde le nom et les traits dans le sujet du composeur", () => {
+    expect(
+      buildSubjectFromDraft({
+        nom: "Nayanthara",
+        traits: "cheveux longs, bindi",
+        outfit: "",
+        posture: "pistolet tenu bas, marche",
+      }),
+    ).toBe("Nayanthara, cheveux longs, bindi, pistolet tenu bas, marche.");
+    expect(
+      buildSubjectFromDraft({ nom: "", traits: "cheveux longs", outfit: "", posture: "" }),
+    ).toBe("cheveux longs.");
+    expect(
+      buildSubjectFromDraft({ nom: "", traits: "", outfit: "", posture: "" }),
+    ).toBe("");
+  });
+
+  it("préremplit le composeur avec le premier acteur, sans répéter son nom", () => {
+    const premier = ACTORS[0]!;
+    const brouillon = actorDraft(premier);
+    expect(brouillon.nom).toBe(premier.nom);
+    expect(brouillon.traits.startsWith(premier.nom)).toBe(false);
+    expect(buildSubjectFromDraft(brouillon)).toBe(premier.subject);
+
+    // Les autres acteurs dont les traits commencent par le nom se reconstruisent aussi.
+    for (const actor of ACTORS.slice(1)) {
+      if (!actor.traits.startsWith(actor.nom)) continue;
+      expect(buildSubjectFromDraft(actorDraft(actor))).toBe(actor.subject);
+    }
+  });
+
   it("supprime le champ vide avec sa virgule", () => {
     expect(
       buildSubject({
@@ -180,7 +213,7 @@ describe("page composeur key art", () => {
 describe("modèle unique, référence, galerie", () => {
   it("annonce un seul modèle et la référence obligatoire", async () => {
     const { IMAGE_MODEL, REFERENCE_RULE } = await import("../components/pages/keyartV3");
-    expect(IMAGE_MODEL).toBe("GPT 2.6");
+    expect(IMAGE_MODEL).toBe("GPT Image 2.6");
     expect(REFERENCE_RULE).toContain("@Image1");
     expect(REFERENCE_RULE).toContain("@Image2");
 

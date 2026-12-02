@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
+  ACTORS,
   DEFAULT_FORMAT,
   DEFAULT_FRAMING,
   FORMATS,
@@ -10,8 +11,9 @@ import {
   FRAMING_BY_KEY,
   IMAGE_MODEL,
   LOCKED_BLOCKS,
+  actorDraft,
   buildPrompt,
-  buildSubject,
+  buildSubjectFromDraft,
   warningsFor,
   type Actor,
   type FormatKey,
@@ -41,6 +43,9 @@ const DRAFT_VIDE: Draft = {
   posture: "",
   background: "",
 };
+
+/** Brouillon de démonstration : le premier acteur de la série. */
+const DRAFT_DEMO: Draft = actorDraft(ACTORS[0]!);
 
 function FramingGlyph({ framing }: { framing: FramingKey }) {
   const scale: Record<FramingKey, number> = {
@@ -74,14 +79,16 @@ export function KeyArtComposer() {
   useEffect(() => {
     try {
       const brut = window.localStorage.getItem(STORAGE_KEY);
-      if (brut) {
-        const parsed = JSON.parse(brut) as Draft;
-        if (parsed && typeof parsed.nom === "string") {
-          setDraft({ ...DRAFT_VIDE, ...parsed });
-        }
+      const parsed = brut ? (JSON.parse(brut) as Draft) : null;
+      if (parsed && typeof parsed.nom === "string") {
+        setDraft({ ...DRAFT_VIDE, ...parsed });
+      } else {
+        // Premier passage : la démo doit marcher toute seule, Copier compris.
+        setDraft(DRAFT_DEMO);
       }
     } catch {
-      // stockage indisponible : le composeur reste utilisable
+      // stockage indisponible : le composeur reste utilisable, on montre la démo
+      setDraft(DRAFT_DEMO);
     }
     return () => {
       if (timer.current) clearTimeout(timer.current);
@@ -100,16 +107,29 @@ export function KeyArtComposer() {
     });
   }
 
+  function resetDraft() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // stockage indisponible : rien à effacer
+    }
+    setDraft(DRAFT_VIDE);
+    setCopied(null);
+  }
+
   const nom = draft.nom.trim();
+  /** Sans nom ni traits, il n'y a pas de sujet : on n'exporte pas un prompt vide. */
+  const hasSubject = nom.length > 0 || draft.traits.trim().length > 0;
 
   const subject = useMemo(
     () =>
-      buildSubject({
-        traits: nom,
+      buildSubjectFromDraft({
+        nom,
+        traits: draft.traits,
         outfit: draft.outfit,
         posture: draft.posture,
-      }) || nom,
-    [nom, draft.outfit, draft.posture],
+      }),
+    [nom, draft.traits, draft.outfit, draft.posture],
   );
 
   const prompt = useMemo(
@@ -264,6 +284,10 @@ export function KeyArtComposer() {
               Laissez vide pour un personnage inventé. Les deux images restent dans la
               conversation : rien à téléverser ici.
             </p>
+
+            <button type="button" className={styles.reset} onClick={resetDraft}>
+              Réinitialiser
+            </button>
           </fieldset>
 
           <details
@@ -347,7 +371,7 @@ export function KeyArtComposer() {
             <legend className={styles.stepHead}>
               <span className={styles.stepNum}>03</span>
               <span className={styles.stepTitle}>Le format</span>
-              <span className={styles.stepHint}>la série reste en 4:5</span>
+              <span className={styles.stepHint}>le prompt sort en 4:5</span>
             </legend>
             <div className={styles.formats}>
               {FORMATS.map((item) => (
@@ -379,14 +403,28 @@ export function KeyArtComposer() {
                 </p>
               </div>
               <div className={styles.promptActions}>
-                <button type="button" className={styles.copy} onClick={() => copy(prompt, "prompt")}>
+                <button
+                  type="button"
+                  className={styles.copy}
+                  onClick={() => copy(prompt, "prompt")}
+                  disabled={!hasSubject}
+                >
                   {copied === "prompt" ? "Copié" : "Copier"}
                 </button>
-                <button type="button" className={styles.download} onClick={download}>
+                <button
+                  type="button"
+                  className={styles.download}
+                  onClick={download}
+                  disabled={!hasSubject}
+                >
                   .txt
                 </button>
               </div>
             </div>
+
+            {!hasSubject && (
+              <p className={styles.promptHint}>Commence par un nom ou une description.</p>
+            )}
 
             <button
               type="button"

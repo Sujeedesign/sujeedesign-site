@@ -14,7 +14,11 @@ import {
 
 const PATH = routes.promptsKeyArtGta;
 
-export const metadata: Metadata = pageMetadata(pageMeta, PATH);
+export const metadata: Metadata = pageMetadata(
+  pageMeta,
+  PATH,
+  "/assets/img/og/prompts-key-art-gta.jpg",
+);
 
 export default function Page() {
   return (

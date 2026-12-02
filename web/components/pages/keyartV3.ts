@@ -5,8 +5,8 @@
 
 export const PROMPT_VERSION = "v3";
 
-/** Modèle avec lequel la série a été réglée. Un seul, les autres dérivent. */
-export const IMAGE_MODEL = "GPT 2.6";
+/** Générateur de la série. Nom vérifié côté OpenAI : GPT-Image-2.6 (Flare / Sunburst). */
+export const IMAGE_MODEL = "GPT Image 2.6";
 
 /** Le socle échantillonne l'image jointe : sans référence, rien ne tient. */
 export const REFERENCE_RULE =
@@ -263,6 +263,57 @@ export function buildSubject(parts: {
   return `${morceaux.join(", ")}.`;
 }
 
+/**
+ * Compose SUBJECT depuis les quatre champs du composeur : nom, traits, tenue,
+ * accessoire/posture. Le nom n'écrase plus les traits, il les précède.
+ */
+export function buildSubjectFromDraft(parts: {
+  nom: string;
+  traits: string;
+  outfit: string;
+  posture: string;
+}): string {
+  const nom = cleanFragment(parts.nom);
+  const traits = cleanFragment(parts.traits);
+  return buildSubject({
+    traits: [nom, traits].filter(Boolean).join(", "),
+    outfit: parts.outfit,
+    posture: parts.posture,
+  });
+}
+
+export type ActorDraft = {
+  nom: string;
+  faceRef: boolean;
+  traits: string;
+  outfit: string;
+  posture: string;
+  background: string;
+};
+
+/**
+ * Brouillon de départ du composeur : le premier acteur de la série. Ses traits
+ * commencent par son nom dans les données ; on le retire ici pour que
+ * buildSubjectFromDraft ne l'écrive pas deux fois.
+ */
+export function actorDraft(actor: Actor): ActorDraft {
+  const nom = cleanFragment(actor.nom);
+  let traits = cleanFragment(actor.traits);
+  if (nom && traits.startsWith(`${nom},`)) {
+    traits = cleanFragment(traits.slice(nom.length + 1));
+  } else if (traits === nom) {
+    traits = "";
+  }
+  return {
+    nom,
+    faceRef: false,
+    traits,
+    outfit: actor.outfit,
+    posture: actor.posture,
+    background: actor.background,
+  };
+}
+
 export function buildBackground(value: string): string {
   const fond = cleanFragment(value);
   if (!fond) return "";
@@ -332,7 +383,7 @@ export function warningsFor(input: PromptInput): Avertissement[] {
     list.push({
       id: "format",
       ton: "info",
-      texte: `Format ${input.format} : différent de la référence ${format ? "4:5" : ""}, la composition sera recomposée et le transfert de style baisse.`,
+      texte: `${input.format} diffère de la référence carrée : la composition sera recomposée.`,
     });
   }
   if (input.framing === "close" && backgroundPlanes(input.background) > 2) {
