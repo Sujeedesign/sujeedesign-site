@@ -47,7 +47,7 @@ export const faqItems = [
   {
     question: `Le prompt fonctionne-t-il avec un autre modèle que ${IMAGE_MODEL} ?`,
     answer:
-      `Non. La série a été réglée sur ${IMAGE_MODEL} : c’est ce modèle qui rend les touches opaques, les ombres sculptées et la palette sans dérive. Ailleurs, les blocs restent lisibles mais le rendu glisse vers le comic, la 3D ou le poster brillant. Si vous changez de modèle, attendez-vous à retoucher la technique et les exclusions.`,
+      `Non. La série a été réglée sur ${IMAGE_MODEL} : c’est ce modèle qui rend les formes fermées, les dégradés propres et la palette sans dérive. Ailleurs, les blocs restent lisibles mais le rendu glisse vers le comic, la 3D ou le poster brillant. Si vous changez de modèle, attendez-vous à retoucher la technique et les exclusions.`,
   },
   {
     question: "Que faire si le modèle écrit du texte sur la voiture ?",
@@ -93,7 +93,7 @@ const BLOCS: Array<{
   {
     ordre: "04",
     nom: "TECHNIQUE",
-    role: "Décrit le rendu en positif et en négatif : touches opaques, ombres sculptées, bord net sur la figure.",
+    role: "Décrit le rendu en positif et en négatif : formes fermées, dégradés maîtrisés, bord net sur la figure.",
     casse: "Comic, 3D, photo.",
     locked: true,
   },
@@ -150,7 +150,7 @@ const PIEGES = [
   },
   {
     symptome: "Peau plastique, fondu brillant",
-    cause: "dégradés doux au lieu d’ombres sculptées",
+    cause: "Le modèle glisse vers le rendu 3D ou l’aérographe",
     fix: "Ajouter « matte skin, hard terminator line »",
   },
   {
