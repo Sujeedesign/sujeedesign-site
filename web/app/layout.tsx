@@ -86,6 +86,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Modèle conteneur des articles : mesure de lecture + tableaux.
             Chargé en dernier pour l'emporter sur site.css / light.css / ds.css. */}
         <link rel="stylesheet" href={assetHref("article.css")} />
+        {/* Flux RSS des visuels : autodécouverte pour les connecteurs Pinterest. */}
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Sujeedesign — visuels"
+          href="/pinterest.xml"
+        />
       </head>
       <body id="top" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: bodyClassScript }} />
