@@ -71,7 +71,7 @@ export function useKeyArtLang(): LangContextValue {
 
 function FlagFR() {
   return (
-    <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <rect width="20" height="40" fill="#002395" />
       <rect x="20" width="20" height="40" fill="#fff" />
       <rect x="40" width="20" height="40" fill="#ED2939" />
@@ -81,7 +81,7 @@ function FlagFR() {
 
 function FlagEN() {
   return (
-    <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <rect width="60" height="40" fill="#012169" />
       <path d="M0 0 60 40M60 0 0 40" stroke="#fff" strokeWidth="9" />
       <path d="M0 0 60 40M60 0 0 40" stroke="#C8102E" strokeWidth="4" />
@@ -147,9 +147,6 @@ export function KeyArtLangSwitch() {
           onFocus={() => setLang(item)}
         >
           {item === "fr" ? <FlagFR /> : <FlagEN />}
-          <span className={styles.langCode} aria-hidden="true">
-            {item.toUpperCase()}
-          </span>
         </button>
       ))}
     </div>

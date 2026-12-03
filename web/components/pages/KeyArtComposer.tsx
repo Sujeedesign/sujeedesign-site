@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   ACTORS,
   DEFAULT_FORMAT,
@@ -48,21 +48,95 @@ const DRAFT_VIDE: Draft = {
 /** Brouillon de démonstration : le premier acteur de la série. */
 const DRAFT_DEMO: Draft = actorDraft(ACTORS[0]!);
 
+/**
+ * Pictogramme de cadrage : une silhouette de face, coupée à l'endroit exact que
+ * décrit le prompt. L'échelle change d'un cadrage à l'autre, la caméra non.
+ */
+const FRAMING_FIGURE: Record<FramingKey, { scale: number; feet: number }> = {
+  wide: { scale: 0.25, feet: 48 },
+  american: { scale: 0.56, feet: 80 },
+  waist: { scale: 0.74, feet: 102 },
+  close: { scale: 1.18, feet: 132 },
+  full: { scale: 0.42, feet: 50 },
+};
+
 function FramingGlyph({ framing }: { framing: FramingKey }) {
-  const scale: Record<FramingKey, number> = {
-    wide: 0.42,
-    american: 0.78,
-    waist: 1.05,
-    close: 1.75,
-    full: 0.62,
-  };
-  const s = scale[framing];
+  const uid = useId().replace(/:/g, "");
+  const { scale, feet } = FRAMING_FIGURE[framing];
+  const stroke = 1.5 / scale;
+
   return (
-    <svg viewBox="0 0 44 52" className={styles.glyph} aria-hidden="true" focusable="false">
-      <rect x="0.5" y="0.5" width="43" height="51" fill="none" stroke="currentColor" opacity="0.35" />
-      <g transform={`translate(22 46) scale(${s})`} fill="currentColor">
-        <circle cx="0" cy="-34" r="4.5" />
-        <path d="M-5 -29 h10 l2 16 h-3 l-1.5 12 h-2.5 l-.5 -12 h-2 l-.5 12 h-2.5 l-1.5 -12 h-3 Z" />
+    <svg
+      viewBox="0 0 48 56"
+      className={styles.glyph}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <clipPath id={`clip-${uid}`}>
+          <rect x="0.75" y="0.75" width="46.5" height="54.5" rx="2.5" />
+        </clipPath>
+      </defs>
+
+      <rect
+        x="0.75"
+        y="0.75"
+        width="46.5"
+        height="54.5"
+        rx="2.5"
+        className={styles.glyphFrame}
+      />
+
+      <g clipPath={`url(#clip-${uid})`}>
+        {framing === "wide" ? (
+          <>
+            <path d="M0.5 37h47" className={styles.glyphGround} />
+            <path d="M5 37V28h7v9M33 37v-6h9v6" className={styles.glyphSet} />
+          </>
+        ) : null}
+
+        {framing === "full" ? (
+          <path d="M0.5 51h47" className={styles.glyphGround} />
+        ) : null}
+
+        {framing === "close" ? (
+          <>
+            <path d="M3 16h9v14H3zM36 12h9v18h-9z" className={styles.glyphSet} />
+            <path d="M0.5 34h47" className={styles.glyphGround} />
+          </>
+        ) : null}
+
+        <g transform={`translate(24 ${feet}) scale(${scale})`}>
+          <circle
+            cx="0"
+            cy="-88"
+            r="9"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={stroke}
+          />
+          <path
+            d="M-11 -76h22l2 36h-26z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={stroke}
+            strokeLinejoin="round"
+          />
+          <path
+            d="M-11 -74l-6 28M11 -74l6 28"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={stroke}
+            strokeLinecap="round"
+          />
+          <path
+            d="M-6 -40v38M6 -40v38"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={stroke}
+            strokeLinecap="round"
+          />
+        </g>
       </g>
     </svg>
   );

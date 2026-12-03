@@ -345,8 +345,12 @@ describe("page bilingue", () => {
     expect(switcher).toContain("onMouseEnter");
     expect(switcher).toContain("onClick");
     expect(switcher).toContain('aria-label={c.sw[item]}');
+    // Drapeaux ronds, sans code texte sous le drapeau.
+    expect(switcher).not.toContain("langCode");
+    expect(switcher).toContain('preserveAspectRatio="xMidYMid slice"');
     const css = await readFile("components/pages/PromptsKeyArt.module.css", "utf8");
     expect(css).toContain(".langSwitch {");
     expect(css).toContain("position: fixed");
+    expect(css).toContain(".langBtn svg {");
   });
 });

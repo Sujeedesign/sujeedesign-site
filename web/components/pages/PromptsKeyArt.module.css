@@ -727,8 +727,30 @@
 }
 
 .glyph {
-  width: 30px;
-  height: 36px;
+  width: 38px;
+  height: 44px;
+  color: currentColor;
+}
+
+.glyphFrame {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.3;
+}
+
+.glyphGround {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.34;
+}
+
+.glyphSet {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.26;
 }
 
 .optionLabel {
@@ -2085,7 +2107,7 @@
 
 .langSwitch {
   position: fixed;
-  right: 16px;
+  right: 18px;
   top: 50%;
   z-index: 90;
   display: flex;
@@ -2093,66 +2115,78 @@
   gap: 6px;
   padding: 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(10, 10, 11, 0.12);
-  box-shadow: 0 14px 34px rgba(10, 10, 11, 0.14);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(10, 10, 11, 0.08);
+  box-shadow:
+    0 1px 2px rgba(10, 10, 11, 0.06),
+    0 14px 38px rgba(10, 10, 11, 0.18);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
   transform: translateY(-50%);
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.langSwitch:hover {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 1px 2px rgba(10, 10, 11, 0.06),
+    0 18px 44px rgba(10, 10, 11, 0.22);
 }
 
 .langBtn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  width: 44px;
-  padding: 4px 0 3px;
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 34px;
+  padding: 0;
   border: 0;
-  border-radius: 7px;
+  border-radius: 50%;
   background: none;
   cursor: pointer;
   opacity: 0.62;
-  filter: saturate(0.55);
-  transition: opacity 0.16s ease, filter 0.16s ease, background 0.16s ease,
-    box-shadow 0.16s ease;
+  filter: saturate(0.5);
+  transition: opacity 0.18s ease, filter 0.18s ease, transform 0.18s ease;
 }
 
 .langBtn svg {
   display: block;
-  width: 34px;
-  height: 23px;
-  border-radius: 3px;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
   overflow: hidden;
 }
 
-.langCode {
-  font-family: var(--mono);
-  font-size: 9px;
-  line-height: 1;
-  letter-spacing: 0.14em;
-  color: var(--ink, #0a0a0b);
-  transition: color 0.16s ease;
+/* Filet intérieur : évite l'effet sticker, garde le drapeau net sur le blanc. */
+.langBtn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(10, 10, 11, 0.18);
+  transition: box-shadow 0.18s ease;
 }
 
 .langBtn:hover {
-  opacity: 0.85;
-  filter: saturate(0.8);
+  opacity: 0.92;
+  filter: saturate(0.85);
 }
 
 .langBtnOn {
   opacity: 1;
   filter: none;
-  background: #0a0a0b;
-  box-shadow: 0 0 0 2px #c9340f;
+  transform: scale(1.02);
 }
 
-.langBtnOn .langCode {
-  color: #fff;
+.langBtnOn::after {
+  box-shadow:
+    inset 0 0 0 1px rgba(10, 10, 11, 0.2),
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 0 3px rgba(10, 10, 11, 0.82);
 }
 
 .langBtn:focus-visible {
-  outline: 2px solid #0a0a0b;
-  outline-offset: 2px;
+  outline: 2px solid #c9340f;
+  outline-offset: 3px;
   opacity: 1;
   filter: none;
 }
@@ -2167,24 +2201,15 @@
     left: 50%;
     top: auto;
     bottom: calc(12px + var(--keyart-lang-lift, 0px) + env(safe-area-inset-bottom, 0px));
-    padding: 4px;
-    gap: 4px;
+    padding: 5px;
+    gap: 5px;
     transform: translateX(-50%);
     flex-direction: row;
   }
 
   .langBtn {
-    width: 38px;
-    padding: 3px 0 2px;
-  }
-
-  .langBtn svg {
     width: 30px;
-    height: 20px;
-  }
-
-  .langCode {
-    font-size: 8px;
+    height: 30px;
   }
 
   /* Le sélecteur est fixe : on réserve sa hauteur en fin de page. */
@@ -2195,7 +2220,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .langBtn {
+  .langBtn,
+  .langSwitch {
     transition: none;
   }
 }
