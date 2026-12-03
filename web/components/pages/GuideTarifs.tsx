@@ -130,13 +130,14 @@ export function GuideTarifs({ data }: { data: TarifsData }) {
                 {data.method.paragraphs.map((paragraph) => (
                   <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                 ))}
+
+                <Faq items={data.faq.map((item) => ({ ...item }))} />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <Faq items={data.faq.map((item) => ({ ...item }))} />
 
       <section className="section">
         <div className="wrap">

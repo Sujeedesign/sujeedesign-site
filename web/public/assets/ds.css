@@ -899,3 +899,12 @@ footer.sf .sf__social a:focus-visible span{ color: #0A0A09; }
   /* le bandeau cookies occupe le bas de l'écran : on libère la place */
   body:has(#cookie-banner) footer.sf{ padding-bottom: 226px; }
 }
+
+/* La pastille « Créer mon projet » recouvrait la dernière ligne du footer
+   (réseaux, mentions) une fois le bandeau cookies refermé, le footer
+   retombant à 18 px de padding bas. On réserve sa hauteur sur les pages
+   qui la montent, sans toucher aux pages sans CTA. Les règles du bandeau
+   cookies, plus spécifiques, gardent la priorité quand il est affiché. */
+body:has([class*="FloatingCta_root"]) footer.sf{
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}

@@ -120,13 +120,14 @@ export function LandingOffer({ data }: { data: LandingData }) {
                     ) : null}
                   </section>
                 ))}
+
+                <Faq items={data.faq.map((item) => ({ ...item }))} title="Questions fréquentes" />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <Faq items={data.faq.map((item) => ({ ...item }))} title="Questions fréquentes" />
 
       <section className="section">
         <div className="wrap">
