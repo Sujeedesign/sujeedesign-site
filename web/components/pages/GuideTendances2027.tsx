@@ -753,7 +753,8 @@ export function GuideTendances2027() {
                 <p>
                   Ensuite, on chiffre. Chez nous, une refonte complète tourne autour de
                   1 900 € en moyenne pour 3,5 à 5,5 jours de travail. Un site vitrine sur
-                  mesure démarre à 2 000 €, un WordPress à 2 750 €, une boutique Shopify à
+                  mesure démarre à 2 000 €, un WordPress à 2 750 €, une{" "}
+                  <Link href={routes.landingShopify}>boutique Shopify</Link> à
                   4 000 €. Ces repères viennent de notre{" "}
                   <Link href={routes.guidePrixSite}>guide des prix d&apos;un site</Link>, pas
                   d&apos;une moyenne d&apos;agence. Pour voir comment ces postes se
