@@ -6,9 +6,10 @@ import { routes, realisationPath, serviceHref } from "@/lib/routes";
 import styles from "./GuideTendances2027.module.css";
 
 export const pageMeta = {
-  title: "Tendances web design 2027 : 8 signaux à suivre",
+  // 45 caractères : le gabarit ajoute « — Sujee Design » et garde le titre sous 60.
+  title: "Tendances web design et design graphique 2027",
   description:
-    "Tendances web design et design graphique 2027 : huit signaux relevés sur des sites réels, de la typographie au logo. Ce qui change pour une PME.",
+    "Tendances design graphique et web design 2027 : huit signaux relevés sur des sites réels, du logo à la typographie, et ce qui vaut le coup pour une PME.",
 };
 
 /**
@@ -114,7 +115,7 @@ export function GuideTendances2027() {
                 ignorer quand on tient un budget.
               </p>
               <p className={styles.byline}>
-                Par Sujeepan Sabesan · 10 novembre 2026, mis à jour le 25 novembre 2026 · 13
+                Par Sujeepan Sabesan · 10 novembre 2026, mis à jour le 2 décembre 2026 · 13
                 min de lecture
               </p>
             </div>
@@ -641,9 +642,12 @@ export function GuideTendances2027() {
                   <Link href={serviceHref("identite-de-marque")}>
                     notre offre identité de marque
                   </Link>
-                  , <Link href={realisationPath("logofolio")}>les logos du studio</Link>, ou
+                  , <Link href={realisationPath("logofolio")}>les logos du studio</Link> ou
                   directement le{" "}
                   <Link href={routes.testerSonLogo}>test de lisibilité de votre logo</Link>.
+                  Côté budget, le <Link href={routes.guidePrixLogo}>prix d&apos;un logo</Link>{" "}
+                  et le <Link href={routes.guidePrixIdentite}>prix d&apos;une identité visuelle</Link>{" "}
+                  donnent les fourchettes, poste par poste.
                 </p>
 
                 <h2 id="chiffres">Les cinq chiffres à retenir</h2>
