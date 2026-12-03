@@ -31,15 +31,15 @@ export default function Page() {
             PATH,
             pageMeta.title,
             pageMeta.description,
-            "2026-12-02T09:00:00+01:00",
-            "2026-12-02T09:00:00+01:00",
+            "2026-12-03T09:00:00+01:00",
+            "2026-12-03T09:00:00+01:00",
           ),
           // La réponse « En bref » est visible en haut de page : elle entre en tête du FAQPage.
           faqNode(PATH, [aeo, ...faqItems]),
           breadcrumbNode([
             { name: "Accueil", path: routes.home },
             { name: "Ressources", path: routes.ressources },
-            { name: "Prompts key art", path: PATH },
+            { name: "Prompts key art GTA VI", path: PATH },
           ]),
         ])}
       />

@@ -124,9 +124,9 @@ const PREPARER: Entree[] = [
     href: routes.promptsKeyArtGta,
     num: "08",
     kind: "Prompts",
-    title: "Composeur de prompt key art",
+    title: "Prompts key art Rockstar GTA VI",
     text:
-      "Un acteur, un cadrage, un format : le prompt complet se compose et se copie. Socle verrouillé, cinq cadrages, aperçu du cadre.",
+      "Quatre prompts prêts à copier pour GPT Image 2.6, puis un composeur : sujet, cadrage et format changent sans casser le style.",
     more: "Composer mon prompt",
   },
 ];

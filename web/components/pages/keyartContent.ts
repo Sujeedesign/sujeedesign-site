@@ -16,12 +16,12 @@ export const DEFAULT_LANG: Lang = "en";
 
 const fr = {
   meta: {
-    title: "Composeur de prompt key art façon GTA VI",
+    title: "Prompts key art Rockstar GTA VI · GPT Image 2.6",
     description:
-      "Quatre prompts complets prêts à copier, puis un composeur pour changer de sujet, de cadrage et de format sans casser le style de la série.",
+      "Quatre prompts key art Rockstar GTA VI prêts à copier, réglés pour GPT Image 2.6, et un composeur pour changer sujet, cadrage et format.",
   },
   aeo: {
-    question: "Comment écrire le prompt d’une affiche façon key art de jeu vidéo ?",
+    question: "Comment écrire un prompt key art façon Rockstar GTA VI pour GPT Image 2.6 ?",
     answer:
       "On sépare ce qui définit le style de ce qui décrit la scène. Cinq blocs restent verrouillés : style master, palette en hexadécimaux, technique décrite en positif et en négatif, exclusions, caméra en contre-plongée. Quatre lignes seulement changent : format, cadrage, sujet, arrière-plan. Le prompt s’ouvre sur le style et se ferme sur « No text, no logo. », parce qu’un modèle lit le début et la fin et perd le milieu.",
   },
@@ -35,9 +35,9 @@ const fr = {
     kicker: "Ressources · Direction artistique",
     kickerMore: "Composeur",
     badge: "modèle unique",
-    titlePre: "Une affiche façon ",
+    titlePre: "Le key art Rockstar ",
     titleAccent: "GTA VI",
-    titlePost: ", et son prompt, en trois clics.",
+    titlePost: ", et son prompt GPT Image 2.6, en trois clics.",
     lead: `Quatre prompts complets sont prêts à copier, réglés pour ${IMAGE_MODEL} et pour lui seul. Une image de référence reste obligatoire : c’est elle que le socle échantillonne.`,
     ctaPrimary: "Voir la série",
     ctaSecondary: "Composer mon prompt",
@@ -58,7 +58,7 @@ const fr = {
   },
   serie: {
     num: "01 · La série",
-    title: "Quatre prompts complets, prêts à copier",
+    title: "Quatre prompts GPT Image 2.6, prêts à copier",
     lead: "Plan américain, une seule image de référence. Copiez le prompt, joignez la référence, générez. Les quatre sortent du même socle : c’est ce qui fait la série.",
     plate: "Planche",
     copy: "Copier le prompt",
@@ -254,12 +254,12 @@ export type Copy = typeof fr;
 
 const en: Copy = {
   meta: {
-    title: "GTA VI key art prompt composer",
+    title: "Rockstar GTA VI key art prompts · GPT Image 2.6",
     description:
-      "Four complete prompts ready to copy, then a composer to change the subject, framing and format without breaking the series style.",
+      "Four Rockstar GTA VI key art prompts ready to copy, tuned for GPT Image 2.6, plus a composer to change subject, framing and format.",
   },
   aeo: {
-    question: "How do you write the prompt for a video game key art poster?",
+    question: "How do you write a Rockstar GTA VI key art prompt for GPT Image 2.6?",
     answer:
       "Separate what defines the style from what describes the scene. Five blocks stay locked: style master, palette in hex values, technique described in both positive and negative, exclusions, low-angle camera. Only four lines change: format, framing, subject, background. The prompt opens on the style and closes on “No text, no logo.”, because a model reads the start and the end and loses the middle.",
   },
@@ -273,9 +273,9 @@ const en: Copy = {
     kicker: "Resources · Art direction",
     kickerMore: "Composer",
     badge: "single model",
-    titlePre: "A poster in the manner of ",
+    titlePre: "The Rockstar ",
     titleAccent: "GTA VI",
-    titlePost: ", and its prompt, in three clicks.",
+    titlePost: " key art and its GPT Image 2.6 prompt, in three clicks.",
     lead: `Four complete prompts are ready to copy, tuned for ${IMAGE_MODEL} and for it alone. A reference image stays mandatory: the base samples it for the palette, the grain and the light.`,
     ctaPrimary: "See the series",
     ctaSecondary: "Build my prompt",
@@ -297,7 +297,7 @@ const en: Copy = {
   },
   serie: {
     num: "01 · The series",
-    title: "Four complete prompts, ready to copy",
+    title: "Four GPT Image 2.6 prompts, ready to copy",
     lead: "American shot, a single reference image. Copy the prompt, attach the reference, generate. All four come out of the same base: that is what makes the series.",
     plate: "Plate",
     copy: "Copy the prompt",
