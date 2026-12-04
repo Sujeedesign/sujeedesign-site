@@ -41,6 +41,38 @@ export const projectVideos: Record<string, ProjectVideo[]> = {
       },
     },
   ],
+  "xviii-xix": [
+    {
+      mp4: "/assets/video/xviii-xix/film-xviii-xix.mp4",
+      webm: "/assets/video/xviii-xix/film-xviii-xix.webm",
+      poster: "/assets/video/xviii-xix/poster-film.jpg",
+      title: "XVIII•XIX — Émancipation discrète",
+      caption: "Film de marque, 51 secondes",
+      width: 1600,
+      height: 900,
+      section: {
+        label: "Le film",
+        title: "Émancipation discrète",
+        intro: "Le second film de la duologie, 51 secondes, dans son montage final.",
+      },
+    },
+  ],
+  prevenzione: [
+    {
+      mp4: "/assets/video/prevenzione/film-prevenzione.mp4",
+      webm: "/assets/video/prevenzione/film-prevenzione.webm",
+      poster: "/assets/video/prevenzione/poster-film.jpg",
+      title: "Prevenzione — Le Quartier",
+      caption: "Film de marque, 50 secondes",
+      width: 1600,
+      height: 900,
+      section: {
+        label: "Le film",
+        title: "La Remontée",
+        intro: "Le premier film de la duologie, 50 secondes, dans son montage final.",
+      },
+    },
+  ],
   "societe-generale-voeux-2018": [
     {
       mp4: "/assets/video/societe-generale-voeux-2018/claisse.mp4",
