@@ -6,10 +6,10 @@ import { routes, realisationPath, serviceHref } from "@/lib/routes";
 import styles from "./GuideTendances2027.module.css";
 
 export const pageMeta = {
-  // 45 caractères : le gabarit ajoute « — Sujee Design » et garde le titre sous 60.
-  title: "Tendances web design et design graphique 2027",
+  // 43 caractères : le gabarit ajoute « — Sujee Design » et garde le titre sous 60.
+  title: "8 tendances design graphique 2027 à copier",
   description:
-    "Tendances design graphique et web design 2027 : huit signaux relevés sur des sites réels, du logo à la typographie, et ce qui vaut le coup pour une PME.",
+    "Logo, typographies, couleurs, mise en page : huit tendances design graphique et web 2027 repérées sur des sites réels, et ce qui sert vraiment une PME.",
 };
 
 /**
