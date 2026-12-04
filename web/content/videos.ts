@@ -36,7 +36,7 @@ export const projectVideos: Record<string, ProjectVideo[]> = {
       height: 900,
       section: {
         label: "Le film",
-        title: "Le film, en entier",
+        title: "Harmozo, JUSTE",
         intro: "Le film de marque, 58 secondes, dans son montage final.",
       },
     },
