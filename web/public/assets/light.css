@@ -210,7 +210,9 @@ footer .foot a{color:#B8B2A6}
 .hero--proj .scrollcue .bar::after{background:#F4F4F1}
 
 @media (max-width:900px){
-  .hero--proj{padding-bottom:clamp(96px,14vh,130px);min-height:100svh}
+  /* Contenu pousse vers le bas de l'ecran : Sujee voulait le texte et le CTA
+     plus pres du bord. On ne garde que la marge de securite iOS. */
+  .hero--proj{padding-bottom:calc(clamp(20px,4.5vh,40px) + env(safe-area-inset-bottom,0px) + var(--consent-h,0px));min-height:100svh}
   .hero__content{max-width:100%}
   .hero__still{right:-10vw;width:130vw;height:56%;opacity:.92}
   .hero__word{display:none;font-size:30vw;bottom:6vw;right:-3vw;opacity:.8}

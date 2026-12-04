@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CONSENT_KEY, GA_MEASUREMENT_ID } from "@/lib/analytics";
 
 type Choice = "granted" | "denied" | null;
@@ -16,6 +16,7 @@ type Choice = "granted" | "denied" | null;
 export function Analytics() {
   const [choice, setChoice] = useState<Choice>(null);
   const [ready, setReady] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!GA_MEASUREMENT_ID) return;
@@ -23,6 +24,29 @@ export function Analytics() {
     setChoice(stored === "granted" ? "granted" : stored === "denied" ? "denied" : null);
     setReady(true);
   }, []);
+
+  // Le bandeau est posé en bas de l'écran et masquerait le bouton du hero sur
+  // un petit téléphone. On publie sa hauteur en `--consent-h` pour que le hero
+  // remonte son contenu tant qu'il est visible.
+  useEffect(() => {
+    const root = document.documentElement;
+    const node = choice === null ? bannerRef.current : null;
+    if (!node) {
+      root.style.removeProperty("--consent-h");
+      return;
+    }
+    const setVar = () => {
+      const bottom = parseFloat(getComputedStyle(node).bottom) || 0;
+      root.style.setProperty("--consent-h", `${Math.round(node.offsetHeight + bottom)}px`);
+    };
+    setVar();
+    const observer = new ResizeObserver(setVar);
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--consent-h");
+    };
+  }, [choice, ready]);
 
   function decide(value: "granted" | "denied") {
     window.localStorage.setItem(CONSENT_KEY, value);
@@ -49,6 +73,7 @@ gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{anonymize_ip:true});
       {choice === null ? (
         <div
           id="cookie-banner"
+          ref={bannerRef}
           className="cookie-banner"
           role="dialog"
           aria-label="Mesure d'audience"
