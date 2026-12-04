@@ -20,6 +20,7 @@ export function ProjetCase({ project, projects }: { project: Project; projects: 
   const services = linkedServices(project);
   const related = relatedProjects(project, 2, projects);
   const videos = projectVideos[project.slug] ?? [];
+  const films = videos[0]?.section;
   const meta = [
     { label: "Client", value: project.client },
     { label: "Année", value: project.year },
@@ -69,11 +70,13 @@ export function ProjetCase({ project, projects }: { project: Project; projects: 
             <div className="chapter">
               <div className="k">
                 <b>Films</b>
-                Les deux animations
+                {films?.label ?? (videos.length > 1 ? "Les films" : "Le film")}
               </div>
               <div>
-                <h2 id="films-titre">Les vœux, en mouvement</h2>
-                <p>Les deux films diffusés pour les vœux 2018, dans leur montage final.</p>
+                <h2 id="films-titre">
+                  {films?.title ?? (videos.length > 1 ? "Les films" : "Le film")}
+                </h2>
+                <p>{films?.intro ?? "Le montage final."}</p>
                 <div className="pj-film-list">
                   {videos.map((video) => (
                     <figure className="pj-film" key={video.mp4}>

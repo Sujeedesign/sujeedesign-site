@@ -1,8 +1,9 @@
 import type { HomeContent } from "@/lib/content/schema";
 import { coverOf, getProject, type Project } from "@/content/projects";
 import { CoverPicture } from "@/components/CoverPicture";
+import { HeroVideo } from "@/components/home/HeroVideo";
+import { heroFilm } from "@/content/hero-video";
 import { findProject } from "@/lib/content/catalogue";
-import { webpSrcSet } from "@/lib/images";
 import { routes } from "@/lib/routes";
 
 const arrow = (
@@ -33,28 +34,29 @@ const staticFeatured = getProject("elerya");
    sur la première image de la galerie si aucune couverture n'est définie. */
 export function Hero({ doc, projects }: { doc: HomeContent; projects: Project[] }) {
   const { hero } = doc;
-  const featured = findProject(projects, "elerya") ?? projects[0] ?? staticFeatured;
+  const fallback = findProject(projects, "elerya") ?? projects[0] ?? staticFeatured;
+  // Le film déclare son projet : sa couverture devient l'affiche et le nom du
+  // hero, pour que l'image, la vidéo et le lien restent cohérents.
+  const featured =
+    (heroFilm ? findProject(projects, heroFilm.project) : undefined) ?? fallback;
   const heroPhoto = featured?.cover ?? featured?.images[0];
   return (
     <header className="hero hero--proj">
       <div className="hero__bg" aria-hidden="true">
-        {heroPhoto ? (
+        {featured && heroPhoto ? (
           // LCP : chargée en priorité, sans décalage de mise en page (dimensions
           // déclarées), et lue dès l'arrivée sans attendre le lazy loading.
-          // WebP en premier (3 largeurs), JPEG en repli.
-          <picture>
-            <source type="image/webp" srcSet={webpSrcSet(heroPhoto.src)} sizes="100vw" />
-            <img
-              className="hero__photo"
-              src={heroPhoto.src}
-              alt=""
-              width={heroPhoto.width}
-              height={heroPhoto.height}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
+          // WebP en premier (3 largeurs), JPEG en repli, portrait sous 720 px.
+          <CoverPicture
+            project={featured}
+            alt=""
+            className="hero__photo"
+            loading="eager"
+            fetchPriority="high"
+            sizes="100vw"
+          />
         ) : null}
+        {heroFilm && heroPhoto ? <HeroVideo film={heroFilm} /> : null}
         <span className="hero__word">{featured?.name ?? ""}</span>
       </div>
       <span className="hero__veil" aria-hidden="true"></span>

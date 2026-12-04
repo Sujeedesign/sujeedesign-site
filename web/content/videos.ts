@@ -17,9 +17,30 @@ export type ProjectVideo = {
   caption: string;
   width: number;
   height: number;
+  /**
+   * Habillage de la section « Films » de la fiche. Porté par le premier film
+   * du projet ; sans lui, la section parle du film au singulier.
+   */
+  section?: { label: string; title: string; intro: string };
 };
 
 export const projectVideos: Record<string, ProjectVideo[]> = {
+  harmozo: [
+    {
+      mp4: "/assets/video/harmozo/film-harmozo.mp4",
+      webm: "/assets/video/harmozo/film-harmozo.webm",
+      poster: "/assets/video/harmozo/poster-film.jpg",
+      title: "Harmozo — JUSTE",
+      caption: "Film de marque, 58 secondes",
+      width: 1600,
+      height: 900,
+      section: {
+        label: "Le film",
+        title: "Le film, en entier",
+        intro: "Le film de marque, 58 secondes, dans son montage final.",
+      },
+    },
+  ],
   "societe-generale-voeux-2018": [
     {
       mp4: "/assets/video/societe-generale-voeux-2018/claisse.mp4",
@@ -29,6 +50,11 @@ export const projectVideos: Record<string, ProjectVideo[]> = {
       caption: "Film de vœux 2018, 25 secondes, animation After Effects",
       width: 1280,
       height: 720,
+      section: {
+        label: "Les deux animations",
+        title: "Les vœux, en mouvement",
+        intro: "Les deux films diffusés pour les vœux 2018, dans leur montage final.",
+      },
     },
     {
       mp4: "/assets/video/societe-generale-voeux-2018/granet.mp4",

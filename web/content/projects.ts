@@ -1065,6 +1065,119 @@ export const projects: Project[] = [
     tags: ["Direction artistique", "Motion design", "Animation"],
     tone: "paper",
   },
+  {
+    slug: "harmozo",
+    index: "12",
+    name: "Harmozo",
+    client: "Harmozo",
+    year: "2026",
+    city: "Paris",
+    disciplines: ["Direction artistique", "Film", "Identité visuelle"],
+    pitch:
+      "Le premier parfum d’Harmozo, JUSTE, et son film : quatre femmes de Paris Nord, des marches du Sacré-Cœur au playground, une rue de Barbès, une salle de boxe.",
+    scope:
+      "Direction artistique, découpage, génération d’images, montage, habillage typographique et carton de marque",
+    duration: "1 film, 58 s",
+    cover: {
+      src: "/assets/img/projet/harmozo/cover.jpg",
+      alt: "Les marches du Sacré-Cœur au crépuscule, la foule massée devant la basilique",
+      width: 1920,
+      height: 1280,
+    },
+    coverPortrait: {
+      src: "/assets/img/projet/harmozo/cover-portrait.jpg",
+      alt: "Le flacon de JUSTE, étiquette HARMOZO PARIS, posé sur une marche devant le Sacré-Cœur",
+      width: 1080,
+      height: 1920,
+    },
+    sections: [
+      {
+        k: "01",
+        label: "Contexte",
+        title: "Une marque née à Paris Nord",
+        paragraphs: [
+          "Harmozo est une maison de parfum française née à Paris Nord, autour d’un premier jus, JUSTE. Le nom vient du grec harmozo, ajuster : pas l’harmonie comme état, l’accord comme geste.",
+          "Le film devait porter cette idée sans la commenter. Quatre femmes de l’immigration, voilées ou fidèles à leur culture, filmées comme des déesses de la guerre : basse caméra, contre-jour, lenteur. Jamais comme un costume.",
+        ],
+      },
+      {
+        k: "02",
+        label: "Décision",
+        title: "Le quartier comme plateau",
+        paragraphs: [
+          "Le film traverse Paris Nord sans le visiter : les marches du Sacré-Cœur au crépuscule, un playground de basket, une rue de Barbès, une salle de boxe. Chaque décor est un terrain, pas une carte postale.",
+          "Un même fil doré relie les quatre portraits, masque de maille, bijoux de tête, collier. Quatre visages, une seule lumière, et un montage qui ne s’attarde jamais : la caméra accompagne le geste, elle ne le commente pas.",
+        ],
+        bullets: [
+          "Quatre femmes, quatre gestes : la planche, le ballon, le pan de tissu, les gants",
+          "Aucun ralenti décoratif, aucune musique pseudo-orientale, aucun sourire final",
+          "Film généré en IA, un visage de référence par personnage pour tenir la continuité",
+          "Un seul carton de marque, à la fin, sans slogan",
+        ],
+      },
+      {
+        k: "03",
+        label: "Résultat",
+        title: "Le flacon arrive en dernier",
+        paragraphs: [
+          "Le produit n’apparaît qu’à la dernière seconde : le flacon de JUSTE posé sur une marche, les quatre femmes qui montent vers la basilique, HARMOZO PARIS au carton. Le parfum ne coupe pas le récit, il le conclut.",
+          "Le film se termine sur elles, de dos, et sur le flacon. Pas de slogan, pas de promesse : la marque signe, elle ne conclut pas.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/assets/img/projet/harmozo/01.jpg",
+        alt: "Une femme de dos, foulard bleu foncé, face à la foule massée devant le Sacré-Cœur",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        src: "/assets/img/projet/harmozo/02.jpg",
+        alt: "Une femme en pull à motifs tient un ballon de basket sur un playground urbain",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        src: "/assets/img/projet/harmozo/03.jpg",
+        alt: "Une femme de dos, natte ornée de jasmin, marche dans une rue commerçante couverte",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        src: "/assets/img/projet/harmozo/04.jpg",
+        alt: "Une femme face à un homme ganté dans une salle de boxe au mur vert",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        src: "/assets/img/projet/harmozo/05.jpg",
+        alt: "Une femme portant bijou de tête, anneau de nez et collier dorés, dans un couloir flou",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        src: "/assets/img/projet/harmozo/06.jpg",
+        alt: "Une femme en voile noir, marques faciales sur le front, devant un mur vert",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        src: "/assets/img/projet/harmozo/07.jpg",
+        alt: "Des femmes en foulards et bijoux dorés dans un espace intérieur à colonnes",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        src: "/assets/img/projet/harmozo/08.jpg",
+        alt: "Le flacon de JUSTE posé sur une marche, des silhouettes montent vers le Sacré-Cœur",
+        width: 1920,
+        height: 1080,
+      },
+    ],
+    tags: ["Direction artistique", "Film", "Identité visuelle", "Paris"],
+    tone: "dark",
+  },
 ];
 
 export const projectSlugs = projects.map((project) => project.slug);
