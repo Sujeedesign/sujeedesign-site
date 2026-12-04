@@ -908,3 +908,15 @@ footer.sf .sf__social a:focus-visible span{ color: #0A0A09; }
 body:has([class*="FloatingCta_root"]) footer.sf{
   padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
+
+/* ---------- 5. Garde-fou mobile : un libellé long ne doit jamais
+   élargir la page. À 390 px, « Voir les cinq prestations… » (473 px,
+   white-space:nowrap) portait la mise en page à 492 px et coupait
+   tout le côté droit de l'accueil. ---------- */
+@media (max-width:640px){
+  .btn-line, .btn-fill, .btn-line--light, .btn-fill--light,
+  .nav-cta, .btn{
+    white-space: normal;
+    max-width: 100%;
+  }
+}
