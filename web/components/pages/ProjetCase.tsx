@@ -172,7 +172,7 @@ export function ProjetCase({ project, projects }: { project: Project; projects: 
                   >
                     {coverOf(entry) ? (
                       <span className="case__bg" aria-hidden="true">
-                        <CoverPicture project={entry} alt="" loading="lazy" />
+                        <CoverPicture project={entry} alt="" loading="lazy" sizes="(max-width: 720px) 100vw, 90vw" />
                       </span>
                     ) : null}
                     <div className="case__top">

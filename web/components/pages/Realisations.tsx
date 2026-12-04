@@ -108,6 +108,7 @@ export function Realisations({ doc, projects }: { doc?: PageDoc; projects: Proje
                   project={project}
                   className="rl-p__img"
                   loading={i < 2 ? "eager" : "lazy"}
+                  sizes="100vw"
                 />
                 {/* haut : type de projet à gauche, client et année à droite */}
                 <div className="rl-p__top">

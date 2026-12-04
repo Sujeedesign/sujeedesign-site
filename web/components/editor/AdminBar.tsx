@@ -164,6 +164,11 @@ export default function AdminBar() {
     // Sans marqueur, un refus précédent ne doit pas coller : la session a pu
     // être ouverte entre-temps dans un autre onglet.
     if (!marker) setDenied(false);
+    // Sans marqueur, inutile d'interroger l'API : le cookie de session est
+    // httpOnly, mais le marqueur lisible est posé au même moment par le back
+    // office. Un appel par visite anonyme produisait un 401 dans la console
+    // et un aller-retour réseau pour rien.
+    if (!marker) return;
     let alive = true;
     probe(slug)
       .then((data) => {

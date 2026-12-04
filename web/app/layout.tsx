@@ -70,12 +70,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Polices auto-hébergées : plus de requête vers fonts.googleapis.com
+            (une feuille bloquante et deux connexions en moins au premier rendu). */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap"
-          rel="stylesheet"
+          rel="preload"
+          href="/assets/fonts/bricolage-grotesque-200-800-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
         />
+        <link rel="stylesheet" href={assetHref("fonts.css")} />
         {/* CSS du v5, copiés à l'identique : rendu pixel-équivalent.
             `?v=<hash>` : les noms ne sont pas versionnés, le paramètre évite qu'un
             cache long serve une feuille périmée après déploiement. */}

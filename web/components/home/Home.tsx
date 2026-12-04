@@ -6,6 +6,10 @@ import { heroFilm } from "@/content/hero-video";
 import { findProject } from "@/lib/content/catalogue";
 import { routes } from "@/lib/routes";
 
+// Cartes empilées pleine largeur : viser ~92vw évite de charger la variante
+// 960 pour un rendu à 378 px sur mobile.
+const CASE_SIZES = "(max-width: 720px) 92vw, 90vw";
+
 const arrow = (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path
@@ -252,7 +256,7 @@ function CaseMedia({ href, kind, projects }: { href: string; kind: "pack" | "sig
   if (!project || !image) return <CaseVisual kind={kind} />;
   return (
     <div className="case__visual case__visual--photo">
-      <CoverPicture project={project} alt={image.alt} loading="lazy" />
+      <CoverPicture project={project} alt={image.alt} loading="lazy" sizes={CASE_SIZES} />
     </div>
   );
 }
@@ -298,11 +302,10 @@ export function Cases({ doc, projects }: { doc: HomeContent; projects: Project[]
                 href={item.href}
                 className={`${caseClass[item.tone]}${hasCover ? " case--photo" : ""}`}
                 style={item.tone === "ui" ? { background: "#080807" } : undefined}
-                aria-labelledby={item.id}
               >
                 {project && hasCover ? (
                   <span className="case__bg" aria-hidden="true">
-                    <CoverPicture project={project} alt="" loading="lazy" />
+                    <CoverPicture project={project} alt="" loading="lazy" sizes={CASE_SIZES} />
                   </span>
                 ) : null}
               <div className="case__top">

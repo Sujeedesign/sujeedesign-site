@@ -743,6 +743,11 @@ footer.sf .sf__reach{
 }
 footer.sf .sf__reach a{
   font-size: 12.5px;
+  /* Cible tactile : 20 px de haut pour 12,5 px de texte, sous le minimum de
+     24 px (WCAG 2.5.8). La hauteur mini ne change pas la largeur. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: #C9C3B6;
   text-decoration: none;
   border: 0;
@@ -797,7 +802,9 @@ footer.sf .sf__vtc{
   font-size: 9px;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--accent);
+  /* Le vermillon profond (#C9340F) ne donne que 3,75:1 sur le noir du footer.
+     #FF6A3D monte à 6,9:1 sans quitter la palette. */
+  color: #FF6A3D;
 }
 .sf__vtc-title{
   font-size: 14px;
