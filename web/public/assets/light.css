@@ -151,7 +151,11 @@ footer .foot a{color:#B8B2A6}
 .hero--proj{
   display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;
   padding:0 var(--pad) clamp(56px,8vh,86px);max-width:none;
-  min-height:100svh;height:auto;background:#0A0A0B;isolation:isolate;
+  /* 100 % de l'écran réel : `svh` fige la hauteur barres visibles, donc le
+     hero reste plus court que l'écran une fois la barre d'URL repliée.
+     `dvh` suit la fenêtre vivante ; `svh` reste le repli des vieux moteurs. */
+  min-height:100svh;min-height:100dvh;height:auto;
+  background:#0A0A0B;isolation:isolate;
 }
 .hero__bg{position:absolute;inset:0;z-index:0;overflow:hidden;
   background:radial-gradient(120% 95% at 76% 14%,#2A2A2F 0%,#17171B 42%,#0B0A08 100%)}
