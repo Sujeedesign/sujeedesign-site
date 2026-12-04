@@ -1257,6 +1257,70 @@ export const projects: Project[] = [
     tags: ["Direction artistique", "Film", "Identité", "Paris"],
     tone: "dark",
   },
+  {
+    slug: "fleur-de-louse",
+    index: "15",
+    name: "Fleur de Louse",
+    client: "Fleur de Louse Paris",
+    year: "2026",
+    city: "Paris",
+    disciplines: ["Direction artistique", "Film", "Identité"],
+    pitch:
+      "Un parfum qui s'appelle Loser, et un film dans le métro : un garçon seul au milieu des couples, de Barbès-Rochechouart à Mairie de Montreuil.",
+    scope:
+      "Écriture, découpage, direction artistique, génération d'images, montage et habillage typographique",
+    duration: "1 film, 62 s",
+    cover: {
+      src: "/assets/img/projet/fleur-de-louse/cover.jpg",
+      alt: "Le flacon de Loser, jus ambré et bouchon noir, posé sur une main courante de métro",
+      width: 1620,
+      height: 1080,
+    },
+    coverPortrait: {
+      src: "/assets/img/projet/fleur-de-louse/cover-portrait.jpg",
+      alt: "Le jeune homme du film, cheveux longs et col roulé noir, face caméra dans le métro",
+      width: 1080,
+      height: 1920,
+    },
+    sections: [
+      {
+        k: "01",
+        label: "Contexte",
+        title: "Un parfum qui s'appelle Loser",
+        paragraphs: [
+          "Fleur de Louse sort Loser, son parfum, avec un film de 62 secondes tourné dans le métro parisien : Barbès-Rochechouart, Jacques Bonsergent, Mairie de Montreuil.",
+          "Le film suit un seul personnage, un jeune homme aux cheveux longs en col roulé noir, du haut de l'escalier jusqu'au quai. Autour de lui, tout le monde est avec quelqu'un : un couple qui se sourit, une famille, un groupe de garçons.",
+        ],
+      },
+      {
+        k: "02",
+        label: "Décision",
+        title: "Le cadre le laisse seul",
+        paragraphs: [
+          "Chaque plan le garde seul dans l'image, même quand la rame est pleine. Les couples passent au premier plan, nets puis flous ; lui reste au centre, de dos, de profil, ou face caméra.",
+          "Le film emprunte les codes du spot de parfum, lumière froide, faible profondeur de champ, plans longs, et les retourne : pas de couple idéal, pas de sourire final, un parfum qui s'appelle Loser.",
+        ],
+        bullets: [
+          "Trois stations réelles, un seul trajet",
+          "Aucun dialogue, aucune voix off",
+          "Le flacon n'apparaît qu'à la fin, posé sur une main courante",
+          "Film généré en IA, un seul visage de référence",
+        ],
+      },
+      {
+        k: "03",
+        label: "Résultat",
+        title: "Le flacon, puis le carton",
+        paragraphs: [
+          "Le flacon arrive sur une main courante, en amorce d'escalier : verre épais, jus ambré, bouchon noir mat cerclé d'or, et le mot Loser en cursive dorée au-dessus du nom.",
+          "Le dernier plan le montre de face, sur le quai de Mairie de Montreuil, avec le carton FLEUR DE LOUSE et PARIS incrusté. Pas de slogan : la marque signe, le film s'arrête.",
+        ],
+      },
+    ],
+    images: [],
+    tags: ["Direction artistique", "Film", "Identité", "Paris"],
+    tone: "dark",
+  },
 ];
 
 export const projectSlugs = projects.map((project) => project.slug);

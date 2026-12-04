@@ -41,6 +41,22 @@ export const projectVideos: Record<string, ProjectVideo[]> = {
       },
     },
   ],
+  "fleur-de-louse": [
+    {
+      mp4: "/assets/video/fleur-de-louse/film-fleur.mp4",
+      webm: "/assets/video/fleur-de-louse/film-fleur.webm",
+      poster: "/assets/video/fleur-de-louse/poster-film.jpg",
+      title: "Fleur de Louse — Les loser",
+      caption: "Film de marque, 62 secondes",
+      width: 1600,
+      height: 900,
+      section: {
+        label: "Le film",
+        title: "Les loser",
+        intro: "Le film de marque, 62 secondes, dans son montage final.",
+      },
+    },
+  ],
   "xviii-xix": [
     {
       mp4: "/assets/video/xviii-xix/film-xviii-xix.mp4",
