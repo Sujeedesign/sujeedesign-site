@@ -210,10 +210,17 @@ export function SiteFooter() {
     { href: routes.contact, label: "Contact" },
   ];
 
-  const metiers = serviceSlugs.map((slug) => ({
-    href: serviceHref(slug),
-    label: serviceLabels[slug],
-  }));
+  const metiers = [
+    ...serviceSlugs.map((slug) => ({
+      href: serviceHref(slug),
+      label: serviceLabels[slug],
+    })),
+    // Landings de vente : elles n'ont pas de place dans le menu principal,
+    // le pied de page est leur point d'entrée permanent depuis chaque page.
+    { href: routes.landingWordpress, label: "Site WordPress" },
+    { href: routes.landingShopify, label: "Site Shopify" },
+    { href: routes.landingSurMesure, label: "Site sur mesure" },
+  ];
 
   const guides = [
     { href: routes.guides, label: "Tous les guides" },
@@ -222,6 +229,8 @@ export function SiteFooter() {
     { href: routes.guidePrixSite, label: "Combien coûte un site" },
     { href: routes.guideAgenceFreelance, label: "Agence ou freelance" },
     { href: routes.guideTendances2027, label: "Tendances web 2027" },
+    { href: routes.guidePrixIdentite, label: "Prix d'une identité visuelle" },
+    { href: routes.guidePrixCharte, label: "Prix d'une charte graphique" },
   ];
 
   const outils = [
@@ -230,6 +239,7 @@ export function SiteFooter() {
     { href: routes.generateurBriefIdentite, label: "Générateur de brief" },
     { href: routes.testerSonLogo, label: "Tester son logo" },
     { href: routes.testContraste, label: "Test de contraste" },
+    { href: routes.promptsKeyArtGta, label: "Prompts key art" },
   ];
 
   return (

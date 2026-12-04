@@ -45,7 +45,6 @@ html.js .rv.is-in{
   filter: none;
 }
 
-
 /* ---------- Enfants en cascade ---------- */
 html.js [data-stagger] > *{
   opacity: 0;
@@ -111,7 +110,6 @@ html.no-anim [data-stagger] > *{ opacity: 1 !important; transform: none !importa
   /* Plein cadre en mobile aussi : le voile lineaire de light.css noircit le
      bas de l'ecran, on le garde tel quel. */
 }
-
 
 /* ============================================================
    Cartes projet avec photo : l'image recouvre TOUTE la carte

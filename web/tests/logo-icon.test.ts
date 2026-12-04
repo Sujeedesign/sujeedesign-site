@@ -134,8 +134,9 @@ describe("reportIcon", () => {
 
   it("signale une icône aux traits trop fins", () => {
     const { px, fill } = canvas(512, 512, null);
-    fill(254, 20, 2, 472, [0, 0, 0]);
-    fill(20, 254, 472, 2, [0, 0, 0]);
+    // Croix de 24 px de large sur un carré de 512 : à 16 px, il n'en reste rien.
+    fill(244, 224, 24, 64, [0, 0, 0]);
+    fill(224, 244, 64, 24, [0, 0, 0]);
     const report = reportIcon(px);
     expect(report.counts.ko).toBeGreaterThan(0);
     expect(report.needsRedesign).toBe(true);

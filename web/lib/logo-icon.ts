@@ -570,7 +570,13 @@ export function reportIcon(icon: Pixels): IconReport {
   // Zone de sécurité maskable : le contenu utile doit tenir dans 80 % du carré.
   // On mesure le dessin, jamais la plaque : un fond plein occupe forcément les
   // coins du carré, ce n'est pas du contenu rogné pour autant.
-  const zoneMask = buildInkMask(icon, plate);
+  let zoneMask = buildInkMask(icon, plate);
+  // Un fond détecté égal à l'encre (icône monochrome pleine, PNG transparent dont
+  // les seules zones opaques sont le dessin) vide le masque : on remesure alors
+  // sur l'alpha seul, sinon le débordement est compté à 0 % et passe pour un succès.
+  let zoneInked = 0;
+  for (const v of zoneMask) zoneInked += v;
+  if (zoneInked === 0) zoneMask = buildInkMask(icon, null);
   let outside = 0;
   let inked = 0;
   const cx = width / 2;

@@ -194,6 +194,8 @@ const nextConfig: NextConfig = {
       // Photographies et portraits posés à la racine de /assets.
       { source: "/assets/sujeepan_sabesan.jpg", headers: [{ key: "Cache-Control", value: longCache }] },
       // Feuilles de style du v5, versionnées par query (voir layout.tsx).
+      // Feuille unique concaténée au build (voir scripts/build-css.mjs), versionnée par query.
+      { source: "/assets/app.css", headers: [{ key: "Cache-Control", value: longCache }] },
       { source: "/assets/site.css", headers: [{ key: "Cache-Control", value: longCache }] },
       { source: "/assets/light.css", headers: [{ key: "Cache-Control", value: longCache }] },
       { source: "/assets/ds.css", headers: [{ key: "Cache-Control", value: longCache }] },

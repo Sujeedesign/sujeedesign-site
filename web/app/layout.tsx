@@ -79,17 +79,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="font/woff2"
           crossOrigin="anonymous"
         />
-        <link rel="stylesheet" href={assetHref("fonts.css")} />
-        {/* CSS du v5, copiés à l'identique : rendu pixel-équivalent.
+        {/* Feuilles concaténées au build (scripts/build-css.mjs) : une seule
+            requête bloquante au lieu de six, cascade identique à l'ordre
+            d'origine fonts -> site -> light -> ds -> anim -> article.
             `?v=<hash>` : les noms ne sont pas versionnés, le paramètre évite qu'un
             cache long serve une feuille périmée après déploiement. */}
-        <link rel="stylesheet" href={assetHref("site.css")} />
-        <link rel="stylesheet" href={assetHref("light.css")} />
-        <link rel="stylesheet" href={assetHref("ds.css")} />
-        <link rel="stylesheet" href={assetHref("anim.css")} />
-        {/* Modèle conteneur des articles : mesure de lecture + tableaux.
-            Chargé en dernier pour l'emporter sur site.css / light.css / ds.css. */}
-        <link rel="stylesheet" href={assetHref("article.css")} />
+        <link rel="stylesheet" href={assetHref("app.css")} />
         {/* Flux RSS des visuels : autodécouverte pour les connecteurs Pinterest. */}
         <link
           rel="alternate"
