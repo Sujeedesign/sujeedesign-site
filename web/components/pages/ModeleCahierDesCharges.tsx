@@ -178,7 +178,6 @@ export function ModeleCahierDesCharges() {
       <header className="page">
         <div className="wrap">
           <div className="page-head">
-            <p className="kick">Ressources</p>
             <h1 className={styles.titre}>
               Le cahier des charges
               <br />

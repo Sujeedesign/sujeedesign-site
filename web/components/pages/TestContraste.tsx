@@ -76,7 +76,6 @@ export function TestContraste() {
       <header className="page">
         <div className="wrap">
           <div className="page-head">
-            <p className="kick">Ressources</p>
             <h1 className={styles.titre}>
               Deux couleurs,
               <br />

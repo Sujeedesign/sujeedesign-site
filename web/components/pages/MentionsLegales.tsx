@@ -14,7 +14,6 @@ export function MentionsLegales() {
         <header className="page">
           <div className="wrap">
             <div className="page-head">
-              <p className="kick">Informations légales</p>
               <h1>Mentions<br />légales</h1>
               <p className="intro">Dernière mise à jour : 2 novembre 2026.</p>
             </div>

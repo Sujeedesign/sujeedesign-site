@@ -43,7 +43,6 @@ export function ServiceIdentite({ doc }: { doc: Doc }) {
         <header className="sp-hero">
           <div className="ia-hero__mesh" aria-hidden="true" />
           <div className="wrap">
-            <p className="kick ia-kick" data-field="hero.kicker">{hero.kicker}</p>
             <div className="sp-hero__grid">
               <div>
                 <h1 className="sp-hero__title">{title[0]} <span className="hl" data-field="hero.title.1">{title[1]}</span></h1>

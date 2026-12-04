@@ -100,7 +100,6 @@ export function GuideTendances2027() {
       <header className="page">
         <div className="wrap">
           <div className="page-head">
-            <p className="kick">Guides</p>
             <h1 className={styles.titre}>
               Tendances web design
               <br />

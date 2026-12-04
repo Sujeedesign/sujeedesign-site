@@ -23,7 +23,6 @@ export function LandingOffer({ data }: { data: LandingData }) {
       <header className="page">
         <div className="wrap">
           <div className="page-head">
-            <p className="kick">{data.kicker}</p>
             <h1 className={styles.titre}>{data.h1}</h1>
             <p className="intro">{data.lead}</p>
           </div>

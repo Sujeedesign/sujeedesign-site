@@ -223,7 +223,6 @@ export function GuideAgenceFreelance() {
       <header className="page">
         <div className="wrap">
           <div className="page-head">
-            <p className="kick">Ressources</p>
             <h1 className={styles.titre}>
               Agence
               <br />
