@@ -98,10 +98,6 @@ export function Hero({ doc, projects }: { doc: HomeContent; projects: Project[] 
       <div className="hero__tag" aria-hidden="true" data-field="hero.tag">
         {hero.tag}
       </div>
-      <div className="scrollcue">
-        <span className="bar" aria-hidden="true"></span>
-        Défiler
-      </div>
     </header>
   );
 }

@@ -438,10 +438,6 @@ export default function ContactChat() {
       <LiquidBackdrop />
       <div className={styles.shell}>
       <section className={styles.brief} aria-label="Comment ça marche">
-        <p className="kick">
-          <span className="live-dot" aria-hidden="true" />
-          Assistant · réponse immédiate
-        </p>
         <h1 className={`display ${styles.title}`}>
           Parlons de <em>votre projet</em>.
         </h1>

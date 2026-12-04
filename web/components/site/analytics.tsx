@@ -79,26 +79,25 @@ gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{anonymize_ip:true});
           aria-label="Mesure d'audience"
           style={{
             position: "fixed",
-            right: "24px",
-            bottom: "24px",
+            left: 0,
+            right: 0,
+            bottom: 0,
             zIndex: 9999,
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
-            gap: "18px 24px",
-            padding: "20px 22px",
-            background: "var(--sand, #F8F5EE)",
+            justifyContent: "center",
+            gap: "10px 20px",
+            padding: "11px clamp(16px,4vw,32px)",
+            background: "rgba(248,245,238,.98)",
             color: "#0A0A0B",
-            border: "1px solid rgba(10,10,11,.22)",
-            borderRadius: "2px",
-            boxShadow: "0 16px 44px rgba(10,10,11,.14)",
+            borderTop: "1px solid rgba(10,10,11,.18)",
             fontFamily: '"Space Grotesk",system-ui,sans-serif',
-            fontSize: "13.5px",
-            lineHeight: 1.55,
-            maxWidth: "620px",
+            fontSize: "12.5px",
+            lineHeight: 1.5,
           }}
         >
-          <p style={{ flex: "1 1 280px", margin: 0 }}>
+          <p style={{ flex: "0 1 auto", margin: 0 }}>
             Mesure d&apos;audience : un cookie Google Analytics pour savoir quelles pages
             servent. Aucune revente, aucun profilage publicitaire.{" "}
             <a
@@ -113,8 +112,8 @@ gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{anonymize_ip:true});
               type="button"
               onClick={() => decide("denied")}
               style={{
-                minWidth: "104px",
-                padding: "11px 16px",
+                minWidth: "88px",
+                padding: "8px 14px",
                 background: "transparent",
                 color: "#0A0A0B",
                 border: "1px solid rgba(10,10,11,.42)",
@@ -129,8 +128,8 @@ gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{anonymize_ip:true});
               type="button"
               onClick={() => decide("granted")}
               style={{
-                minWidth: "104px",
-                padding: "11px 16px",
+                minWidth: "88px",
+                padding: "8px 14px",
                 background: "transparent",
                 color: "#0A0A0B",
                 border: "1px solid rgba(10,10,11,.42)",

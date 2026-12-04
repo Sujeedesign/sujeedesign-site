@@ -55,22 +55,21 @@ export function AgentsIa({ doc }: { doc?: PageDoc }) {
         <header className="ia-hero">
           <div className="ia-hero__mesh" aria-hidden="true" />
           <div className="wrap">
-            <p className="kick ia-kick"><span className="live-dot" aria-hidden="true" /><span data-field="hero.kicker">{hero.kicker}</span></p>
             <div className="ia-hero__grid">
               <div className="ia-hero__left">
                 <h1 className="ia-hero__title"><span data-field="hero.title.0">{line(hero.title, 0, "Un agent qui fait le travail.")}</span> <br className="br-d" /><em data-field="hero.title.1">{line(hero.title, 1, "Pas une démo.")}</em></h1>
                 <p className="ia-hero__lead" data-field="hero.lead">{hero.lead}</p>
                 <div className="ia-hero__cta">
-                  <a className="btn-fill" href={routes.contact}>Décrire ma tâche <span aria-hidden="true">↗</span></a>
+                  <a className="btn-fill" href={routes.contact}>Décrire ma tâche <span aria-hidden="true">→</span></a>
                   <a className="btn-line" href="#process">Voir la méthode</a>
                 </div>
               </div>
               <div className="ia-hero__right">
-                <div className="console" role="img" aria-label="Aperçu d'une session d'agents en cours">
+                <div className="console" role="img" aria-label="Exemple de journal d'agents">
                   <div className="console__bar">
                     <span className="console__dots" aria-hidden="true"><i /><i /><i /></span>
                     <span className="console__name">hermes · atelier</span>
-                    <span className="console__live"><i />en ligne</span>
+                    <span className="console__live">exemple</span>
                   </div>
                   <div className="console__body">
                     <p className="ln"><span className="t">09:12</span><span className="who">veille</span><span className="msg">14 sources lues, 3 signaux retenus</span></p>
@@ -87,8 +86,8 @@ export function AgentsIa({ doc }: { doc?: PageDoc }) {
               </div>
             </div>
             <div className="ia-hero__meta">
-              <div><span>Dispositif</span><p>Agents auto-hébergés sur Hermes, connectés à vos outils par MCP.</p></div>
-              <div><span>Pour qui</span><p>PME, cabinets, studios et indépendants qui perdent du temps sur des tâches répétables.</p></div>
+              <div><span>Mise en place</span><p>Agents auto-hébergés sur Hermes, connectés à vos outils par MCP.</p></div>
+              <div><span>Pour qui</span><p>PME, cabinets, studios et indépendants qui perdent du temps sur des tâches répétitives.</p></div>
               <div><span>Délai</span><p>Premier agent en production en deux à trois semaines.</p></div>
             </div>
           </div>
@@ -412,7 +411,7 @@ export function AgentsIa({ doc }: { doc?: PageDoc }) {
               <div className="side">Résultats</div>
             </div>
             <div className="outcomes rv">
-              <div className="outcome"><b>Du temps rendu</b><p>Les tâches répétables sortent de votre semaine. Deux à six heures par semaine sur un seul agent bien cadré.</p></div>
+              <div className="outcome"><b>Du temps rendu</b><p>Les tâches répétitives sortent de votre semaine. Deux à six heures par semaine sur un seul agent bien cadré.</p></div>
               <div className="outcome"><b>Vos données restent chez vous</b><p>Auto-hébergement, modèles locaux quand c'est possible, accès nominatifs. Rien ne part par défaut chez un fournisseur.</p></div>
               <div className="outcome"><b>Vous gardez la main</b><p>Chaque action sensible passe par une validation. Vous pouvez couper un agent en une commande, sans casser le reste.</p></div>
             </div>

@@ -95,47 +95,12 @@ export function Services({ doc }: { doc: ServicesDoc }) {
 <div>
         <header className="sv-hero">
           <div className="wrap">
-            <p className="kick ia-kick"><span className="live-dot" aria-hidden="true" /><span data-field="hero.kicker">{hero.kicker}</span></p>
             <div className="sv-hero__grid">
               <div>
                 <h1 className="sv-hero__title"><span data-field="hero.title.0">{hero.title[0]}</span><br /><span className="hl" data-field="hero.title.1">{hero.title[1]}</span></h1>
-                <p className="sv-hero__lead" data-field="hero.lead">{hero.lead}</p>
-                <p className="sunburst__label">Les cinq métiers</p>
-                <div className="sunburst" aria-hidden="true">
-                  <div className="sunburst__item"><b>01</b><span>Identité</span></div>
-                  <div className="sunburst__item"><b>02</b><span>Direction artistique</span></div>
-                  <div className="sunburst__item"><b>03</b><span>Site &amp; e-commerce</span></div>
-                  <div className="sunburst__item"><b>04</b><span>Contenu</span></div>
-                  <div className="sunburst__item"><b>05</b><span>Agents IA</span></div>
-                </div>
               </div>
-              <div className="sv-hero__fig">
-                <svg viewBox="0 0 400 400" role="img" aria-label="Schéma radial des cinq métiers autour d'un seul interlocuteur">
-                  <circle className="ring" cx={200} cy={200} r={118} />
-                  <circle className="ring ring--in" cx={200} cy={200} r={82} />
-                  <circle className="ring ring--dash" cx={200} cy={200} r={140} />
-                  <g className="spokes">
-                    <path d="M200 82V58" /><path d="M312.3 163.6l22.8-7.4" /><path d="M269.3 304.3l14.1 19.4" />
-                    <path d="M130.7 304.3l-14.1 19.4" /><path d="M87.7 163.6l-22.8-7.4" />
-                  </g>
-                  <g className="dots">
-                    <circle cx={200} cy={48} r={9} /><circle cx="344.6" cy={153} r={9} />
-                    <circle cx="289.3" cy={323} r={9} /><circle cx="110.7" cy={323} r={9} />
-                    <circle cx="55.4" cy={153} r={9} />
-                  </g>
-                  <g className="dot-nums">
-                    <text x={200} y={51}>01</text><text x="344.6" y={156}>02</text>
-                    <text x="289.3" y={326}>03</text><text x="110.7" y={326}>04</text>
-                    <text x="55.4" y={156}>05</text>
-                  </g>
-                  <g className="fig-labels">
-                    <text x={200} y={26}>IDENTITÉ</text><text x={368} y={144}>DIR. ART</text>
-                    <text x={303} y={352}>SITE</text><text x={97} y={352}>CONTENU</text>
-                    <text x={34} y={144}>IA</text>
-                  </g>
-                  <circle className="core-halo" cx={200} cy={200} r={46} />
-                  <image className="core-mark" href="/assets/logo-sujee-icon.svg" x={182} y={161} width={36} height={78} />
-                </svg>
+              <div className="sv-hero__aside">
+                <p className="sv-hero__lead" data-field="hero.lead">{hero.lead}</p>
               </div>
             </div>
             <div className="sv-hero__meta">
@@ -164,8 +129,10 @@ export function Services({ doc }: { doc: ServicesDoc }) {
                 return (
                   <a className="sv-row rv" href={row.href} key={i}>
                     <div className="sv-row__body">
-                      <div className="sv-row__top"><span className="sv-row__n" data-field={`prestations.rows.${i}.n`}>{row.n}</span><span className="sv-row__dur" data-field={`prestations.rows.${i}.dur`}>{row.dur}</span></div>
-                      <h3 data-field={`prestations.rows.${i}.title`}>{row.title}</h3>
+                      <div className="sv-row__head">
+                        <h3 data-field={`prestations.rows.${i}.title`}>{row.title}</h3>
+                        <span className="sv-row__dur" data-field={`prestations.rows.${i}.dur`}>{row.dur}</span>
+                      </div>
                       <p data-field={`prestations.rows.${i}.summary`}>{row.summary}</p>
                       <ul className="sv-tags">{(row.tags ?? []).map((tag: string, j: number) => <li key={j} data-field={`prestations.rows.${i}.tags.${j}`}>{tag}</li>)}</ul>
                       <span className="sv-row__more" data-field={`prestations.rows.${i}.more`}>{row.more} <span aria-hidden="true">↗</span></span>

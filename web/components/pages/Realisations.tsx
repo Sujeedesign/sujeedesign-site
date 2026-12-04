@@ -38,7 +38,6 @@ export function Realisations({ doc, projects }: { doc?: PageDoc; projects: Proje
     <div>
       <header className="rl-hero">
         <div className="wrap">
-          <p className="kick" data-field="hero.kicker">{hero.kicker}</p>
           <h1 className="rl-hero__title">
             <span className="rl-line">
               <span>{countTitle} projets,</span>
@@ -54,11 +53,11 @@ export function Realisations({ doc, projects }: { doc?: PageDoc; projects: Proje
             </p>
             <div className="rl-hero__nums">
               <div>
-                <b>{String(count).padStart(2, "0")}</b>
+                <b>{count}</b>
                 <span>projets</span>
               </div>
               <div>
-                <b>05</b>
+                <b>5</b>
                 <span>métiers</span>
               </div>
               <div>
@@ -67,10 +66,6 @@ export function Realisations({ doc, projects }: { doc?: PageDoc; projects: Proje
               </div>
             </div>
           </div>
-        </div>
-        <div className="scrollcue scrollcue--right">
-          <span className="bar" aria-hidden="true"></span>
-          Défiler
         </div>
       </header>
 

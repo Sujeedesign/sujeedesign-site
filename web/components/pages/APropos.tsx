@@ -16,7 +16,6 @@ export function APropos({ doc }: { doc?: PageDoc }) {
         {/* HERO */}
         <header className="ab-hero">
           <div className="wrap">
-            <p className="kick" data-field="hero.kicker">{hero.kicker}</p>
             <div className="ab-hero__grid">
               <h1 className="ab-hero__title"><span data-field="hero.title.0">{line(hero.title, 0, "Je dessine,")}</span><br /><span data-field="hero.title.1">{line(hero.title, 1, "je cadre,")}</span><br /><em data-field="hero.title.2">{line(hero.title, 2, "j'enseigne.")}</em></h1>
               <div className="ab-hero__side">

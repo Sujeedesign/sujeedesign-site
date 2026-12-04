@@ -116,7 +116,6 @@ export function GuidesHub() {
       <header className="page">
         <div className="wrap">
           <div className="page-head">
-            <p className="kick">Guides</p>
             <h1>
               Décider avant
               <br />
@@ -146,7 +145,6 @@ export function GuidesHub() {
       <section className="section">
         <div className="wrap">
           <div className={vtc.enBref}>
-            <p className={vtc.enBrefKick}>En bref</p>
             <h2 className={vtc.enBrefTitle}>Quel budget prévoir pour un logo ou un site ?</h2>
             <p className={vtc.enBrefText}>
               Un logo seul démarre à 800 € et une identité visuelle complète coûte 2 200 €. Pour

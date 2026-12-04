@@ -4383,6 +4383,142 @@ body.has-dark-hero .nav.nav--open .brand__logo--light{display:none!important}
 .res-links a:hover .res-links__title,.res-links a:focus-visible .res-links__title{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:700px){.res-links{grid-template-columns:minmax(0,1fr)}}
 
+/* ============================================================
+   PASSE 3 — dégraissage des marqueurs de template
+   Un seul principe : les micro-étiquettes ne sont plus des
+   "eyebrows" de gabarit (mono, majuscules, lettrage espacé,
+   pastille qui pulse, numérotation). Elles redeviennent du
+   texte courant, discret, en casse normale.
+   ============================================================ */
+
+/* Sur-titres : plus de mono majuscule, plus de trait, plus de pastille */
+.kick,.page-head .kick,.ia-kick,.eyebrow{
+  display:block;
+  font-family:var(--sans);
+  font-size:12.5px;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--muted);
+  margin:0 0 10px;
+}
+.page-head .kick::before,.ia-kick::before,.eyebrow::before{display:none;content:none}
+.kick .live-dot,.page-head .kick .live-dot{display:none}
+.live-dot{animation:none}
+.live-dot::after{animation:none}
+
+/* Sommaire de section : ni numéro 01, ni étiquette répétée à droite */
+.sec-head{grid-template-columns:minmax(0,1fr)}
+.sec-num,.sec-head .side{display:none}
+
+/* Métadonnées : casse normale, encre discrète, plus de vermillon décoratif */
+.sv-hero__meta span,.rl-hero__nums span,.rl-row__tags,.rl-row__y,
+.case__meta,.res-links__kind{
+  font-family:var(--sans);
+  font-size:11.5px;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--muted);
+}
+.rl-row__n{font-family:var(--sans);font-size:11.5px;letter-spacing:0;color:var(--muted)}
+.sv-tags li,.case__tags li{
+  font-family:var(--sans);
+  font-size:11.5px;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--muted);
+  border:0;
+  background:none;
+  padding:0;
+}
+.sv-tags{gap:0 12px}
+
+/* Hero prestations : le texte porte la page, plus de schéma décoratif */
+.sv-hero__grid{align-items:end}
+.sv-hero__aside{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.sv-hero__lead{margin:0 0 clamp(6px,1vw,12px);max-width:38ch}
+
+.hero__tag{font-family:var(--sans);font-size:11.5px;letter-spacing:0;text-transform:none;color:rgba(242,239,231,.66)}
+.sv-tags li+li::before{content:"·";margin:0 10px 0 0;color:var(--line)}
+
+/* Numérotation décorative : elle ne porte aucune information.
+   On la retire plutôt que de la restyler. */
+.sec-num,.sv-row__n,.row__n,.rl-svc__n,.method__step b{display:none}
+
+/* L'étiquette mono reste un repère de lecture, pas un ornement */
+.mono{
+  font-family:var(--sans);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--muted);
+}
+.method__step em{
+  font-family:var(--sans);
+  font-size:11.5px;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--muted);
+  margin-top:8px;
+}
+.method__step span{margin-top:2px}
+
+/* Prestations : durée discrète sur la ligne du titre, plus de compteur à gauche */
+.sv-row__top{justify-content:flex-start}
+.sv-row__dur{
+  font-family:var(--sans);
+  font-size:11.5px;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--muted);
+}
+
+/* Titre + durée sur une même ligne de base */
+.sv-row__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.sv-row__head h3{flex:1 1 auto}
+.sv-row__head .sv-row__dur{flex:0 0 auto;white-space:nowrap;padding-bottom:2px}
+
+/* Sur-titre d'accueil : une phrase, pas une étiquette de gabarit */
+.hero__kicker,.hero--proj .hero__kicker{
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  color:rgba(242,239,231,.72);
+}
+.hero__kicker::before,.hero--proj .hero__kicker::before{display:none;content:none}
+
+/* Rail de lecture : des traits, pas une liste de mots-clés */
+.readrail .lbl{display:none}
+.readrail a{width:26px;height:14px}
+.readrail a .ln{width:100%}
+
+/* Tags : contraste suffisant, taille lisible */
+.sv-tags li,.case__tags li{font-size:12px;color:#57574f;font-weight:400}
+
+/* Corps éditorial : plus de barres d'accent au-dessus de chaque h2 */
+.prose h2::before,.conteneur .prose h2::before{display:none;content:none}
+.prose h2{margin-top:clamp(34px,4.4vw,52px)}
+
+/* Sommaire d'article : lisible, casse normale */
+.legal .toc{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;line-height:1.95;color:var(--muted)}
+.legal .toc a{padding:2px 0;transition:color .15s}
+.legal .toc a:hover{color:var(--ink,#0A0A0B)}
+
+/* Journal d'agent : lisible, sans faux statut temps réel */
+.console__live{font-size:10.5px;letter-spacing:0;text-transform:none;color:rgba(10,10,11,.45)}
+.console__live i{display:none}
+.ln{font-size:12px;color:rgba(10,10,11,.6)}
+.ln .t{color:rgba(10,10,11,.4);font-variant-numeric:tabular-nums}
+.ln .who{font-family:var(--sans);font-size:10.5px;letter-spacing:0;text-transform:none;font-weight:500;color:rgba(10,10,11,.45)}
+.ln .msg{color:#33332F}
+.ln--ok .msg{color:#1F6B3A}
+
+/* Repères du hero Agents IA : sans-serif, casse normale */
+.ia-hero__meta span{font-family:var(--sans);font-size:11px;letter-spacing:0;text-transform:none;color:rgba(247,247,245,.55);margin-bottom:4px}
+
 /* ==== ds.css ==== */
 /* ============================================================
    Design system Sujee Design — une seule échelle, une seule casse
