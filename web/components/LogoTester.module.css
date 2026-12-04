@@ -926,7 +926,7 @@
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted, #6b6b66);
+  color: var(--muted, #6B6B66);
 }
 
 .siteNameField input {
@@ -948,7 +948,7 @@
 .siteNameHint {
   font-size: 12px;
   line-height: 1.5;
-  color: var(--muted, #6b6b66);
+  color: var(--muted, #6B6B66);
 }
 
 /* Bouton PDF, à côté du pack */
@@ -1003,12 +1003,12 @@
 }
 
 .failItem span {
-  color: var(--muted, #6b6b66);
+  color: var(--muted, #6B6B66);
 }
 
 .failItem em {
   font-style: normal;
-  color: var(--muted, #6b6b66);
+  color: var(--muted, #6B6B66);
 }
 
 @media (max-width: 760px) {

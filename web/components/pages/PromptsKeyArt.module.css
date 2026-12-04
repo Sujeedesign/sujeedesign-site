@@ -17,7 +17,7 @@
   background-position: center top;
   background-size: cover;
   background-repeat: no-repeat;
-  color: #f6f1ea;
+  color: #F4F4F2;
   overflow: hidden;
   isolation: isolate;
 }
@@ -51,7 +51,7 @@
   font-size: 8.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(246, 241, 234, 0.55);
+  color: rgba(244, 244, 242, 0.55);
 }
 
 .modelBadge {
@@ -61,7 +61,7 @@
   align-self: flex-start;
   margin: 0 0 22px;
   padding: 6px 15px 6px 7px;
-  border: 1px solid rgba(246, 241, 234, 0.3);
+  border: 1px solid rgba(244, 244, 242, 0.3);
   border-radius: 999px;
   background: rgba(8, 7, 12, 0.5);
   backdrop-filter: blur(8px);
@@ -82,12 +82,12 @@
   font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #fbf8f3;
+  color: #FBFBF9;
 }
 
 .modelTag {
   padding-left: 10px;
-  border-left: 1px solid rgba(246, 241, 234, 0.24);
+  border-left: 1px solid rgba(244, 244, 242, 0.24);
   font-family: var(--mono);
   font-size: 8.5px;
   letter-spacing: 0.14em;
@@ -113,7 +113,7 @@
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(242, 239, 231, 0.66);
+  color: rgba(242, 242, 240, 0.66);
 }
 
 .kickerMore {
@@ -128,7 +128,7 @@
   letter-spacing: -0.032em !important;
   font-weight: 700;
   max-width: 19ch;
-  color: #fbf8f3;
+  color: #FBFBF9;
   text-wrap: balance;
 }
 
@@ -141,7 +141,7 @@
   max-width: 50ch;
   font-size: clamp(14.5px, 1.1vw, 17px);
   line-height: 1.62;
-  color: rgba(242, 239, 231, 0.86);
+  color: rgba(242, 242, 240, 0.86);
 }
 
 .heroActions {
@@ -176,7 +176,7 @@
 
 .heroLink {
   font-size: 13px;
-  color: #f6f1ea;
+  color: #F4F4F2;
   text-decoration: none;
   border-bottom: 1px solid currentColor;
   padding-bottom: 2px;
@@ -233,7 +233,7 @@
   line-height: 1.02 !important;
   letter-spacing: -0.028em !important;
   font-weight: 700;
-  color: #f6f1ea;
+  color: #F4F4F2;
   text-wrap: balance;
 }
 
@@ -242,7 +242,7 @@
   max-width: 62ch;
   font-size: 14.5px;
   line-height: 1.62;
-  color: rgba(242, 239, 231, 0.68);
+  color: rgba(242, 242, 240, 0.68);
 }
 
 .sectionNumDark {
@@ -258,14 +258,14 @@
 
 .rulesBand {
   background: #0a0a09;
-  color: #f2efe7;
+  color: #F2F2F0;
 }
 
 .rulesGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
-  background: rgba(242, 239, 231, 0.16);
+  background: rgba(242, 242, 240, 0.16);
 }
 
 .rule {
@@ -321,7 +321,7 @@
   height: 56px;
   object-fit: cover;
   border-radius: 2px;
-  border: 1px solid rgba(246, 241, 234, 0.16);
+  border: 1px solid rgba(244, 244, 242, 0.16);
 }
 
 .ruleNum {
@@ -338,14 +338,14 @@
   font-size: 13.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #f6f1ea;
+  color: #F4F4F2;
 }
 
 .ruleText {
   margin: 4px 0 0;
   font-size: 11.5px;
   line-height: 1.5;
-  color: rgba(242, 239, 231, 0.62);
+  color: rgba(242, 242, 240, 0.62);
 }
 
 /* ---------- 01 · La série -------------------------------------------- */
@@ -546,7 +546,7 @@
     radial-gradient(760px 460px at 10% 0%, rgba(201, 52, 15, 0.10), transparent 60%),
     radial-gradient(700px 520px at 92% 100%, rgba(255, 75, 31, 0.08), transparent 62%),
     #0a0a09;
-  color: #f2efe7;
+  color: #F2F2F0;
   overflow: hidden;
 }
 
@@ -571,7 +571,7 @@
   margin: 0;
   min-width: 0;
   padding: 15px 17px 17px;
-  border: 1px solid rgba(230, 218, 214, 0.14);
+  border: 1px solid rgba(224, 224, 222, 0.14);
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.035);
 }
@@ -597,7 +597,7 @@
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #f6f1ea;
+  color: #F4F4F2;
 }
 
 .stepHint {
@@ -606,7 +606,7 @@
   font-size: 8.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(242, 239, 231, 0.5);
+  color: rgba(242, 242, 240, 0.5);
 }
 
 .actors {
@@ -623,14 +623,14 @@
   text-align: left;
   color: inherit;
   background: transparent;
-  border: 1px solid rgba(230, 218, 214, 0.16);
+  border: 1px solid rgba(224, 224, 222, 0.16);
   border-radius: 2px;
   cursor: pointer;
   transition: border-color 0.16s ease, background 0.16s ease;
 }
 
 .actor:hover {
-  border-color: rgba(230, 218, 214, 0.4);
+  border-color: rgba(224, 224, 222, 0.4);
   background: rgba(255, 255, 255, 0.04);
 }
 
@@ -662,7 +662,7 @@
   font-size: 13.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: #f6f1ea;
+  color: #F4F4F2;
 }
 
 .actorFlag {
@@ -679,7 +679,7 @@
 .actorRole {
   font-size: 11px;
   line-height: 1.4;
-  color: rgba(242, 239, 231, 0.62);
+  color: rgba(242, 242, 240, 0.62);
 }
 
 .actorScene {
@@ -688,7 +688,7 @@
   font-size: 8.5px;
   line-height: 1.45;
   letter-spacing: 0.04em;
-  color: rgba(242, 239, 231, 0.55);
+  color: rgba(242, 242, 240, 0.55);
 }
 
 .framings {
@@ -702,17 +702,17 @@
   justify-items: center;
   gap: 5px;
   padding: 9px 4px 8px;
-  color: rgba(242, 239, 231, 0.62);
+  color: rgba(242, 242, 240, 0.62);
   background: transparent;
-  border: 1px solid rgba(230, 218, 214, 0.16);
+  border: 1px solid rgba(224, 224, 222, 0.16);
   border-radius: 2px;
   cursor: pointer;
   transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
 }
 
 .option:hover {
-  color: #f6f1ea;
-  border-color: rgba(230, 218, 214, 0.4);
+  color: #F4F4F2;
+  border-color: rgba(224, 224, 222, 0.4);
 }
 
 .option:focus-visible {
@@ -770,7 +770,7 @@
   margin: 11px 0 0;
   font-size: 11px;
   line-height: 1.5;
-  color: rgba(242, 239, 231, 0.58);
+  color: rgba(242, 242, 240, 0.58);
 }
 
 .formats {
@@ -785,17 +785,17 @@
   align-content: start;
   gap: 7px;
   padding: 10px 6px 9px;
-  color: rgba(242, 239, 231, 0.62);
+  color: rgba(242, 242, 240, 0.62);
   background: transparent;
-  border: 1px solid rgba(230, 218, 214, 0.16);
+  border: 1px solid rgba(224, 224, 222, 0.16);
   border-radius: 2px;
   cursor: pointer;
   transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
 }
 
 .format:hover {
-  color: #f6f1ea;
-  border-color: rgba(230, 218, 214, 0.4);
+  color: #F4F4F2;
+  border-color: rgba(224, 224, 222, 0.4);
 }
 
 .format:focus-visible {
@@ -817,7 +817,7 @@
 }
 
 .adjust {
-  border: 1px dashed rgba(230, 218, 214, 0.22);
+  border: 1px dashed rgba(224, 224, 222, 0.22);
   border-radius: 3px;
   padding: 14px 17px;
 }
@@ -854,7 +854,7 @@
   font-size: 9px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(242, 239, 231, 0.62);
+  color: rgba(242, 242, 240, 0.62);
 }
 
 .drop {
@@ -862,7 +862,7 @@
   align-items: center;
   gap: 12px;
   padding: 14px 15px;
-  border: 1px dashed rgba(230, 218, 214, 0.34);
+  border: 1px dashed rgba(224, 224, 222, 0.34);
   border-radius: 3px;
   cursor: pointer;
   transition: border-color 0.16s ease, background 0.16s ease;
@@ -904,7 +904,7 @@
 .dropText b {
   font-size: 12.5px;
   font-weight: 500;
-  color: #f6f1ea;
+  color: #F4F4F2;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -914,7 +914,7 @@
   font-family: var(--mono);
   font-size: 8.5px;
   letter-spacing: 0.05em;
-  color: rgba(242, 239, 231, 0.55);
+  color: rgba(242, 242, 240, 0.55);
 }
 
 .stepDl {
@@ -932,8 +932,8 @@
 
 .stepDl:hover,
 .stepDl:focus-visible {
-  color: #f6f1ea;
-  border-color: #f6f1ea;
+  color: #F4F4F2;
+  border-color: #F4F4F2;
 }
 
 .refRow {
@@ -950,7 +950,7 @@
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: #f6f1ea;
+  color: #F4F4F2;
 }
 
 .refLead b {
@@ -966,7 +966,7 @@
   height: 104px;
   object-fit: cover;
   border-radius: 2px;
-  border: 1px solid rgba(230, 218, 214, 0.24);
+  border: 1px solid rgba(224, 224, 222, 0.24);
 }
 
 @media (max-width: 520px) {
@@ -989,9 +989,9 @@
   font-family: var(--sans);
   font-size: 12.5px;
   line-height: 1.5;
-  color: #f6f1ea;
+  color: #F4F4F2;
   background: rgba(10, 10, 9, 0.55);
-  border: 1px solid rgba(230, 218, 214, 0.18);
+  border: 1px solid rgba(224, 224, 222, 0.18);
   border-radius: 2px;
   appearance: none;
   cursor: pointer;
@@ -1014,7 +1014,7 @@
   gap: 9px;
   font-size: 11.5px;
   line-height: 1.5;
-  color: rgba(242, 239, 231, 0.72);
+  color: rgba(242, 242, 240, 0.72);
   cursor: pointer;
 }
 
@@ -1033,16 +1033,16 @@
   font-family: var(--sans);
   font-size: 12.5px;
   line-height: 1.5;
-  color: #f6f1ea;
+  color: #F4F4F2;
   background: rgba(11, 9, 24, 0.55);
-  border: 1px solid rgba(230, 218, 214, 0.18);
+  border: 1px solid rgba(224, 224, 222, 0.18);
   border-radius: 2px;
   resize: vertical;
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: rgba(242, 239, 231, 0.45);
+  color: rgba(242, 242, 240, 0.45);
 }
 
 .field input:focus-visible,
@@ -1063,7 +1063,7 @@
 .adjustFoot p {
   margin: 0;
   font-size: 10.5px;
-  color: rgba(242, 239, 231, 0.55);
+  color: rgba(242, 242, 240, 0.55);
 }
 
 .linkBtn {
@@ -1081,13 +1081,13 @@
 
 .linkBtn:hover,
 .linkBtn:focus-visible {
-  color: #f6f1ea;
-  border-color: #f6f1ea;
+  color: #F4F4F2;
+  border-color: #F4F4F2;
 }
 
 .legend {
   padding: 13px 15px 15px;
-  border: 1px solid rgba(230, 218, 214, 0.12);
+  border: 1px solid rgba(224, 224, 222, 0.12);
   border-radius: 3px;
   background: rgba(255, 75, 31, 0.06);
 }
@@ -1115,8 +1115,8 @@
   font-family: var(--mono);
   font-size: 8.5px;
   letter-spacing: 0.04em;
-  color: rgba(242, 239, 231, 0.85);
-  border: 1px solid rgba(230, 218, 214, 0.22);
+  color: rgba(242, 242, 240, 0.85);
+  border: 1px solid rgba(224, 224, 222, 0.22);
   border-radius: 999px;
 }
 
@@ -1124,7 +1124,7 @@
   margin: 9px 0 0;
   font-size: 10.5px;
   line-height: 1.5;
-  color: rgba(242, 239, 231, 0.58);
+  color: rgba(242, 242, 240, 0.58);
 }
 
 /* ---------- Aperçu ---------------------------------------------------- */
@@ -1160,14 +1160,14 @@
   margin: 0;
   font-size: 10.5px;
   line-height: 1.5;
-  color: rgba(242, 239, 231, 0.55);
+  color: rgba(242, 242, 240, 0.55);
   text-align: center;
 }
 
 .promptCard {
   margin-top: 4px;
   background: #111110;
-  border: 1px solid rgba(230, 218, 214, 0.16);
+  border: 1px solid rgba(224, 224, 222, 0.16);
   border-radius: 3px;
   overflow: hidden;
 }
@@ -1178,7 +1178,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px;
-  border-bottom: 1px solid rgba(230, 218, 214, 0.12);
+  border-bottom: 1px solid rgba(224, 224, 222, 0.12);
 }
 
 .promptKicker {
@@ -1187,7 +1187,7 @@
   font-size: 9px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(242, 239, 231, 0.72);
+  color: rgba(242, 242, 240, 0.72);
 }
 
 .promptCount {
@@ -1195,7 +1195,7 @@
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 0.04em;
-  color: rgba(242, 239, 231, 0.55);
+  color: rgba(242, 242, 240, 0.55);
 }
 
 .promptActions {
@@ -1229,9 +1229,9 @@
   font-family: var(--mono);
   font-size: 9.5px;
   letter-spacing: 0.08em;
-  color: rgba(242, 239, 231, 0.8);
+  color: rgba(242, 242, 240, 0.8);
   background: transparent;
-  border: 1px solid rgba(230, 218, 214, 0.28);
+  border: 1px solid rgba(224, 224, 222, 0.28);
   border-radius: 2px;
   cursor: pointer;
 }
@@ -1263,12 +1263,12 @@
   cursor: not-allowed;
   color: inherit;
   background: transparent;
-  border-color: rgba(230, 218, 214, 0.2);
+  border-color: rgba(224, 224, 222, 0.2);
 }
 
 .copy:disabled,
 .copy:disabled:hover {
-  color: rgba(242, 239, 231, 0.7);
+  color: rgba(242, 242, 240, 0.7);
   background: rgba(247, 247, 245, 0.18);
   border-color: transparent;
 }
@@ -1281,7 +1281,7 @@
   letter-spacing: 0.04em;
   text-decoration: underline;
   text-underline-offset: 3px;
-  color: rgba(242, 239, 231, 0.5);
+  color: rgba(242, 242, 240, 0.5);
   background: none;
   border: 0;
   cursor: pointer;
@@ -1302,7 +1302,7 @@
   line-height: 1.78;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: rgba(242, 239, 231, 0.86);
+  color: rgba(242, 242, 240, 0.86);
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 75, 31, 0.5) transparent;
 }
@@ -1317,7 +1317,7 @@
 }
 
 .blocLocked {
-  color: rgba(242, 239, 231, 0.42);
+  color: rgba(242, 242, 240, 0.42);
 }
 
 .blocVar {
@@ -1325,7 +1325,7 @@
 }
 
 .blocFinal {
-  color: #f6f1ea;
+  color: #F4F4F2;
   font-weight: 700;
 }
 
@@ -1345,13 +1345,13 @@
 }
 
 .warnInfo {
-  color: rgba(242, 239, 231, 0.78);
+  color: rgba(242, 242, 240, 0.78);
   background: rgba(127, 115, 179, 0.16);
   border-color: #c9340f;
 }
 
 .warnHot {
-  color: rgba(242, 239, 231, 0.85);
+  color: rgba(242, 242, 240, 0.85);
   background: rgba(255, 75, 31, 0.14);
   border-color: #ff4b1f;
 }
@@ -1360,7 +1360,7 @@
   margin: 0;
   font-size: 11px;
   line-height: 1.5;
-  color: rgba(242, 239, 231, 0.6);
+  color: rgba(242, 242, 240, 0.6);
 }
 
 .socleLink a {
@@ -1370,7 +1370,7 @@
 }
 
 .socleLink a:hover {
-  color: #f6f1ea;
+  color: #F4F4F2;
 }
 
 /* ---------- 03 · Le socle -------------------------------------------- */
@@ -1552,7 +1552,7 @@
   border: 1px solid var(--line);
   border-radius: 2px;
   padding: 12px 16px;
-  background: #fbfaf7;
+  background: #FCFCFA;
 }
 
 .socleDetails summary {
@@ -1595,7 +1595,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   color: var(--ink);
-  background: #f2efe7;
+  background: #F2F2F0;
   border-radius: 2px;
 }
 
@@ -1741,7 +1741,7 @@
   padding: 18px 20px;
   background: #141317;
   border: 1px solid rgba(255, 75, 31, 0.55);
-  color: #f6f1ea;
+  color: #F4F4F2;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -1855,7 +1855,7 @@
 .methodSection {
   padding: clamp(44px, 5.5vw, 76px) 0;
   background: #0a0a09;
-  color: #f2efe7;
+  color: #F2F2F0;
 }
 
 .methodHead {
@@ -1870,7 +1870,7 @@
   padding: 0;
   margin: 0;
   list-style: none;
-  background: rgba(230, 218, 214, 0.16);
+  background: rgba(224, 224, 222, 0.16);
 }
 
 .methodGrid li {
@@ -1895,14 +1895,14 @@
   font-family: var(--display);
   font-size: 15px !important;
   font-weight: 600;
-  color: #f6f1ea;
+  color: #F4F4F2;
 }
 
 .methodGrid p {
   margin: 0;
   font-size: 12.5px;
   line-height: 1.62;
-  color: rgba(242, 239, 231, 0.74);
+  color: rgba(242, 242, 240, 0.74);
 }
 
 .methodNote {
@@ -1910,7 +1910,7 @@
   max-width: 68ch;
   font-size: 12.5px;
   line-height: 1.65;
-  color: rgba(242, 239, 231, 0.6);
+  color: rgba(242, 242, 240, 0.6);
 }
 
 .methodNote a {
@@ -2054,7 +2054,7 @@
     color: #ff4b1f;
     background: transparent;
     border: 0;
-    border-top: 1px solid rgba(230, 218, 214, 0.12);
+    border-top: 1px solid rgba(224, 224, 222, 0.12);
     cursor: pointer;
   }
 }

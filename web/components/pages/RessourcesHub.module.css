@@ -109,7 +109,7 @@
   display: block;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--paper-2, #f4f2ee);
+  background: var(--paper-2, #F4F4F2);
   border-bottom: 1px solid var(--line);
 }
 
@@ -133,7 +133,7 @@
   gap: 2px;
   padding: clamp(14px, 2vw, 22px);
   background: #12121a;
-  color: #f1efe9;
+  color: #F2F2F0;
 }
 
 .coverKicker {
@@ -141,7 +141,7 @@
   font-size: 9px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(241, 239, 233, 0.6);
+  color: rgba(242, 242, 240, 0.6);
 }
 
 .coverWord {
@@ -156,7 +156,7 @@
   font-size: 9.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(241, 239, 233, 0.6);
+  color: rgba(242, 242, 240, 0.6);
 }
 
 .body {
@@ -242,7 +242,7 @@
 
 .wideMedia {
   display: block;
-  background: var(--paper-2, #f4f2ee);
+  background: var(--paper-2, #F4F4F2);
   border-right: 1px solid var(--line);
 }
 

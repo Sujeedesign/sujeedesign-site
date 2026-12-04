@@ -72,7 +72,7 @@
   margin: 26px 0 30px;
   border: 1px solid var(--line);
   border-radius: var(--ds-radius);
-  background: var(--paper-2, #f8f5ef);
+  background: var(--paper-2, #F7F7F5);
   overflow: hidden;
 }
 
@@ -115,7 +115,7 @@
   padding: 20px 22px 18px;
   border: 1px solid var(--line);
   border-radius: var(--ds-radius);
-  background: var(--paper-2, #f8f5ef);
+  background: var(--paper-2, #F7F7F5);
 }
 
 .tldrTitle {

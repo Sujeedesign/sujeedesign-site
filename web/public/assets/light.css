@@ -9,7 +9,7 @@
   --bone:#0A0A0B;          /* l'encre remplace l'os */
   --ink:#0A0A0B;
   --paper:#FFFFFF;
-  --sand:#F8F5EE;         /* beige clair, sections en contraste */
+  --sand:#F7F7F5;         /* beige clair, sections en contraste */
   --muted:#5C5C5E;
   --muted-2:#2E2E30;
   --line:rgba(10,10,11,.16);
@@ -69,7 +69,7 @@ body::after{opacity:.028}
 .case--ui:not(.case--photo) .case__sub,
 .case--ui:not(.case--photo) .case__cta{color:#fff}
 .case--ui .case__bar{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#F4F4F1}
-.case--ui .case__ghost{-webkit-text-stroke-color:rgba(242,239,231,.16)}
+.case--ui .case__ghost{-webkit-text-stroke-color:rgba(242, 242, 240,.16)}
 .case{border-color:rgba(10,10,9,.14)}
 @media (max-width:1100px){body > .rail{display:none}}
 .sc-pack i,.sc-prod .b{box-shadow:0 26px 40px -30px rgba(10,10,9,.45)}
@@ -103,7 +103,7 @@ footer .foot a:hover{color:#F4F4F1}
 .nav-mid a{font-size:11.5px;letter-spacing:.02em;color:#3A3A3D}
 .nav-right .t{color:var(--muted)}
 .c-paper .case__ghost{-webkit-text-stroke-color:rgba(10,10,9,.10)}
-.case--ui .case__ghost{-webkit-text-stroke-color:rgba(242,239,231,.14)}
+.case--ui .case__ghost{-webkit-text-stroke-color:rgba(242, 242, 240,.14)}
 
 @media (min-width:1500px){
   .nav-mid{gap:34px}
@@ -138,14 +138,14 @@ footer .foot a:hover{color:#F4F4F1}
 .hero__word{display:none;position:absolute;right:clamp(0px,2vw,40px);bottom:-1.4vw;
   font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:.78;
   font-size:clamp(84px,15vw,250px);letter-spacing:-.05em;
-  color:transparent;-webkit-text-stroke:1px rgba(242,239,231,.22);pointer-events:none}
+  color:transparent;-webkit-text-stroke:1px rgba(242, 242, 240,.22);pointer-events:none}
 .hero__veil{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(96deg,rgba(8,7,6,.88) 0%,rgba(8,7,6,.62) 26%,rgba(8,7,6,.26) 46%,rgba(8,7,6,.07) 66%,rgba(8,7,6,.24) 100%),
              linear-gradient(to top,rgba(8,7,6,.68),rgba(8,7,6,0) 30%)}
 .hero__hit{position:absolute;inset:0;z-index:2;cursor:pointer;text-decoration:none}
 .hero__hit:focus-visible{outline:2px solid #FF4B1F;outline-offset:-6px}
 .hero__content{position:relative;z-index:3;pointer-events:none;max-width:min(1000px,74vw)}
-.hero--proj .hero__kicker{color:rgba(242,239,231,.82);margin:0 0 18px;font-size:10.5px;letter-spacing:.14em}
+.hero--proj .hero__kicker{color:rgba(242, 242, 240,.82);margin:0 0 18px;font-size:10.5px;letter-spacing:.14em}
 .hero--proj .hero__kicker::before{background:#FF4B1F;width:30px}
 .hero--proj .hero__title{color:#F4F4F1;font-size:clamp(44px,7.9vw,134px);margin:0}
 .hero--proj .hero__title .thin{color:transparent;-webkit-text-stroke:2.2px #F4F4F1}
@@ -159,9 +159,9 @@ footer .foot a:hover{color:#F4F4F1}
 .hero__cta svg{width:13px;height:13px}
 .hero__cta:hover{background:#FF4B1F;border-color:#FF4B1F;color:#0A0A09;transform:translateY(-1px)}
 .hero__tag{position:absolute;z-index:3;right:var(--pad);bottom:clamp(56px,8vh,86px);
-  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,239,231,.8)}
-.hero--proj .scrollcue{z-index:3;bottom:16px;color:rgba(242,239,231,.72)}
-.hero--proj .scrollcue .bar{background:rgba(242,239,231,.22)}
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(242, 242, 240,.8)}
+.hero--proj .scrollcue{z-index:3;bottom:16px;color:rgba(242, 242, 240,.72)}
+.hero--proj .scrollcue .bar{background:rgba(242, 242, 240,.22)}
 .hero--proj .scrollcue .bar::after{background:#F4F4F1}
 
 @media (max-width:900px){
@@ -183,16 +183,16 @@ footer .foot a:hover{color:#F4F4F1}
 body.has-dark-hero .nav:not(.scrolled) .brand b,body.has-dark-hero .nav:not(.scrolled) .nav-mid a,body.has-dark-hero .nav:not(.scrolled) .nav-right .t{color:#F4F4F1}
 body.has-dark-hero .nav:not(.scrolled) .brand .dot{background:#FF4B1F}
 body.has-dark-hero .nav:not(.scrolled) .nav-mid a:hover{color:#FF4B1F}
-body.has-dark-hero .nav:not(.scrolled) .nav-cta{background:transparent;color:#F4F4F1;border:1px solid rgba(242,239,231,.45)}
+body.has-dark-hero .nav:not(.scrolled) .nav-cta{background:transparent;color:#F4F4F1;border:1px solid rgba(242, 242, 240,.45)}
 body.has-dark-hero .nav:not(.scrolled) .nav-cta:hover{background:#FF4B1F;color:#0A0A09}
-body.has-dark-hero .nav:not(.scrolled){--muted:#B8B2A6}
+body.has-dark-hero .nav:not(.scrolled){--muted:#B5B5B3}
 
 /* Rail de progression, isolé des styles de maquette */
 .readrail{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:80;
   display:flex;flex-direction:column;gap:13px;align-items:flex-end}
 .readrail a{position:relative;display:block;text-decoration:none;
   font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:rgba(242,239,231,.5);transition:color .3s}
+  color:rgba(242, 242, 240,.5);transition:color .3s}
 .readrail a .lbl{position:absolute;right:calc(100% + 12px);top:50%;opacity:0;
   transform:translate(6px,-50%);transition:opacity .3s,transform .3s;white-space:nowrap}
 .readrail a:hover .lbl,.readrail a.active .lbl{opacity:1;transform:translate(0,-50%)}
@@ -238,7 +238,7 @@ body > .readrail{background:none;border:0;padding:0}
 .contact .mono{color:rgba(255,255,255,.8)}
 .contact .mail{color:#FFFFFF;border-bottom-color:rgba(255,255,255,.6)}
 .contact .mail:hover{color:#180806;border-bottom-color:#180806}
-.contact .glasscard{background:#FFFFFF;border:1px solid #E2E2DE;backdrop-filter:none;-webkit-backdrop-filter:none;
+.contact .glasscard{background:#FFFFFF;border:1px solid #E4E4E2;backdrop-filter:none;-webkit-backdrop-filter:none;
   box-shadow:0 40px 80px -50px rgba(40,15,5,.6);padding:clamp(24px,3vw,38px)}
 .contact .glasscard h3{color:#6B6B6D;font-size:10px;letter-spacing:.14em}
 .contact .glasscard li{color:#2E2E30;border-bottom-color:rgba(10,10,9,.12);font-size:13.5px;padding:13px 0}
@@ -1137,7 +1137,7 @@ body.has-dark-hero .nav.nav--open .brand__logo--light{display:none!important}
   border-top:1px solid rgba(10,10,11,.14);box-shadow:0 -1px 0 rgba(0,0,0,.25),0 -54px 110px -30px rgba(0,0,0,.55)}
 /* temps de repos : chaque projet reste plein écran avant que le suivant monte */
 .rl-p + .rl-p{margin-top:60svh}
-.rl-p--dark{border-top-color:rgba(244,241,234,.16);box-shadow:0 -1px 0 rgba(0,0,0,.45),0 -54px 110px -30px rgba(0,0,0,.85)}
+.rl-p--dark{border-top-color:rgba(243, 243, 241,.16);box-shadow:0 -1px 0 rgba(0,0,0,.45),0 -54px 110px -30px rgba(0,0,0,.85)}
 .rl-p__media{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .rl-p--paper .rl-p__media{background:var(--bg)}
 .rl-p--tint .rl-p__media{background:var(--bg-2)}
@@ -1298,9 +1298,9 @@ body.has-dark-hero .nav.nav--open .brand__logo--light{display:none!important}
 .rl-p__img{opacity:1}
 .rl-card:hover{transform:translateY(-3px);border-color:var(--line)}
 .rl-card:hover .rl-card__media img{transform:scale(1.02)}
-.rl-card--dark{background:#0C0B0A;border-color:rgba(244,241,234,.14);color:#F4F1EA}
-.rl-card--dark .rl-card__meta,.rl-card--dark .rl-card__tags{color:rgba(244,241,234,.66)}
-.rl-card--dark .rl-card__media{background:rgba(244,241,234,.06)}
+.rl-card--dark{background:#0C0B0A;border-color:rgba(243, 243, 241,.14);color:#F3F3F1}
+.rl-card--dark .rl-card__meta,.rl-card--dark .rl-card__tags{color:rgba(243, 243, 241,.66)}
+.rl-card--dark .rl-card__media{background:rgba(243, 243, 241,.06)}
 
 /* ============================================================
    Fiches projet : maillage interne (services liés, projets liés)
@@ -1391,7 +1391,7 @@ body.has-dark-hero .nav.nav--open .brand__logo--light{display:none!important}
 .sv-hero__aside{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .sv-hero__lead{margin:0 0 clamp(6px,1vw,12px);max-width:38ch}
 
-.hero__tag{font-family:var(--sans);font-size:11.5px;letter-spacing:0;text-transform:none;color:rgba(242,239,231,.66)}
+.hero__tag{font-family:var(--sans);font-size:11.5px;letter-spacing:0;text-transform:none;color:rgba(242, 242, 240,.66)}
 .sv-tags li+li::before{content:"·";margin:0 10px 0 0;color:var(--line)}
 
 /* Numérotation décorative : elle ne porte aucune information.
@@ -1439,7 +1439,7 @@ body.has-dark-hero .nav.nav--open .brand__logo--light{display:none!important}
   font-weight:500;
   letter-spacing:0;
   text-transform:none;
-  color:rgba(242,239,231,.72);
+  color:rgba(242, 242, 240,.72);
 }
 .hero__kicker::before,.hero--proj .hero__kicker::before{display:none;content:none}
 

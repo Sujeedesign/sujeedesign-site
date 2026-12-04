@@ -89,7 +89,7 @@ gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{anonymize_ip:true});
             justifyContent: "center",
             gap: "10px 20px",
             padding: "11px clamp(16px,4vw,32px)",
-            background: "rgba(248,245,238,.98)",
+            background: "rgba(242,242,240,.98)",
             color: "#0A0A0B",
             borderTop: "1px solid rgba(10,10,11,.18)",
             fontFamily: '"Space Grotesk",system-ui,sans-serif',

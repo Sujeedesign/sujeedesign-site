@@ -7,7 +7,7 @@
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   margin-top: clamp(30px, 4vw, 50px);
   background: #0a0a09;
-  color: #f2efe7;
+  color: #F2F2F0;
   overflow: hidden;
   border-radius: var(--ds-radius);
 }
@@ -59,14 +59,14 @@
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.03em;
-  color: #f2efe7;
+  color: #F2F2F0;
 }
 
 .vtcText {
   margin: 0;
   font-size: 14.5px;
   line-height: 1.65;
-  color: #c9c3b7;
+  color: #C6C6C4;
   max-width: 46ch;
 }
 
@@ -80,12 +80,12 @@
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.05em;
-  color: #9a958a;
+  color: #989896;
 }
 
 .vtcPoints li {
   padding: 5px 9px;
-  border: 1px solid rgba(242, 239, 231, 0.18);
+  border: 1px solid rgba(242, 242, 240, 0.18);
 }
 
 .vtcFoot {
@@ -115,7 +115,7 @@
 
 .vtcCta:hover,
 .vtcCta:focus-visible {
-  background: #f2efe7;
+  background: #F2F2F0;
   color: #0a0a09;
 }
 
@@ -123,12 +123,12 @@
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.05em;
-  color: #9a958a;
+  color: #989896;
 }
 
 .vtcPrice b {
   font-weight: 500;
-  color: #f2efe7;
+  color: #F2F2F0;
 }
 
 @media (max-width: 860px) {
