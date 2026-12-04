@@ -5,6 +5,9 @@ import { SiteScripts } from "@/components/site/scripts";
 import EditorRuntime from "@/components/editor/EditorRuntime";
 import AdminBar from "@/components/editor/AdminBar";
 import { RevealOnRoute } from "@/components/site/RevealOnRoute";
+import { MotionProvider } from "@/components/motion/motion-provider";
+import { SiteMotion } from "@/components/motion/site-motion";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { GOOGLE_SITE_VERIFICATION } from "@/lib/analytics";
 import { assetHref } from "@/lib/asset-version";
 
@@ -97,7 +100,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: bodyClassScript }} />
         <BodyClass />
         <AdminBar />
-        {children}
+        <MotionProvider>
+          <ScrollProgress />
+          {children}
+        </MotionProvider>
+        <SiteMotion />
         <EditorRuntime />
         <RevealOnRoute />
         <SiteScripts />

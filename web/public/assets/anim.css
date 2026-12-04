@@ -270,3 +270,23 @@ html.no-anim [data-stagger] > *{ opacity: 1 !important; transform: none !importa
     rgba(8,8,7,.6) 70%,
     rgba(8,8,7,0) 100%);
 }
+
+/* ===== Couche Motion (Framer Motion) ===================================== */
+/* Filet de progression de lecture */
+.m-scrollbar{
+  position:fixed;top:0;left:0;right:0;height:2px;
+  background:var(--accent);
+  transform-origin:0 50%;
+  transform:scaleX(0);
+  z-index:120;pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce){
+  .m-scrollbar{display:none}
+}
+
+/* Fondu d'entrée par navigation (app/template.tsx) */
+.page-fade{animation:pageFade .55s cubic-bezier(.19,1,.22,1) both}
+@keyframes pageFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .page-fade{animation:none}
+}
