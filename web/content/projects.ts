@@ -1129,6 +1129,134 @@ export const projects: Project[] = [
     tags: ["Identité", "Logotypes"],
     tone: "paper",
   },
+  {
+    slug: "prevenzione",
+    index: "13",
+    name: "Prevenzione",
+    client: "Prevenzione Paris",
+    year: "2026",
+    city: "Paris",
+    disciplines: ["Direction artistique", "Film", "Identité"],
+    pitch:
+      "Un jeune homme descend, se parfume, traverse le quartier et remonte vers l'aube. Le premier film d'une duologie partagée avec XVIII•XIX.",
+    scope:
+      "Écriture, découpage, direction artistique, génération d'images, montage et habillage typographique",
+    duration: "1 film, 50 s",
+    cover: {
+      src: "/assets/img/projet/prevenzione/cover.jpg",
+      alt: "Le flacon bleu à bouchon brique du Quartier posé sur un rebord de béton, ville floue derrière",
+      width: 1620,
+      height: 1080,
+    },
+    coverPortrait: {
+      src: "/assets/img/projet/prevenzione/cover-portrait.jpg",
+      alt: "Le jeune homme du film de trois quarts, blouson sombre, ville brumeuse en arrière-plan",
+      width: 1080,
+      height: 1920,
+    },
+    sections: [
+      {
+        k: "01",
+        label: "Contexte",
+        title: "Le premier film de la duologie",
+        paragraphs: [
+          "Le Quartier est le premier parfum de Prevenzione, et La Remontée en est le premier film : noir et blanc, grain 35 mm, de la cage d'escalier au pont de la rue Riquet, à l'aube.",
+          "Le second film, La Charge, se passe le même jour, quelques rues plus loin, en couleur. Une seule comédienne et une seule référence de visage tiennent la continuité entre les deux tournages.",
+        ],
+      },
+      {
+        k: "02",
+        label: "Décision",
+        title: "Quatre regards, un qui reste",
+        paragraphs: [
+          "Le film est un trajet vertical : la cage d'escalier, la rue, le dessous du pont, le dessus du pont. L'ombre en bas, la lumière en haut. Le personnage ne fuit pas son quartier, il change de statut à l'intérieur.",
+          "Le parfum ne se voit qu'une fois, dans l'escalier, deux pressions dans un rai de lumière. Ensuite il n'existe que par ses effets : un graffeur qui s'interrompt au milieu d'une ligne, une femme qui se retourne avant qu'il n'arrive.",
+        ],
+        bullets: [
+          "La caméra reste à sa hauteur du premier au dernier plan, jamais en plongée",
+          "Aucun dialogue, aucun voice over : néon, train, bille de bombe, vent",
+          "Le flacon n'apparaît qu'au dernier plan",
+          "Deux visages de référence, aucun recast entre les deux films",
+        ],
+      },
+      {
+        k: "03",
+        label: "Résultat",
+        title: "Le slogan tagué sur le parapet",
+        paragraphs: [
+          "« Notre héritage, votre envol » n'est jamais dit. La phrase est taguée dans le béton du parapet, à côté de la main de la femme : c'est elle qui la découvre après son passage.",
+          "Le film se termine sur le flacon, verre bleu et bouchon brique, puis sur le carton Prevenzione Paris. Pas de promesse : la marque signe.",
+        ],
+      },
+    ],
+    images: [],
+    tags: ["Direction artistique", "Film", "Identité", "Paris"],
+    tone: "dark",
+  },
+  {
+    slug: "xviii-xix",
+    index: "14",
+    name: "XVIII•XIX",
+    client: "XVIII•XIX Paris",
+    year: "2026",
+    city: "Paris",
+    disciplines: ["Direction artistique", "Film", "Identité"],
+    pitch:
+      "Une femme en rouge traverse le 19e, le quartier la regarde, et la charge n'aura pas lieu. Le second film d'une duologie partagée avec Prevenzione.",
+    scope:
+      "Écriture, découpage, direction artistique, génération d'images, montage et habillage typographique",
+    duration: "1 film, 51 s",
+    cover: {
+      src: "/assets/img/projet/xviii-xix/cover.jpg",
+      alt: "Une femme en robe rouge marche vers la caméra dans une rue étroite du 19e",
+      width: 1620,
+      height: 1080,
+    },
+    coverPortrait: {
+      src: "/assets/img/projet/xviii-xix/cover-portrait.jpg",
+      alt: "Le visage de la femme en rouge, regard direct, arrière-plan de rue flou",
+      width: 1080,
+      height: 1920,
+    },
+    sections: [
+      {
+        k: "01",
+        label: "Contexte",
+        title: "Deux films, un même jour",
+        paragraphs: [
+          "Émancipation discrète est le second film d'une duologie. Le premier, La Remontée, suit un jeune homme de la cage d'escalier de son immeuble au pont de la rue Riquet, à l'aube, en noir et blanc. Celui-ci commence quelques heures plus tard, en fin de jour, dans le 19e, et passe en couleur.",
+          "Même comédienne, même âge, même visage dans les deux films : le manteau fermé de l'aube laisse place à une robe rouge. Rien n'est expliqué entre les deux, tout est continu.",
+        ],
+      },
+      {
+        k: "02",
+        label: "Décision",
+        title: "Une charge qui n'aura pas lieu",
+        paragraphs: [
+          "Le titre tient trois choses ensemble : la charge des CRS qui se déploie, la charge d'un parfum, la charge d'un tableau. Le film marche vers l'affrontement et s'arrête : elle s'avance entre les deux camps, lève la main, paume ouverte, et le cadre se recompose.",
+          "Le dernier plan reprend la Liberté guidant le peuple, transposée dans le 19e. La référence est là, elle n'est pas citée.",
+        ],
+        bullets: [
+          "Le rouge est réservé à elle, robe puis flacon ; le reste du cadre est noir, olive, crème",
+          "Aucune parole : le son est construit sur ses talons sur le béton, et sur le silence quand elle s'arrête",
+          "Aucun dialogue, aucune voix off : le slogan n'existe que sur le drapeau",
+          "Film généré en IA, deux visages de référence partagés avec le premier film",
+        ],
+      },
+      {
+        k: "03",
+        label: "Résultat",
+        title: "Le slogan porté par le drapeau",
+        paragraphs: [
+          "« Émancipation discrète » n'est jamais prononcé. La phrase est portée par le drapeau, à la fin, quand elle et le garçon du pont le lèvent ensemble.",
+          "Le flacon arrive après, dans la main de la femme, avec le carton XVIII•XIX PARIS : verre rouge, bouchon noir, sérigraphie blanche. Le parfum conclut le récit sans le commenter.",
+        ],
+      },
+    ],
+    images: [],
+    tags: ["Direction artistique", "Film", "Identité", "Paris"],
+    tone: "dark",
+  },
 ];
 
 export const projectSlugs = projects.map((project) => project.slug);
