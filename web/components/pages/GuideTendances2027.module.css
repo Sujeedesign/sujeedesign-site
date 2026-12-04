@@ -58,15 +58,6 @@
   margin-top: clamp(30px, 4vw, 44px);
 }
 
-.conteneur :global(.prose) h2::before {
-  content: "";
-  display: block;
-  width: 32px;
-  height: 2px;
-  margin-bottom: 14px;
-  background: var(--accent);
-}
-
 .conteneur :global(.prose) h2:first-child {
   margin-top: 0;
 }
@@ -123,7 +114,6 @@
   margin: 28px 0 30px;
   padding: 20px 22px 18px;
   border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
   border-radius: var(--ds-radius);
   background: var(--paper-2, #f8f5ef);
 }

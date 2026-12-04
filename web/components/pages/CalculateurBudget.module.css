@@ -205,15 +205,6 @@
   letter-spacing: var(--ds-track);
 }
 
-.conteneur :global(.prose) h2::before {
-  content: "";
-  display: block;
-  width: 32px;
-  height: 2px;
-  margin-bottom: 14px;
-  background: var(--accent);
-}
-
 /* H3 : mono, accent sur le numéro de section. */
 .conteneur :global(.prose) h3 {
   color: var(--muted);

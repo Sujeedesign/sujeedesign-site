@@ -149,15 +149,6 @@
   margin-top: 0;
 }
 
-.conteneur :global(.prose) h2::before {
-  content: "";
-  display: block;
-  width: 32px;
-  height: 2px;
-  margin-bottom: 14px;
-  background: var(--accent);
-}
-
 .bloc + .bloc {
   margin-top: clamp(30px, 4vw, 48px);
 }

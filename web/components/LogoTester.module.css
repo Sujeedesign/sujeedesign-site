@@ -852,12 +852,24 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  position: relative;
   gap: 10px;
-  padding: 8px 10px;
+  padding: 8px 10px 8px 24px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  border-left-width: 3px;
   border-radius: 6px;
   font-size: 12px;
+}
+
+.scoreItem::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--dot, rgba(255, 255, 255, 0.4));
 }
 
 .scoreItemName {
@@ -879,7 +891,7 @@
 }
 
 .scoreOk {
-  border-left-color: #4ea17a;
+  --dot: #7bc9a4;
 }
 
 .scoreOk .scoreItemState {
@@ -887,7 +899,7 @@
 }
 
 .scoreWatch {
-  border-left-color: #d8a331;
+  --dot: #e8bf62;
 }
 
 .scoreWatch .scoreItemState {
@@ -895,7 +907,7 @@
 }
 
 .scoreKo {
-  border-left-color: #d4604f;
+  --dot: #f0897a;
 }
 
 .scoreKo .scoreItemState {
@@ -964,16 +976,16 @@
 /* Supports en échec, dans le rapport */
 .failBox {
   padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-left: 3px solid #b3261e;
+  border: 1px solid rgba(179, 38, 30, 0.4);
   border-radius: 6px;
-  background: var(--paper);
+  background: rgba(179, 38, 30, 0.05);
 }
 
 .failTitle {
   margin: 0 0 8px;
   font-size: 13px;
   font-weight: 600;
+  color: #8f1d17;
 }
 
 .failList {
