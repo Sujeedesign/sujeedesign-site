@@ -207,15 +207,9 @@ const nextConfig: NextConfig = {
       // Polices : même politique, elles ne changent pas entre deux déploiements.
       { source: "/assets/fonts/:path*", headers: [{ key: "Cache-Control", value: longCache }] },
       { source: "/assets/fonts.css", headers: [{ key: "Cache-Control", value: longCache }] },
-      // Images Instagram des réalisations, relayées depuis le back office. Sans
-      // cette règle, FastAPI répond `no-store` et la galerie se retélécharge à
-      // chaque visite. Les fichiers sont nommés par empreinte (ig-<hash>.jpg).
-      {
-        source: "/medias/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
-        ],
-      },
+      // (Pas de règle ici pour `/medias` : les en-têtes de `headers()` ne
+      // s'appliquent pas aux rewrites externes. Le cache de ces images est posé
+      // par FastAPI, voir app/main.py.)
     ];
   },
   /**

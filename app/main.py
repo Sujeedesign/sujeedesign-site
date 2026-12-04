@@ -181,6 +181,12 @@ def create_app(db_file: Path | None = None) -> FastAPI:
             # Fichiers déposés par l'admin : jamais interprétés comme du document,
             # même si un SVG ou un HTML se glissait dans le dossier.
             response.headers.setdefault("Content-Security-Policy", "default-src 'none'; sandbox")
+            # Noms aléatoires et contenu immuable (security.random_filename) : le
+            # proxy Next transmet cet en-tête tel quel, on peut donc laisser le
+            # navigateur garder l'image une semaine.
+            response.headers.setdefault(
+                "Cache-Control", "public, max-age=604800, stale-while-revalidate=86400"
+            )
         sur_domaine_admin = settings_module.is_admin_host(request.headers.get("host", ""))
         if request.url.path.startswith("/admin") or request.url.path.startswith("/api/") or sur_domaine_admin:
             response.headers.setdefault("Cache-Control", "no-store")
