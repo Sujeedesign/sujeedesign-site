@@ -108,81 +108,17 @@ export function coverFor(
 
 export const projects: Project[] = [
   {
-    slug: "harmozo",
-    index: "01",
-    name: "Harmozo",
-    client: "Harmozo",
-    year: "2026",
-    city: "Paris",
-    disciplines: ["Direction artistique", "Film", "Identité visuelle"],
-    pitch:
-      "Le premier parfum d’Harmozo, JUSTE, et son film : quatre femmes de Paris Nord, des marches du Sacré-Cœur au playground, une rue de Barbès, une salle de boxe.",
-    scope:
-      "Direction artistique, découpage, génération d’images, montage, habillage typographique et carton de marque",
-    duration: "1 film, 58 s",
-    cover: {
-      src: "/assets/img/projet/harmozo/cover.jpg",
-      alt: "Les marches du Sacré-Cœur au crépuscule, la foule massée devant la basilique",
-      width: 1920,
-      height: 1280,
-    },
-    coverPortrait: {
-      src: "/assets/img/projet/harmozo/cover-portrait.jpg",
-      alt: "Le flacon de JUSTE, étiquette HARMOZO PARIS, posé sur une marche devant le Sacré-Cœur",
-      width: 1080,
-      height: 1920,
-    },
-    sections: [
-      {
-        k: "01",
-        label: "Contexte",
-        title: "Une marque née à Paris Nord",
-        paragraphs: [
-          "Harmozo est une maison de parfum française née à Paris Nord, autour d’un premier jus, JUSTE. Le nom vient du grec harmozo, ajuster : pas l’harmonie comme état, l’accord comme geste.",
-          "Le film devait porter cette idée sans la commenter. Quatre femmes de l’immigration, voilées ou fidèles à leur culture, filmées comme des déesses de la guerre : basse caméra, contre-jour, lenteur. Jamais comme un costume.",
-        ],
-      },
-      {
-        k: "02",
-        label: "Décision",
-        title: "Le quartier comme plateau",
-        paragraphs: [
-          "Le film traverse Paris Nord sans le visiter : les marches du Sacré-Cœur au crépuscule, un playground de basket, une rue de Barbès, une salle de boxe. Chaque décor est un terrain, pas une carte postale.",
-          "Un même fil doré relie les quatre portraits, masque de maille, bijoux de tête, collier. Quatre visages, une seule lumière, et un montage qui ne s’attarde jamais : la caméra accompagne le geste, elle ne le commente pas.",
-        ],
-        bullets: [
-          "Quatre femmes, quatre gestes : la planche, le ballon, le pan de tissu, les gants",
-          "Aucun ralenti décoratif, aucune musique pseudo-orientale, aucun sourire final",
-          "Film généré en IA, un visage de référence par personnage pour tenir la continuité",
-          "Un seul carton de marque, à la fin, sans slogan",
-        ],
-      },
-      {
-        k: "03",
-        label: "Résultat",
-        title: "Le flacon arrive en dernier",
-        paragraphs: [
-          "Le produit n’apparaît qu’à la dernière seconde : le flacon de JUSTE posé sur une marche, les quatre femmes qui montent vers la basilique, HARMOZO PARIS au carton. Le parfum ne coupe pas le récit, il le conclut.",
-          "Le film se termine sur elles, de dos, et sur le flacon. Pas de slogan, pas de promesse : la marque signe, elle ne conclut pas.",
-        ],
-      },
-    ],
-    images: [],
-    tags: ["Direction artistique", "Film", "Identité visuelle", "Paris"],
-    tone: "dark",
-  },
-  {
     slug: "prevenzione",
-    index: "02",
+    index: "01",
     name: "Prevenzione",
     client: "Prevenzione Paris",
     year: "2026",
     city: "Paris",
-    disciplines: ["Direction artistique", "Film", "Identité"],
+    disciplines: ["Direction artistique", "Création branding", "Création IA", "Montage et sound design"],
     pitch:
       "Un jeune homme descend, se parfume, traverse le quartier et remonte vers l'aube. Le premier film d'une duologie partagée avec XVIII•XIX.",
     scope:
-      "Écriture, découpage, direction artistique, génération d'images, montage et habillage typographique",
+      "Direction artistique et création branding, recherche et choix du flacon, écriture et storyboard, création des images en IA, montage final et sound design.",
     duration: "1 film, 50 s",
     cover: {
       src: "/assets/img/projet/prevenzione/cover.jpg",
@@ -232,21 +168,21 @@ export const projects: Project[] = [
       },
     ],
     images: [],
-    tags: ["Direction artistique", "Film", "Identité", "Paris"],
+    tags: ["Direction artistique", "Création branding", "Choix du flacon", "Storyboard", "Création IA", "Sound design"],
     tone: "dark",
   },
   {
     slug: "xviii-xix",
-    index: "03",
+    index: "02",
     name: "XVIII•XIX",
     client: "XVIII•XIX Paris",
     year: "2026",
     city: "Paris",
-    disciplines: ["Direction artistique", "Film", "Identité"],
+    disciplines: ["Direction artistique", "Création branding", "Création IA", "Montage et sound design"],
     pitch:
       "Une femme en rouge traverse le 19e, le quartier la regarde, et la charge n'aura pas lieu. Le second film d'une duologie partagée avec Prevenzione.",
     scope:
-      "Écriture, découpage, direction artistique, génération d'images, montage et habillage typographique",
+      "Direction artistique et création branding, recherche et choix du flacon, écriture et storyboard, création des images en IA, montage final et sound design.",
     duration: "1 film, 51 s",
     cover: {
       src: "/assets/img/projet/xviii-xix/cover.jpg",
@@ -296,7 +232,71 @@ export const projects: Project[] = [
       },
     ],
     images: [],
-    tags: ["Direction artistique", "Film", "Identité", "Paris"],
+    tags: ["Direction artistique", "Création branding", "Choix du flacon", "Storyboard", "Création IA", "Sound design"],
+    tone: "dark",
+  },
+  {
+    slug: "harmozo",
+    index: "03",
+    name: "Harmozo",
+    client: "Harmozo",
+    year: "2026",
+    city: "Paris",
+    disciplines: ["Direction artistique", "Création branding", "Création IA", "Montage et sound design"],
+    pitch:
+      "Le premier parfum d’Harmozo, JUSTE, et son film : quatre femmes de Paris Nord, des marches du Sacré-Cœur au playground, une rue de Barbès, une salle de boxe.",
+    scope:
+      "Direction artistique et création branding, recherche et choix du flacon, écriture et storyboard, création des images en IA, montage final et sound design.",
+    duration: "1 film, 58 s",
+    cover: {
+      src: "/assets/img/projet/harmozo/cover.jpg",
+      alt: "Les marches du Sacré-Cœur au crépuscule, la foule massée devant la basilique",
+      width: 1920,
+      height: 1280,
+    },
+    coverPortrait: {
+      src: "/assets/img/projet/harmozo/cover-portrait.jpg",
+      alt: "Le flacon de JUSTE, étiquette HARMOZO PARIS, posé sur une marche devant le Sacré-Cœur",
+      width: 1080,
+      height: 1920,
+    },
+    sections: [
+      {
+        k: "01",
+        label: "Contexte",
+        title: "Une marque née à Paris Nord",
+        paragraphs: [
+          "Harmozo est une maison de parfum française née à Paris Nord, autour d’un premier jus, JUSTE. Le nom vient du grec harmozo, ajuster : pas l’harmonie comme état, l’accord comme geste.",
+          "Le film devait porter cette idée sans la commenter. Quatre femmes de l’immigration, voilées ou fidèles à leur culture, filmées comme des déesses de la guerre : basse caméra, contre-jour, lenteur. Jamais comme un costume.",
+        ],
+      },
+      {
+        k: "02",
+        label: "Décision",
+        title: "Le quartier comme plateau",
+        paragraphs: [
+          "Le film traverse Paris Nord sans le visiter : les marches du Sacré-Cœur au crépuscule, un playground de basket, une rue de Barbès, une salle de boxe. Chaque décor est un terrain, pas une carte postale.",
+          "Un même fil doré relie les quatre portraits, masque de maille, bijoux de tête, collier. Quatre visages, une seule lumière, et un montage qui ne s’attarde jamais : la caméra accompagne le geste, elle ne le commente pas.",
+        ],
+        bullets: [
+          "Quatre femmes, quatre gestes : la planche, le ballon, le pan de tissu, les gants",
+          "Aucun ralenti décoratif, aucune musique pseudo-orientale, aucun sourire final",
+          "Film généré en IA, un visage de référence par personnage pour tenir la continuité",
+          "Un seul carton de marque, à la fin, sans slogan",
+        ],
+      },
+      {
+        k: "03",
+        label: "Résultat",
+        title: "Le flacon arrive en dernier",
+        paragraphs: [
+          "Le produit n’apparaît qu’à la dernière seconde : le flacon de JUSTE posé sur une marche, les quatre femmes qui montent vers la basilique, HARMOZO PARIS au carton. Le parfum ne coupe pas le récit, il le conclut.",
+          "Le film se termine sur elles, de dos, et sur le flacon. Pas de slogan, pas de promesse : la marque signe, elle ne conclut pas.",
+        ],
+      },
+    ],
+    images: [],
+    tags: ["Direction artistique", "Création branding", "Choix du flacon", "Storyboard", "Création IA", "Sound design"],
     tone: "dark",
   },
   {
@@ -306,11 +306,11 @@ export const projects: Project[] = [
     client: "Fleur de Louse Paris",
     year: "2026",
     city: "Paris",
-    disciplines: ["Direction artistique", "Film", "Identité"],
+    disciplines: ["Direction artistique", "Création branding", "Création IA", "Montage et sound design"],
     pitch:
       "Un parfum qui s'appelle Loser, et un film dans le métro : un garçon seul au milieu des couples, de Barbès-Rochechouart à Mairie de Montreuil.",
     scope:
-      "Écriture, découpage, direction artistique, génération d'images, montage et habillage typographique",
+      "Direction artistique et création branding, recherche et choix du flacon, écriture et storyboard, création des images en IA, montage final et sound design.",
     duration: "1 film, 62 s",
     cover: {
       src: "/assets/img/projet/fleur-de-louse/cover.jpg",
@@ -360,7 +360,7 @@ export const projects: Project[] = [
       },
     ],
     images: [],
-    tags: ["Direction artistique", "Film", "Identité", "Paris"],
+    tags: ["Direction artistique", "Création branding", "Choix du flacon", "Storyboard", "Création IA", "Sound design"],
     tone: "dark",
   },
   {
