@@ -108,15 +108,21 @@ function latestAllowedNoon(): Date {
   return noon;
 }
 
+/** Ramène une date éditoriale au plus tard au dernier midi UTC déjà passé. */
+function clampToAllowedNoon(date: Date): Date {
+  const limit = latestAllowedNoon();
+  return date.getTime() > limit.getTime() ? limit : date;
+}
+
 /** `lastModified` d'une page statique, depuis sa route. */
 export function pageUpdated(route: (typeof routes)[keyof typeof routes]): Date {
-  return toDate(PAGE_UPDATED[route] ?? CONTENT_UPDATED);
+  return clampToAllowedNoon(toDate(PAGE_UPDATED[route] ?? CONTENT_UPDATED));
 }
 
 /** `lastModified` d'une fiche service, depuis son slug. */
 export function serviceUpdated(slug: ServiceSlug): Date {
   if (slug === "agents-ia") return pageUpdated(routes.agentsIa);
-  return toDate(SERVICE_UPDATED[slug] ?? CONTENT_UPDATED);
+  return clampToAllowedNoon(toDate(SERVICE_UPDATED[slug] ?? CONTENT_UPDATED));
 }
 
 /** `lastModified` d'une fiche réalisation, depuis son `updated_at` de catalogue. */
@@ -126,8 +132,7 @@ export function projectUpdated(project: { updatedAt?: string }): Date {
   const fallback = toDate(PROJECTS_UPDATED);
   const candidate =
     anchored && !Number.isNaN(anchored.getTime()) ? anchored : fallback;
-  const limit = latestAllowedNoon();
-  return candidate.getTime() > limit.getTime() ? limit : candidate;
+  return clampToAllowedNoon(candidate);
 }
 
 /** Repli global des fiches réalisations, quand aucune date de fiche n'est connue. */
