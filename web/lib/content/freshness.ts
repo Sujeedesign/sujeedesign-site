@@ -67,7 +67,7 @@ export type ServicePageSlug = Exclude<ServiceSlug, "agents-ia">;
  * `/services/` : elle vit à la racine et prend la date de `PAGE_UPDATED`.
  */
 export const SERVICE_UPDATED: Record<ServicePageSlug, IsoDay> = {
-  "identite-de-marque": "2026-11-06",
+  "identite-de-marque": "2026-12-06",
   "direction-artistique": "2026-11-23",
   "site-ecommerce": "2026-11-06",
   "contenu-reseaux": "2026-11-06",

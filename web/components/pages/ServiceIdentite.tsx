@@ -152,8 +152,9 @@ export function ServiceIdentite({ doc }: { doc: Doc }) {
               <div>
                 <h2>Pour aller plus loin</h2>
                 <p>
-                  Quatre outils pour situer votre projet avant d&apos;en parler : diagnostic du
-                  logo actuel, prix réels, budget en trente secondes et brief à remplir.
+                  Quatre outils et un guide pour situer votre projet avant d&apos;en parler :
+                  diagnostic du logo actuel, prix réels, budget en trente secondes, brief à
+                  remplir, et la grille pour choisir entre agence et freelance.
                 </p>
               </div>
             </div>
@@ -192,6 +193,16 @@ export function ServiceIdentite({ doc }: { doc: Doc }) {
                   <span className="res-links__title">Générateur de brief identité</span>
                   <span className="res-links__text">
                     Dix questions pour écrire un brief propre, exportable en PDF.
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href={routes.guideAgenceFreelance}>
+                  <span className="res-links__kind">Guide</span>
+                  <span className="res-links__title">Agence ou graphiste freelance : qui choisir</span>
+                  <span className="res-links__text">
+                    Ce que chaque option change sur le prix, le délai et la propriété des fichiers,
+                    avec une grille pour trancher.
                   </span>
                 </a>
               </li>
