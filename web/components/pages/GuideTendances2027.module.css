@@ -271,14 +271,16 @@
 /* Galerie des refontes 2026 : cartes image + verdict. */
 .rebrandGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  /* Un logo par ligne : chaque refonte occupe toute la largeur du texte, donc
+     les comparaisons avant/après restent lisibles même en mobile. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
   margin: 32px 0 28px;
 }
 
 .rebrandCard {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   border: 1px solid var(--line);
   border-radius: var(--ds-radius);
   background: var(--paper-2, #f7f7f5);
@@ -302,8 +304,12 @@
   flex: 1;
   flex-direction: column;
   gap: 10px;
-  padding: 18px 18px 20px;
+  padding: 20px 22px 22px;
 }
+
+/* Le visuel reste pleine largeur à toutes les tailles : c'est la seule façon
+   de lire un avant/après sans le recadrer. Pas de colonne côte à côte, elle
+   étirait l'image en portrait et coupait les logos. */
 
 .rebrandMeta {
   margin: 0;
@@ -345,9 +351,8 @@
   text-underline-offset: 2px;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 640px) {
   .rebrandGrid {
-    grid-template-columns: 1fr;
     gap: 20px;
   }
 }
