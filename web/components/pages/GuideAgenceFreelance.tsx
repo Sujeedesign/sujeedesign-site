@@ -19,7 +19,7 @@ import {
 export const pageMeta = {
   title: "Agence ou graphiste freelance : qui choisir ?",
   description:
-    "Agence, studio ou freelance : ce que change chaque option sur le prix, le délai, la continuité et la propriété des fichiers. Une grille pour décider.",
+    "Agence ou freelance : ce que le format change sur le prix, le délai et les fichiers. Trois projets chiffrés, de 2 000 à 4 950 €.",
 };
 
 export const aeo = {
@@ -74,6 +74,7 @@ const SOMMAIRE = [
   { href: "#signaux", label: "Les signaux d'alerte" },
   { href: "#grille", label: "La grille de décision" },
   { href: "#cas", label: "Trois projets réels" },
+  { href: "#budget", label: "Ce que ça coûte" },
   { href: "#questions", label: "Les questions à poser" },
   { href: "#faq", label: "Questions fréquentes" },
 ];
@@ -417,6 +418,90 @@ export function GuideAgenceFreelance() {
                   S&apos;il ressemble au troisième, avec plusieurs métiers à faire tenir ensemble
                   et des contenus à arbitrer, le format d&apos;équipe se discute dès le devis,
                   pas en cours de route.
+                </p>
+
+                <h2 id="budget">Ce que le même projet coûte, selon qui le porte</h2>
+                <p>
+                  Les montants ci-dessous sortent de ma propre grille, pas d&apos;une étude de
+                  marché. Je facture 500 € la journée de travail, quel que soit le métier :
+                  direction artistique, mise en page, montage, intégration. C&apos;est la base de
+                  calcul, et elle explique pourquoi diviser le prix par 500 donne le temps réel
+                  passé sur le projet.
+                </p>
+
+                <div className="tableWrap">
+                  <table>
+                    <caption>
+                      Trois périmètres chiffrés à ma grille, hors frais tiers, décembre 2026.
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Projet</th>
+                        <th scope="col">Ce que je facture</th>
+                        <th scope="col">Temps de production</th>
+                        <th scope="col">Format d&apos;équipe</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Identité de marque</th>
+                        <td data-label="Ce que je facture">
+                          2 000 € (logo 3 pistes 800 € + charte 1 200 €)
+                        </td>
+                        <td data-label="Temps de production">environ 4 jours</td>
+                        <td data-label="Format d&apos;équipe">une personne</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Site vitrine WordPress + identité</th>
+                        <td data-label="Ce que je facture">
+                          4 950 € (site 2 750 € + identité complète 2 200 €)
+                        </td>
+                        <td data-label="Temps de production">environ 10 jours</td>
+                        <td data-label="Format d&apos;équipe">
+                          moi, plus un développeur si le thème doit être codé
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Boutique Shopify + shooting photo</th>
+                        <td data-label="Ce que je facture">
+                          4 500 € (boutique 4 000 € + journée de shooting 500 €)
+                        </td>
+                        <td data-label="Temps de production">environ 9 jours</td>
+                        <td data-label="Format d&apos;équipe">
+                          moi, un photographe, parfois un développeur
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p>
+                  Ce que ces montants n&apos;incluent pas, et qui réapparaît toujours dans un
+                  budget réel : l&apos;hébergement et le nom de domaine, le thème et les extensions
+                  payantes, l&apos;abonnement Shopify, l&apos;impression, l&apos;achat des polices,
+                  les images sous licence. Un devis qui ne les mentionne pas n&apos;est pas moins
+                  cher, il est incomplet.
+                </p>
+                <p>
+                  Ce qu&apos;une agence ajoute sur ce même périmètre, et qui justifie parfois son
+                  prix : la coordination entre les métiers, la relecture, un chef de projet
+                  joignable, et la capacité à tenir une date même si quelqu&apos;un tombe malade.
+                  Aucun des trois projets ci-dessus ne réclame cette structure. Une campagne avec
+                  dix supports, trois langues et une date de lancement fixe, si.
+                </p>
+                <p>
+                  Ma pratique depuis 2013 tient en une phrase : je porte la direction artistique
+                  et la production, et quand un métier manque, je le dis avant le devis. Un
+                  photographe pour un shooting produit, un développeur pour un thème sur mesure,
+                  un monteur son pour un film. Vous savez qui fait quoi avant de signer, vous
+                  parlez directement aux personnes qui produisent, et les fichiers sources
+                  arrivent avec les polices achetées à votre nom.
+                </p>
+                <p>
+                  Si le total dépasse le budget, coupez dans le périmètre, pas dans le nombre de
+                  prestataires. Un projet réduit mené par une seule personne laisse des fichiers
+                  propres et une marque utilisable. Le même projet découpé entre trois
+                  intervenants qui ne se parlent pas laisse trois morceaux à recoller.
                 </p>
 
                 <h2 id="questions">Les questions à poser avant de signer</h2>
