@@ -6,12 +6,12 @@ import { routes, realisationPath, serviceHref } from "@/lib/routes";
 import styles from "./GuideTendances2027.module.css";
 
 export const pageMeta = {
-  // 46 caractères : le gabarit ajoute « — Sujee Design » et garde le titre sous 62.
-  // « à copier » retiré le 5 déc. 2026 : promesse de liste à recopier, peu crédible
-  // en SERP, alors que la page trie les tendances et dit ce qui tient.
-  title: "Tendances design graphique 2027 : ce qui tient",
+  // 40 caractères : le gabarit ajoute « — Sujee Design » et garde le titre sous 62.
+  // Titre réorienté le 7 déc. 2026 sur « tendance logo 2027 » (position 7,3, zéro clic)
+  // sans perdre le cluster « design graphique 2027 » qui porte les impressions.
+  title: "Tendances 2027 : logo et design graphique",
   description:
-    "Logo, typographies, couleurs, mise en page : huit tendances design graphique et web 2027 vues sur des sites réels, et celles qui servent une PME.",
+    "Tendance logo 2027, typographies, couleurs, mise en page : six directions logo et huit signaux de design, triés pour une TPE, sources à l'appui.",
 };
 
 /**
@@ -26,6 +26,11 @@ export const aeo = {
 };
 
 export const faqItems = [
+  {
+    question: "Quelle est la tendance logo en 2027 ?",
+    answer:
+      "Six directions dominent : un signe plus affirmé, le fait main réservé aux supports, un logo pensé avec son mouvement, un système de versions (longue, carrée, monochrome, 48 px minimum), le retour du lettrage dessiné et un signe réellement distinctif. Les deux qui comptent pour une TPE sont le système de versions et la distinction : le reste est une affaire de style.",
+  },
   {
     question: "Faut-il refaire son site en 2027 ?",
     answer:
@@ -67,7 +72,7 @@ const SOMMAIRE = [
   { href: "#trois-d", label: "6. La 3D au devis" },
   { href: "#ia", label: "7. L’IA dans le process" },
   { href: "#preuve", label: "8. La preuve humaine" },
-  { href: "#logo", label: "Et le logo ?" },
+  { href: "#logo", label: "Tendance logo 2027" },
   { href: "#chiffres", label: "Les chiffres" },
   { href: "#ignorer", label: "Ce qu’on ignore" },
   { href: "#decider", label: "Comment décider" },
@@ -116,32 +121,13 @@ export function GuideTendances2027() {
                 ignorer quand on tient un budget.
               </p>
               <p className={styles.byline}>
-                Par Sujeepan Sabesan · 10 novembre 2026, mis à jour le 2 décembre 2026 · 13
+                Par Sujeepan Sabesan · 10 novembre 2026, mis à jour le 7 décembre 2026 · 16
                 min de lecture
               </p>
             </div>
           </div>
         </div>
       </header>
-
-      <section className="section">
-        <div className="wrap">
-          <Figure
-            src="/assets/img/guide/tendances-2027-couverture.jpg"
-            width={1600}
-            height={900}
-            alt="Couverture du guide : le millésime 2027 en très grand, le titre « Tendances web design, passées au filtre du réel », et trois captures de sites réels en fenêtres de navigateur : Neue Academy, Tuccio Studio et SOKOGROUP."
-            caption={
-              <>
-                Couverture du guide. Trois sites réels capturés en direct en décembre 2026 :{" "}
-                <a href="https://www.theneue.academy/" target="_blank" rel="noopener noreferrer">Neue Academy</a>,{" "}
-                <a href="https://www.tucciostudio.com/" target="_blank" rel="noopener noreferrer">Tuccio Studio</a> et{" "}
-                <a href="https://sokogroupvn.com/" target="_blank" rel="noopener noreferrer">SOKOGROUP</a>.
-              </>
-            }
-          />
-        </div>
-      </section>
 
       <section className="section">
         <div className="wrap">
@@ -238,7 +224,7 @@ export function GuideTendances2027() {
                   src="/assets/img/guides/tendances-2027-ouverture.webp"
                   width={1600}
                   height={900}
-                  alt="Couverture du guide : le nombre 2027 en noir et orange, et une maquette de page d'accueil pour une identité de marque."
+                  alt="Couverture du guide : le millésime 2027 en très grand, le titre « Tendances web design, passées au filtre du réel », et trois captures de sites réels en fenêtres de navigateur : Neue Academy, Tuccio Studio et SOKOGROUP."
                   caption="Huit signaux, ramenés à ce qu'un site doit vraiment faire : comprendre, rassurer, convertir."
                 />
 
@@ -634,28 +620,157 @@ export function GuideTendances2027() {
                   résultat est exactement l&apos;inverse de l&apos;effet recherché.
                 </p>
 
-                <h2 id="logo">Et le logo, dans tout ça ?</h2>
+                <h2 id="logo">Tendance logo 2027 : six directions, et ce qu&apos;elles valent</h2>
                 <p>
-                  La tendance logo 2027 se lit exactement comme les sections précédentes. Le
-                  signe suit la page : moins de détails, une seule couleur d&apos;accent, et
-                  une typographie qui vient du site plutôt que d&apos;un dessin séparé. Le
-                  test reste celui de la police numéro un : est-ce que ça tient à 24 px, en
-                  favicon, en avatar et en tampon ?
+                  Trois lectures du sujet ont paru ces dernières semaines : le panel de{" "}
+                  <em>La Réclame</em> du 3 décembre, l&apos;analyse de Mathieu Mari du 18
+                  novembre et celle de Mohamed FA du 26 novembre. Elles ne disent pas la même
+                  chose, et c&apos;est justement ce qui est utile. Voici ce qui remonte, avec mon
+                  avis pour une entreprise qui ne change pas de logo tous les deux ans.
                 </p>
-                <h3>Tendance logo 2027 : trois décisions suffisent</h3>
+
+                <h3>1. Le signe reprend du poids</h3>
                 <p>
-                  Un signe lisible réduit à la taille d&apos;une
-                  icône d&apos;onglet. Une version monochrome qui reste nette sur photo, sur
-                  fond sombre et en impression une couleur. Et une règle de respiration
-                  écrite, pour que le logo ne soit jamais collé au bord ni noyé dans un
-                  visuel.
+                  Après une décennie de logos aplatis, de plus en plus de marques amplifient
+                  leurs signes distinctifs au lieu de les épurer. La Réclame le formule
+                  crûment : le temps est à des signes plus forts. Concrètement, on arrête de
+                  réduire un symbole à un cercle et deux lettres. Pour une TPE, la traduction
+                  est simple : un symbole mémorisable vaut mieux qu&apos;un symbole propre.
+                  Propre, tout le monde sait faire.
+                </p>
+
+                <h3>2. Le geste fait main, mais pas partout</h3>
+                <p>
+                  Prada a fait dessiner ses décors de Noël au crayon, Dior a commandé un conte
+                  animé à Sylvain Chomet. Le fait main n&apos;est plus un supplément d&apos;âme,
+                  c&apos;est un argument. Sauf qu&apos;un logo au feutre perd tout en favicon, en
+                  tampon et sur une fiche Google. Verdict : le geste appartient aux supports,
+                  pas au signe principal.
+                </p>
+
+                <h3>3. Le logo se dessine avec son mouvement</h3>
+                <p>
+                  Une marque se découvre aujourd&apos;hui en vidéo, souvent en trois secondes de
+                  scroll. Mohamed FA le note : le logo se conçoit avec sa manière de se
+                  construire, de tourner et de se poser. Ça ne veut pas dire animer un logo
+                  figé, ça veut dire prévoir les états. Si vous produisez de la vidéo, c&apos;est
+                  un livrable à part entière, pas un bonus.
+                </p>
+
+                <h3>4. Un système, pas un fichier</h3>
+                <p>
+                  Version longue pour l&apos;enseigne, version carrée pour l&apos;icône,
+                  monochrome pour le tampon et la gravure, et une taille minimale écrite noir
+                  sur blanc. Google recommande au moins 48 px pour l&apos;icône d&apos;un site.
+                  C&apos;est la partie la moins spectaculaire et la plus rentable du travail :
+                  elle évite les logos écrasés qu&apos;on voit sur une fiche d&apos;établissement
+                  ou dans un pied de facture.
+                </p>
+
+                <h3>5. Le lettrage dessiné revient</h3>
+                <p>
+                  Les empattements et les lettres dessinées à la main donnent du caractère,
+                  surtout dans l&apos;artisanat, la restauration et le conseil. Le risque est
+                  mécanique : les déliés fins disparaissent en petit. Si votre nom est long ou
+                  si vous imprimez en petit format, restez sur un dessin plus robuste.
+                </p>
+
+                <h3>6. Distinctif plutôt que générique</h3>
+                <p>
+                  Les outils d&apos;IA rendent le logo moyen rapide et gratuit. La conséquence
+                  n&apos;est pas que les logos se ressemblent, c&apos;est que le logo
+                  interchangeable ne vaut plus rien. La seule question qui reste : est-ce que
+                  ce signe pourrait appartenir à quelqu&apos;un d&apos;autre ? Si oui, il ne
+                  protège rien. Et côté droit, un rapport remis en juillet au Conseil supérieur
+                  de la propriété littéraire et artistique estime que ce qu&apos;une IA produit
+                  sans apport humain réel relève du domaine public.
+                </p>
+
+                <div className="tableWrap">
+                  <table>
+                    <caption>
+                      Six directions logo 2027, jugées sur ce qu&apos;elles changent pour une
+                      TPE.
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Direction</th>
+                        <th scope="col">Ce que ça change</th>
+                        <th scope="col">Mon verdict</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Signe amplifié</th>
+                        <td data-label="Ce que ça change">
+                          Plus mémorisable, demande un vrai travail de dessin
+                        </td>
+                        <td data-label="Mon verdict">À suivre</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Fait main, grain, tampon</th>
+                        <td data-label="Ce que ça change">
+                          Chaleureux, illisible en petit format
+                        </td>
+                        <td data-label="Mon verdict">Sur les supports seulement</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Logo conçu pour bouger</th>
+                        <td data-label="Ce que ça change">
+                          Utile si vous produisez de la vidéo, coûte un storyboard
+                        </td>
+                        <td data-label="Mon verdict">Selon vos canaux</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Système de versions</th>
+                        <td data-label="Ce que ça change">
+                          Évite les logos écrasés partout, 48 px minimum pour l&apos;icône
+                        </td>
+                        <td data-label="Mon verdict">À faire, sans discussion</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Lettrage et empattements</th>
+                        <td data-label="Ce que ça change">
+                          Beaucoup de caractère, risque de perte en petit
+                        </td>
+                        <td data-label="Mon verdict">Si le nom est court</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Distinctif plutôt que générique</th>
+                        <td data-label="Ce que ça change">
+                          Le seul critère qui décide de la valeur du signe
+                        </td>
+                        <td data-label="Mon verdict">À faire, avant tout le reste</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p>
+                  Ce qui date déjà : les dégradés en volume, les ombres portées, les monogrammes
+                  interchangeables et les logos générés sans retouche. Ce qui tient : un signe
+                  lisible à 24 px, une version monochrome, et une règle de respiration écrite
+                  pour que le logo ne soit jamais collé au bord ni noyé dans un visuel.
                 </p>
                 <p>
-                  Ce qui se retourne contre vous, c&apos;est le surplus : dégradés, effets de
-                  volume, ombres portées, lettres minuscules. Tout ce qui disparaît à la
-                  première réduction ne fait pas partie du logo, seulement de sa
-                  présentation. Le budget part d&apos;abord dans la simplicité du signe et la
-                  cohérence des déclinaisons, pas dans la complexité du dessin.
+                  Pour voir des exemples plutôt que des listes, deux endroits où je regarde :{" "}
+                  <a
+                    href="https://muz.li/inspiration/logo/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    la galerie logo de Muzli
+                  </a>{" "}
+                  et{" "}
+                  <a
+                    href="https://www.behance.net/search/projects?search=logo%20trends%202027"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    les projets Behance sur le sujet
+                  </a>
+                  . Une tendance se juge sur cinquante exemples, pas sur la vignette d&apos;un
+                  article.
                 </p>
                 <p>
                   Pour creuser :{" "}
