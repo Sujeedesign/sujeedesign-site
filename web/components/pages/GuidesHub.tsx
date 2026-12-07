@@ -4,9 +4,9 @@ import styles from "./RessourcesHub.module.css";
 import vtc from "./GuidesHub.module.css";
 
 export const pageMeta = {
-  title: "Guides : prix et choix pour lancer un projet",
+  title: "Tous les guides : prix, choix, tendances",
   description:
-    "Quatre guides pour décider sans se tromper : prix d'un logo, prix d'un site, agence ou freelance, tendances 2027. Chiffres réels et temps de travail.",
+    "Les sept guides du studio : prix d'un logo, d'un site, d'une identité, d'une charte, agence ou freelance, tendances web et logo 2027. Chiffres réels.",
 };
 
 type Entree = {
@@ -79,6 +79,104 @@ const DECIDER: Entree[] = [
   },
 ];
 
+type Veille = {
+  href: string;
+  img: string;
+  alt: string;
+  kind: string;
+  num: string;
+  title: string;
+  text: string;
+};
+
+/** Les deux analyses de veille : site et logo, volontairement séparés. */
+const VEILLE: Veille[] = [
+  {
+    href: routes.guideTendances2027,
+    img: "/assets/img/guides/tendances-2027-ouverture.webp",
+    alt: "Visuel de couverture du guide : grand titre 2027 et maquette de navigateur illustrant une identité de marque.",
+    kind: "Analyse · site",
+    num: "4 100 mots",
+    title: "Tendances web design 2027",
+    text:
+      "Typographies, couleurs, mise en page, motion : ce qui change pour un site de PME, de commerce ou d'indépendant, et ce qui ne tiendra pas deux ans.",
+  },
+  {
+    href: routes.guideTendancesLogo2027,
+    img: "/assets/img/covers/tendance-logo-2027-1200.webp",
+    alt: "Couverture du guide tendance logo 2027 : grand titre 2027 et six vignettes de refontes récentes.",
+    kind: "Analyse · logo",
+    num: "2 450 mots",
+    title: "Tendance logo 2027",
+    text:
+      "Six directions passées au filtre du réel, six refontes décryptées (KFC, Pfizer, Calendly, Xerox, Apple Music, Lacoste) et ce qui date déjà.",
+  },
+];
+
+function Wide({ entree }: { entree: Veille }) {
+  return (
+    <Link href={entree.href} className={styles.wide}>
+      <span className={styles.wideMedia}>
+        <img
+          src={entree.img}
+          alt={entree.alt}
+          width={1600}
+          height={900}
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+      <span className={styles.wideBody}>
+        <span className={styles.cardHead}>
+          <span className={styles.kind}>{entree.kind}</span>
+          <span className={styles.num}>{entree.num}</span>
+        </span>
+        <h3 className={styles.wideTitle}>{entree.title}</h3>
+        <p className={styles.cardText}>{entree.text}</p>
+        <span className={styles.cta}>
+          Lire l&apos;analyse <span aria-hidden="true">↗</span>
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+type Outil = { href: string; title: string; text: string };
+
+/** Les outils gratuits, tous hébergés sur /ressources. */
+const OUTILS: Outil[] = [
+  {
+    href: routes.calculateurBudgetIdentite,
+    title: "Calculateur de budget identité",
+    text: "Le prix d'une identité selon votre périmètre, sans laisser d'e-mail.",
+  },
+  {
+    href: routes.generateurBriefIdentite,
+    title: "Générateur de brief",
+    text: "Le questionnaire à remplir avant de consulter un designer.",
+  },
+  {
+    href: routes.modeleCahierDesCharges,
+    title: "Modèle de cahier des charges",
+    text: "Le document à envoyer pour obtenir des devis comparables.",
+  },
+  {
+    href: routes.testerSonLogo,
+    title: "Test de lisibilité du logo",
+    text: "Ce que votre logo devient à 48 px, en favicon et en tampon.",
+  },
+  {
+    href: routes.testContraste,
+    title: "Test de contraste",
+    text: "Vérifier qu'un texte reste lisible sur sa couleur de fond.",
+  },
+  {
+    href: routes.promptsKeyArtGta,
+    title: "Prompts key art",
+    text: "Une méthode de direction d'image assistée par IA, testée en projet.",
+  },
+];
+
 function Carte({ entree }: { entree: Entree }) {
   const base = `/assets/img/covers/${entree.cover}`;
   return (
@@ -122,10 +220,10 @@ export function GuidesHub() {
               de <span style={{ color: "var(--accent)" }}>signer</span>
             </h1>
             <p className="intro">
-              Quatre guides écrits à partir de projets réels : ce que coûte une identité ou un
-              site, comment choisir entre une agence et un indépendant, et ce qui va vraiment
-              changer dans le web d&apos;ici 2027. Pas de promesse, des chiffres et du temps de
-              travail.
+              Sept guides écrits à partir de projets réels : ce que coûtent un logo, une
+              identité, une charte ou un site, comment choisir entre une agence et un
+              indépendant, et ce qui va vraiment changer dans le web et le logo d&apos;ici 2027.
+              Pas de promesse, des chiffres et du temps de travail.
             </p>
           </div>
           <div className={styles.sousHead}>
@@ -134,7 +232,8 @@ export function GuidesHub() {
               et veut comprendre ce qu&apos;il achète avant de demander un devis.
             </p>
             <p className={styles.meta}>
-              <span>4 guides</span>
+              <span>7 guides</span>
+              <span>6 outils</span>
               <span>Gratuit</span>
               <span>Sans inscription</span>
             </p>
@@ -160,7 +259,7 @@ export function GuidesHub() {
             <div className={styles.blocHead}>
               <h2 className={styles.blocTitle}>Situer le budget</h2>
               <p className={styles.blocText}>
-                Deux guides de prix et une grille de lecture pour choisir à qui confier le
+                Cinq guides de prix et une grille de lecture pour choisir à qui confier le
                 projet, avec le temps de travail réel derrière chaque fourchette.
               </p>
             </div>
@@ -175,45 +274,40 @@ export function GuidesHub() {
             <div className={styles.blocHead}>
               <h2 className={styles.blocTitle}>Comprendre ce qui vient</h2>
               <p className={styles.blocText}>
-                Les guides servent à décider maintenant. Cette analyse sert à décider pour les
-                deux prochaines années : ce qui change vraiment dans un site, et ce qui n&apos;est
-                qu&apos;une mode.
+                Les guides servent à décider maintenant. Ces deux analyses servent à décider
+                pour les deux prochaines années : ce qui change vraiment dans un site, ce qui
+                change dans un logo, et ce qui n&apos;est qu&apos;une mode. Les deux sujets sont
+                séparés à dessein, une refonte de site et une refonte de logo ne se décident
+                pas ensemble.
               </p>
             </div>
-            <Link href={routes.guideTendances2027} className={styles.wide}>
-              <span className={styles.wideMedia}>
-                <img
-                  src="/assets/img/guides/tendances-2027-ouverture.webp"
-                  alt="Visuel de couverture du guide : grand titre 2027 et maquette de navigateur illustrant une identité de marque."
-                  width={1600}
-                  height={900}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </span>
-              <span className={styles.wideBody}>
-                <span className={styles.cardHead}>
-                  <span className={styles.kind}>Analyse</span>
-                  <span className={styles.num}>1 800 mots</span>
-                </span>
-                <h3 className={styles.wideTitle}>Tendances web design 2027</h3>
-                <p className={styles.cardText}>
-                  Quatre tendances passées au filtre du réel : ce qui change pour un site de PME,
-                  de commerce ou d&apos;indépendant, et ce qui ne tiendra pas deux ans.
-                </p>
-                <span className={styles.cta}>
-                  Lire l&apos;analyse <span aria-hidden="true">↗</span>
-                </span>
-              </span>
-            </Link>
-            <p className={styles.blocText}>
-              Le logo est traité à part, parce qu&apos;une refonte de site et une refonte de logo
-              ne se décident pas ensemble :{" "}
-              <Link href={routes.guideTendancesLogo2027}>
-                tendance logo 2027, six directions et six refontes décryptées
-              </Link>
-              .
-            </p>
+            <div className={vtc.veilleList}>
+              {VEILLE.map((entree) => (
+                <Wide key={entree.href} entree={entree} />
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.bloc}>
+            <div className={styles.blocHead}>
+              <h2 className={styles.blocTitle}>Les outils gratuits</h2>
+              <p className={styles.blocText}>
+                Six outils pour avancer seul : chiffrer, cadrer, tester. Aucun ne demande
+                d&apos;adresse e-mail, aucun ne mène à un formulaire.
+              </p>
+            </div>
+            <ul className={vtc.outils}>
+              {OUTILS.map((outil) => (
+                <li key={outil.href} className={vtc.outil}>
+                  <Link href={outil.href}>
+                    <span className={vtc.outilTitre}>
+                      {outil.title} <span aria-hidden="true">↗</span>
+                    </span>
+                    <span className={vtc.outilTexte}>{outil.text}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className={vtc.vtc}>
