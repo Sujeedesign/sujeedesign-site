@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Faq from "@/components/Faq";
-import { routes, serviceHref } from "@/lib/routes";
+import { routes, serviceHref, realisationPath } from "@/lib/routes";
 import styles from "./GuidePrixLogo.module.css";
 import {
   IlluCoordination,
@@ -73,6 +73,7 @@ const SOMMAIRE = [
   { href: "#quand-freelance", label: "Quand le freelance gagne" },
   { href: "#signaux", label: "Les signaux d'alerte" },
   { href: "#grille", label: "La grille de décision" },
+  { href: "#cas", label: "Trois projets réels" },
   { href: "#questions", label: "Les questions à poser" },
   { href: "#faq", label: "Questions fréquentes" },
 ];
@@ -376,6 +377,47 @@ export function GuideAgenceFreelance() {
                     </li>
                   ))}
                 </ul>
+
+                <h2 id="cas">Trois projets, trois formats d&apos;équipe</h2>
+                <p>
+                  Le format se lit mieux sur des cas réels que dans un tableau. Voici trois
+                  projets menés par le studio, et ce que chacun demandait comme organisation.
+                </p>
+                <ul>
+                  <li>
+                    <strong>
+                      <Link href={realisationPath("prevenzione")}>Prevenzione Paris</Link>
+                    </strong>{" "}
+                    : direction artistique, création de la marque, choix du flacon, écriture,
+                    images et montage d&apos;un film de 50 secondes. Un seul interlocuteur du
+                    brief au sound design, sur un périmètre qui tient dans une tête.
+                  </li>
+                  <li>
+                    <strong>
+                      <Link href={realisationPath("harmozo")}>Harmozo</Link>
+                    </strong>{" "}
+                    : la même chaîne complète pour le lancement du parfum JUSTE et son film de
+                    58 secondes. Le volume de production reste dans une équipe courte, sans
+                    coordination externe à piloter.
+                  </li>
+                  <li>
+                    <strong>
+                      <Link href={realisationPath("evenement-spectacle")}>
+                        L&apos;Événement Spectacle
+                      </Link>
+                    </strong>{" "}
+                    : un site qui fait cohabiter deux univers, l&apos;arbre de Noël
+                    d&apos;entreprise et la soirée cabaret. Le travail commence par
+                    l&apos;architecture de l&apos;information, avant tout dessin.
+                  </li>
+                </ul>
+                <p>
+                  Si votre projet ressemble aux deux premiers, un studio indépendant suffit :
+                  une seule personne porte la direction artistique et la chaîne de production.
+                  S&apos;il ressemble au troisième, avec plusieurs métiers à faire tenir ensemble
+                  et des contenus à arbitrer, le format d&apos;équipe se discute dès le devis,
+                  pas en cours de route.
+                </p>
 
                 <h2 id="questions">Les questions à poser avant de signer</h2>
                 <p>

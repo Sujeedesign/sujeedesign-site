@@ -43,7 +43,7 @@ export const PAGE_UPDATED = {
   [routes.calculateurBudgetIdentite]: "2026-11-29",
   [routes.guidePrixLogo]: "2026-11-15",
   [routes.guidePrixSite]: "2026-11-11",
-  [routes.guideAgenceFreelance]: "2026-11-12",
+  [routes.guideAgenceFreelance]: "2026-12-07",
   [routes.modeleCahierDesCharges]: "2026-11-11",
   [routes.guideTendances2027]: "2026-12-02",
   [routes.promptsKeyArtGta]: "2026-12-03",
