@@ -6,12 +6,12 @@ import { routes, realisationPath, serviceHref } from "@/lib/routes";
 import styles from "./GuideTendances2027.module.css";
 
 export const pageMeta = {
-  // 40 caractères : le gabarit ajoute « — Sujee Design » et garde le titre sous 62.
-  // Titre réorienté le 7 déc. 2026 sur « tendance logo 2027 » (position 7,3, zéro clic)
-  // sans perdre le cluster « design graphique 2027 » qui porte les impressions.
-  title: "Tendances 2027 : logo et design graphique",
+  // 38 caractères : le gabarit ajoute « — Sujee Design » et garde le titre sous 54.
+  // Le logo est parti sur /guides/tendances-logo-2027 le 7 déc. 2026 : ce guide
+  // garde le cluster « design graphique 2027 » et ne mélange plus les deux sujets.
+  title: "Tendances graphiques 2027 : ce qui tient",
   description:
-    "Tendance logo 2027, typographies, couleurs, mise en page : six directions logo et huit signaux de design, triés pour une TPE, sources à l'appui.",
+    "Typographies, couleurs, mise en page, motion, 3D : huit tendances design graphique 2027 vues sur des sites réels, et celles qui servent une PME.",
 };
 
 /**
@@ -72,99 +72,12 @@ const SOMMAIRE = [
   { href: "#trois-d", label: "6. La 3D au devis" },
   { href: "#ia", label: "7. L’IA dans le process" },
   { href: "#preuve", label: "8. La preuve humaine" },
-  { href: "#logo", label: "Tendance logo 2027" },
-  { href: "#rebrandings", label: "Six refontes 2026" },
+  { href: "#logo", label: "Le logo a sa page" },
   { href: "#chiffres", label: "Les chiffres" },
   { href: "#ignorer", label: "Ce qu’on ignore" },
   { href: "#decider", label: "Comment décider" },
   { href: "#garder", label: "Ce qu’on garde" },
   { href: "#faq", label: "Questions" },
-];
-
-type Rebrand = {
-  brand: string;
-  meta: string;
-  img: string;
-  alt: string;
-  text: string;
-  proof: string;
-  source: string;
-  href: string;
-};
-
-const REBRANDINGS: Rebrand[] = [
-  {
-    brand: "KFC : le seau devient la marque",
-    meta: "JKR · juin 2026",
-    img: "/assets/img/guide/rebrandings-2027/kfc.webp",
-    alt: "Comparaison de l'ancienne et de la nouvelle identité KFC : Colonel Sanders et bloc-marque avant, nouvelle version sur fond rouge après.",
-    text:
-      "Des rayures rouges et blanches, un Colonel, un seau aussi identifiable que les arches d'un concurrent. KFC et JKR n'ont pas réinventé l'identité, ils l'ont concentrée sur le bucket, redessiné et standardisé à l'échelle mondiale, devenu cadre pour les photos produit, les illustrations et les campagnes. Nouvelle famille Kentucky Fried Serif, logo qui n'est plus plat, déploiement Royaume-Uni et Irlande, puis Australie et États-Unis.",
-    proof:
-      "L'actif déjà reconnu vaut mieux qu'un signe neuf. Le rebranding le plus rentable est souvent un recentrage, pas une rupture.",
-    source: "Creapills",
-    href: "https://creapills.com/kfc-rebrand-marque-bucketverse-jkr-20260616",
-  },
-  {
-    brand: "Pfizer : l'ADN comme symbole",
-    meta: "Team · refonte",
-    img: "/assets/img/guide/rebrandings-2027/pfizer.webp",
-    alt: "Nouveau logo Pfizer : symbole formé de deux formes courbes bleues évoquant une double hélice d'ADN, suivi du logotype.",
-    text:
-      "L'agence Team a bâti le nouveau signe sur la double hélice, après des entretiens avec les scientifiques du groupe pharmaceutique. Le symbole ne décrit pas un métier, il raconte une position : passer de suiveur scientifique à meneur.",
-    proof:
-      "Un symbole peut porter une idée, pas seulement une initiale. C'est exactement ce qui le rend impossible à copier.",
-    source: "Team",
-    href: "https://team.design/work/pfizer/",
-  },
-  {
-    brand: "Calendly : le produit avant le dessin",
-    meta: "Smith & Diction · août 2026",
-    img: "/assets/img/guide/rebrandings-2027/calendly.webp",
-    alt: "Nouveau logo Calendly : icône carrée bleue avec un C blanc, suivie du logotype Calendly.",
-    text:
-      "Calendly ne demandait pas un rafraîchissement, la marque voulait signaler un changement de ce qu'elle fait. Smith & Diction a donc commencé par la promesse et le récit produit, avant de toucher au dessin.",
-    proof:
-      "Un logo ne répare pas un positionnement flou. L'ordre des chantiers décide du résultat, pas l'inverse.",
-    source: "Medium, Smith & Diction",
-    href: "https://medium.com/smith-diction/branding-calendly-d86116281a52",
-  },
-  {
-    brand: "Xerox : un carré pour dire une fusion",
-    meta: "9 juin 2026",
-    img: "/assets/img/guide/rebrandings-2027/xerox.webp",
-    alt: "Nouveau logo Xerox : emblème carré rouge avec un X blanc, à côté du logotype xerox en minuscules rouges.",
-    text:
-      "Le wordmark rouge de 2008 est conservé, un emblème carré avec un X blanc s'y ajoute. L'opération suit le rachat de Lexmark, finalisé le 1er juillet 2025 pour 1,5 milliard de dollars, et sert à faire tenir deux fabricants sous un même nom.",
-    proof:
-      "Quand deux entreprises fusionnent, l'identité doit montrer le rapprochement sans effacer ce que les clients reconnaissent déjà.",
-    source: "Logos-World",
-    href: "https://logos-world.net/xerox-unveils-new-logo-and-brand-identity/",
-  },
-  {
-    brand: "Apple Music : un logo fabriqué par le son",
-    meta: "Octobre 2026",
-    img: "/assets/img/guide/rebrandings-2027/applemusic.webp",
-    alt: "Nouveau logo Apple Music déformé par une onde, obtenu en faisant passer des ondes sonores dans un bain d'huile.",
-    text:
-      "Premier rebranding du service depuis 2015, réalisé avec le musicien Fred Again. Le signe n'a pas été dessiné : des ondes sonores ont traversé un bain d'huile et la trace obtenue est devenue le logo. Photographies Apple.",
-    proof:
-      "À l'ère des images générées en série, le processus physique devient l'argument. On ne vend plus une forme, on vend une preuve.",
-    source: "Dezeen",
-    href: "https://www.dezeen.com/2026/10/26/apple-music-logo-physically-made-by-sound/",
-  },
-  {
-    brand: "Lacoste : les archives plutôt que la rupture",
-    meta: "Commission Studio · avril 2026",
-    img: "/assets/img/guide/rebrandings-2027/lacoste.webp",
-    alt: "Façade d'une boutique Lacoste à Nice avec l'enseigne et le crocodile, illustration de la nouvelle identité visuelle.",
-    text:
-      "Premier travail de ce type depuis 2012. Commission Studio a développé des sérifs inspirés des archives de la maison, ajusté le vert au plus près de sa teinte d'origine et retravaillé le crocodile, dont la langue rouge devient plus franche dans certaines expressions.",
-    proof:
-      "Le patrimoine n'est pas un décor. Bien utilisé, il donne une raison d'être à chaque détail, y compris la couleur d'une langue.",
-    source: "FashionNetwork",
-    href: "https://fr.fashionnetwork.com/news/Lacoste-se-donne-une-nouvelle-identite-visuelle,1825519.html",
-  },
 ];
 
 function Figure({
@@ -208,7 +121,7 @@ export function GuideTendances2027() {
                 ignorer quand on tient un budget.
               </p>
               <p className={styles.byline}>
-                Par Sujeepan Sabesan · 10 novembre 2026, mis à jour le 7 décembre 2026 · 18
+                Par Sujeepan Sabesan · 10 novembre 2026, mis à jour le 7 décembre 2026 · 13
                 min de lecture
               </p>
             </div>
@@ -707,223 +620,17 @@ export function GuideTendances2027() {
                   résultat est exactement l&apos;inverse de l&apos;effet recherché.
                 </p>
 
-                <h2 id="logo">Tendance logo 2027 : six directions, et ce qu&apos;elles valent</h2>
+                <h2 id="logo">Le logo a maintenant sa page</h2>
                 <p>
-                  Trois lectures du sujet ont paru ces dernières semaines : le panel de{" "}
-                  <em>La Réclame</em> du 3 décembre, l&apos;analyse de Mathieu Mari du 18
-                  novembre et celle de Mohamed FA du 26 novembre. Elles ne disent pas la même
-                  chose, et c&apos;est justement ce qui est utile. Voici ce qui remonte, avec mon
-                  avis pour une entreprise qui ne change pas de logo tous les deux ans.
-                </p>
-
-                <h3>1. Le signe reprend du poids</h3>
-                <p>
-                  Après une décennie de logos aplatis, de plus en plus de marques amplifient
-                  leurs signes distinctifs au lieu de les épurer. La Réclame le formule
-                  crûment : le temps est à des signes plus forts. Concrètement, on arrête de
-                  réduire un symbole à un cercle et deux lettres. Pour une TPE, la traduction
-                  est simple : un symbole mémorisable vaut mieux qu&apos;un symbole propre.
-                  Propre, tout le monde sait faire.
-                </p>
-
-                <h3>2. Le geste fait main, mais pas partout</h3>
-                <p>
-                  Prada a fait dessiner ses décors de Noël au crayon, Dior a commandé un conte
-                  animé à Sylvain Chomet. Le fait main n&apos;est plus un supplément d&apos;âme,
-                  c&apos;est un argument. Sauf qu&apos;un logo au feutre perd tout en favicon, en
-                  tampon et sur une fiche Google. Verdict : le geste appartient aux supports,
-                  pas au signe principal.
-                </p>
-
-                <h3>3. Le logo se dessine avec son mouvement</h3>
-                <p>
-                  Une marque se découvre aujourd&apos;hui en vidéo, souvent en trois secondes de
-                  scroll. Mohamed FA le note : le logo se conçoit avec sa manière de se
-                  construire, de tourner et de se poser. Ça ne veut pas dire animer un logo
-                  figé, ça veut dire prévoir les états. Si vous produisez de la vidéo, c&apos;est
-                  un livrable à part entière, pas un bonus.
-                </p>
-
-                <h3>4. Un système, pas un fichier</h3>
-                <p>
-                  Version longue pour l&apos;enseigne, version carrée pour l&apos;icône,
-                  monochrome pour le tampon et la gravure, et une taille minimale écrite noir
-                  sur blanc. Google recommande au moins 48 px pour l&apos;icône d&apos;un site.
-                  C&apos;est la partie la moins spectaculaire et la plus rentable du travail :
-                  elle évite les logos écrasés qu&apos;on voit sur une fiche d&apos;établissement
-                  ou dans un pied de facture.
-                </p>
-
-                <h3>5. Le lettrage dessiné revient</h3>
-                <p>
-                  Les empattements et les lettres dessinées à la main donnent du caractère,
-                  surtout dans l&apos;artisanat, la restauration et le conseil. Le risque est
-                  mécanique : les déliés fins disparaissent en petit. Si votre nom est long ou
-                  si vous imprimez en petit format, restez sur un dessin plus robuste.
-                </p>
-
-                <h3>6. Distinctif plutôt que générique</h3>
-                <p>
-                  Les outils d&apos;IA rendent le logo moyen rapide et gratuit. La conséquence
-                  n&apos;est pas que les logos se ressemblent, c&apos;est que le logo
-                  interchangeable ne vaut plus rien. La seule question qui reste : est-ce que
-                  ce signe pourrait appartenir à quelqu&apos;un d&apos;autre ? Si oui, il ne
-                  protège rien. Et côté droit, un rapport remis en juillet au Conseil supérieur
-                  de la propriété littéraire et artistique estime que ce qu&apos;une IA produit
-                  sans apport humain réel relève du domaine public.
-                </p>
-
-                <div className="tableWrap">
-                  <table>
-                    <caption>
-                      Six directions logo 2027, jugées sur ce qu&apos;elles changent pour une
-                      TPE.
-                    </caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Direction</th>
-                        <th scope="col">Ce que ça change</th>
-                        <th scope="col">Mon verdict</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <th scope="row">Signe amplifié</th>
-                        <td data-label="Ce que ça change">
-                          Plus mémorisable, demande un vrai travail de dessin
-                        </td>
-                        <td data-label="Mon verdict">À suivre</td>
-                      </tr>
-                      <tr>
-                        <th scope="row">Fait main, grain, tampon</th>
-                        <td data-label="Ce que ça change">
-                          Chaleureux, illisible en petit format
-                        </td>
-                        <td data-label="Mon verdict">Sur les supports seulement</td>
-                      </tr>
-                      <tr>
-                        <th scope="row">Logo conçu pour bouger</th>
-                        <td data-label="Ce que ça change">
-                          Utile si vous produisez de la vidéo, coûte un storyboard
-                        </td>
-                        <td data-label="Mon verdict">Selon vos canaux</td>
-                      </tr>
-                      <tr>
-                        <th scope="row">Système de versions</th>
-                        <td data-label="Ce que ça change">
-                          Évite les logos écrasés partout, 48 px minimum pour l&apos;icône
-                        </td>
-                        <td data-label="Mon verdict">À faire, sans discussion</td>
-                      </tr>
-                      <tr>
-                        <th scope="row">Lettrage et empattements</th>
-                        <td data-label="Ce que ça change">
-                          Beaucoup de caractère, risque de perte en petit
-                        </td>
-                        <td data-label="Mon verdict">Si le nom est court</td>
-                      </tr>
-                      <tr>
-                        <th scope="row">Distinctif plutôt que générique</th>
-                        <td data-label="Ce que ça change">
-                          Le seul critère qui décide de la valeur du signe
-                        </td>
-                        <td data-label="Mon verdict">À faire, avant tout le reste</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                <p>
-                  Ce qui date déjà : les dégradés en volume, les ombres portées, les monogrammes
-                  interchangeables et les logos générés sans retouche. Ce qui tient : un signe
-                  lisible à 24 px, une version monochrome, et une règle de respiration écrite
-                  pour que le logo ne soit jamais collé au bord ni noyé dans un visuel.
+                  Le sujet logo a quitté ce guide, et c&apos;est volontaire : une refonte de
+                  site et une refonte de logo ne se décident pas au même endroit, avec le même
+                  budget ni les mêmes interlocuteurs. Les six directions 2027 et les six
+                  refontes récentes, de KFC à Lacoste, ont désormais leur page dédiée.
                 </p>
                 <p>
-                  Pour voir des exemples plutôt que des listes, deux endroits où je regarde :{" "}
-                  <a
-                    href="https://muz.li/inspiration/logo/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    la galerie logo de Muzli
-                  </a>{" "}
-                  et{" "}
-                  <a
-                    href="https://www.behance.net/search/projects?search=logo%20trends%202027"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    les projets Behance sur le sujet
-                  </a>
-                  . Une tendance se juge sur cinquante exemples, pas sur la vignette d&apos;un
-                  article.
-                </p>
-                <p>
-                  Pour creuser :{" "}
-                  <Link href={serviceHref("identite-de-marque")}>
-                    notre offre identité de marque
+                  <Link href={routes.guideTendancesLogo2027}>
+                    Tendance logo 2027 : six directions et six refontes décryptées
                   </Link>
-                  , <Link href={realisationPath("logofolio")}>les logos du studio</Link> ou
-                  directement le{" "}
-                  <Link href={routes.testerSonLogo}>test de lisibilité de votre logo</Link>.
-                  Côté budget, le <Link href={routes.guidePrixLogo}>prix d&apos;un logo</Link>{" "}
-                  et le <Link href={routes.guidePrixIdentite}>prix d&apos;une identité visuelle</Link>{" "}
-                  donnent les fourchettes, poste par poste.
-                </p>
-
-                <h2 id="rebrandings">Six refontes récentes, et ce qu&apos;elles annoncent</h2>
-                <p>
-                  Les listes de tendances se vérifient sur les identités livrées. Voici six
-                  refontes documentées, ce qu&apos;elles ont changé et ce que chacune prouve
-                  sur la façon de travailler un logo. Aucune n&apos;est là pour être copiée :
-                  elles servent à reconnaître les décisions qui tiennent.
-                </p>
-
-                <div className={styles.rebrandGrid}>
-                  {REBRANDINGS.map((item) => (
-                    <article className={styles.rebrandCard} key={item.brand}>
-                      <img
-                        className={styles.rebrandImg}
-                        src={item.img}
-                        alt={item.alt}
-                        width={1200}
-                        height={750}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div className={styles.rebrandBody}>
-                        <p className={styles.rebrandMeta}>{item.meta}</p>
-                        <h3 className={styles.rebrandTitle}>{item.brand}</h3>
-                        <p className={styles.rebrandText}>{item.text}</p>
-                        <p className={styles.rebrandProof}>
-                          <strong>Ce que ça prouve.</strong> {item.proof}
-                        </p>
-                        <a
-                          className={styles.rebrandSource}
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Source : {item.source} ↗
-                        </a>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-
-                <p>
-                  Relisez les six : concentrer un actif déjà reconnu, faire porter une idée au
-                  symbole, régler le positionnement avant la forme, raconter une fusion,
-                  fabriquer une preuve, relire ses archives. Ce sont les mêmes décisions que
-                  les six directions de la section précédente, appliquées à des marques qui
-                  ont les moyens de faire n&apos;importe quoi. C&apos;est l&apos;ordre dans
-                  lequel je travaille un logo.
-                </p>
-                <p className={styles.note}>
-                  Visuels : images de presse publiées par les sources citées, reproduites à
-                  titre d&apos;illustration avec leur lien. Droits réservés aux marques et aux
-                  agences concernées.
                 </p>
 
                 <h2 id="chiffres">Les cinq chiffres à retenir</h2>
@@ -1181,19 +888,6 @@ export function GuideTendances2027() {
                       Prix :{" "}
                       <Link href={routes.guidePrixSite}>guide des prix d&apos;un site</Link>,
                       novembre 2026.
-                    </li>
-                    <li>
-                      Lectures logo et branding recoupées pour la section « Tendance logo 2027 » :{" "}
-                      <a href="https://lareclame.fr/tendances-graphiques-2027-344474" target="_blank" rel="noopener noreferrer">La Réclame, 3 décembre 2026</a>,{" "}
-                      <a href="https://www.mathieumari.com/actualites/tendances-logo-2027" target="_blank" rel="noopener noreferrer">Mathieu Mari, 18 novembre 2026</a>,{" "}
-                      <a href="https://mohamedfa.com/fr/insights/logo-design-trends-2027" target="_blank" rel="noopener noreferrer">Mohamed FA, 26 novembre 2026</a>,{" "}
-                      <a href="https://mohamedfa.com/fr/insights/branding-trends-2027" target="_blank" rel="noopener noreferrer">Mohamed FA, branding 2027</a>,{" "}
-                      <a href="https://codewebbarcelona.com/fr/tendances-design-logo-2027/" target="_blank" rel="noopener noreferrer">Code Web Barcelona, 8 octobre 2026</a>,{" "}
-                      <a href="https://www.flyeralarm.com/blog/be_fr/tendances-graphiques-2027-6-styles-a-adopter-pour-votre-marque/" target="_blank" rel="noopener noreferrer">Flyeralarm</a> et{" "}
-                      <a href="https://brandlic.studio/branding-trends-2027/" target="_blank" rel="noopener noreferrer">Brandlic Studio</a>.
-                    </li>
-                    <li>
-                      Refontes citées : KFC par JKR (juin 2026, via Creapills), Pfizer par Team, Calendly par Smith &amp; Diction (août 2026, via Medium), Xerox (9 juin 2026, via Logos-World), Apple Music avec Fred Again (octobre 2026, via Dezeen) et Lacoste par Commission Studio (avril 2026, via FashionNetwork). Chaque carte renvoie à sa source.
                     </li>
                   </ul>
                   <p className={styles.note}>

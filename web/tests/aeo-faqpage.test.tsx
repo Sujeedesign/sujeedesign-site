@@ -26,6 +26,7 @@ import PrixLogoPage from "@/app/guides/prix-logo/page";
 import PrixSitePage from "@/app/guides/prix-site-internet/page";
 import ModeleCdcPage from "@/app/ressources/modele-cahier-des-charges-site/page";
 import TendancesPage from "@/app/guides/tendances-web-design-2027/page";
+import TendancesLogoPage from "@/app/guides/tendances-logo-2027/page";
 import ServicePage from "@/app/services/[slug]/page";
 import ServicesPage from "@/app/prestations/page";
 import sitemap from "@/app/sitemap";
@@ -147,6 +148,12 @@ const PAGES: PageCase[] = [
     path: routes.guideTendances2027,
     aeo: true,
     load: () => TendancesPage(),
+  },
+  {
+    label: "guide tendance logo 2027",
+    path: routes.guideTendancesLogo2027,
+    aeo: true,
+    load: () => TendancesLogoPage(),
   },
   {
     label: "calculateur de budget identité",

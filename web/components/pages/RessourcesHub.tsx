@@ -284,6 +284,14 @@ export function RessourcesHub() {
                 </span>
               </span>
             </Link>
+            <p className={styles.blocText}>
+              Le logo est traité à part, parce qu&apos;une refonte de site et une refonte de logo
+              ne se décident pas ensemble :{" "}
+              <Link href={routes.guideTendancesLogo2027}>
+                tendance logo 2027, six directions et six refontes décryptées
+              </Link>
+              .
+            </p>
           </div>
 
           <p className={styles.note}>

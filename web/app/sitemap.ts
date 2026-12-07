@@ -113,6 +113,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}${routes.guideTendancesLogo2027}`,
+      lastModified: pageUpdated(routes.guideTendancesLogo2027),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}${routes.promptsKeyArtGta}`,
       lastModified: pageUpdated(routes.promptsKeyArtGta),
       changeFrequency: "monthly",
