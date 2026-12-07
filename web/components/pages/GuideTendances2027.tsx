@@ -6,12 +6,12 @@ import { routes, realisationPath, serviceHref } from "@/lib/routes";
 import styles from "./GuideTendances2027.module.css";
 
 export const pageMeta = {
-  // 38 caractères : le gabarit ajoute « — Sujee Design » et garde le titre sous 54.
+  // 46 caractères : le gabarit ajoute « — Sujee Design » et garde le titre sous 62.
   // Le logo est parti sur /guides/tendances-logo-2027 le 7 déc. 2026 : ce guide
   // garde le cluster « design graphique 2027 » et ne mélange plus les deux sujets.
-  title: "Tendances graphiques 2027 : ce qui tient",
+  title: "Tendances design graphique 2027 : 8 signaux",
   description:
-    "Typographies, couleurs, mise en page, motion, 3D : huit tendances design graphique 2027 vues sur des sites réels, et celles qui servent une PME.",
+    "Typographies, couleurs, mise en page, motion, 3D : huit tendances design graphique 2027 repérées sur des sites réels, et celles qui servent vraiment une PME.",
 };
 
 /**

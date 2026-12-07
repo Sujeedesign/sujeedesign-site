@@ -268,10 +268,10 @@ export function GuidePrixSite() {
             <h1 className={styles.titre}>
               Combien coûte
               <br />
-              un <span className={styles.accent}>site</span> ?
+              un <span className={styles.accent}>site</span> vitrine ?
             </h1>
             <p className="intro">
-              Un site internet se vend entre 500 € et plus de 10 000 €. Ce n&apos;est pas le
+              Le prix d&apos;un site vitrine va de 500 € à plus de 10 000 €. Ce n&apos;est pas le
               même produit, ni le même travail, ni la même durée de vie. Voici les paliers
               observés sur le marché français en novembre 2026, les coûts récurrents que
               personne n&apos;annonce, et les prix pratiqués ici.

@@ -7,7 +7,7 @@ import { CoverFigure } from "./CoverFigure";
 export const pageMeta = {
   title: "Combien coûte un logo professionnel en 2026 ?",
   description:
-    "Prix d'un logo professionnel en 2026 : fourchettes réelles de 40 à 6 000 €, ce que change chaque palier, et l'écart avec une identité visuelle complète.",
+    "Prix d'un logo professionnel en 2026 : fourchettes réelles de 40 à 6 000 €, ce que change chaque palier et l'écart avec une identité complète.",
 };
 
 /**
