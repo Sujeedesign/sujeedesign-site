@@ -267,3 +267,84 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
+/* Galerie des refontes 2026 : cartes image + verdict. */
+.rebrandGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 32px 0 28px;
+}
+
+.rebrandCard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--ds-radius);
+  background: var(--paper-2, #f7f7f5);
+  overflow: hidden;
+}
+
+.rebrandImg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+.rebrandBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px 20px;
+}
+
+.rebrandMeta {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rebrandTitle {
+  margin: 0;
+  font-size: clamp(17px, 1.8vw, 21px);
+  letter-spacing: var(--ds-track);
+}
+
+.rebrandText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.rebrandProof {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
+.rebrandSource {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .rebrandGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
