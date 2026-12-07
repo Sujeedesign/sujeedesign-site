@@ -288,6 +288,9 @@
 .rebrandImg {
   display: block;
   width: 100%;
+  /* height:auto obligatoire : l'attribut HTML height="750" impose sinon une
+     hauteur fixe, aspect-ratio est ignoré et object-fit découpe le visuel. */
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   background: #ffffff;
