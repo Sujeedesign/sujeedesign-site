@@ -126,6 +126,25 @@ export function GuideTendances2027() {
 
       <section className="section">
         <div className="wrap">
+          <Figure
+            src="/assets/img/guide/tendances-2027-couverture.jpg"
+            width={1600}
+            height={900}
+            alt="Couverture du guide : le millésime 2027 en très grand, le titre « Tendances web design, passées au filtre du réel », et trois captures de sites réels en fenêtres de navigateur : Neue Academy, Tuccio Studio et SOKOGROUP."
+            caption={
+              <>
+                Couverture du guide. Trois sites réels capturés en direct en décembre 2026 :{" "}
+                <a href="https://www.theneue.academy/" target="_blank" rel="noopener noreferrer">Neue Academy</a>,{" "}
+                <a href="https://www.tucciostudio.com/" target="_blank" rel="noopener noreferrer">Tuccio Studio</a> et{" "}
+                <a href="https://sokogroupvn.com/" target="_blank" rel="noopener noreferrer">SOKOGROUP</a>.
+              </>
+            }
+          />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
           <div className="sec-head rv">
             <div className="sec-num">En bref</div>
             <div>
