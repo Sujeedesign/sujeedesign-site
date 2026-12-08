@@ -38,8 +38,15 @@ if (links.length) {
 }
 
 /* Moment de mouvement 1 : hero à trois états (accueil) */
-const heroMotion = () => {
-  if (typeof gsap === 'undefined' || !document.querySelector('.hero')) return;
+/* GSAP et ScrollTrigger sont chargés en `lazyOnload` et seulement là où ils
+   servent (components/site/scripts.tsx) : on attend leur arrivée au lieu
+   d'abandonner, sinon le pin du hero ne se poserait jamais sur un réseau lent. */
+const heroMotion = (tries = 0) => {
+  if (!document.querySelector('.hero')) return;
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+    if (tries < 40) setTimeout(() => heroMotion(tries + 1), 150);
+    return;
+  }
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(min-width: 861px) and (prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({
@@ -54,7 +61,7 @@ const heroMotion = () => {
 };
 /* Injection après hydratation (Next) : si la page est déjà chargée, on démarre tout de suite. */
 if (document.readyState === 'complete') heroMotion();
-else addEventListener('load', heroMotion, {once: true});
+else addEventListener('load', () => heroMotion(), {once: true});
 
 /* Année courante */
 document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());

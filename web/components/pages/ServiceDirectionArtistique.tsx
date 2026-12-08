@@ -1,5 +1,6 @@
 import type { Project } from "@/content/projects";
 import { realisationPath, routes } from "@/lib/routes";
+import { ServiceHeroPicture } from "@/components/site/ServiceHeroPicture";
 
 /** Portage du v5 : service-direction-artistique.html. Textes pilotés par /content/services. */
 export const pageMeta = {
@@ -52,7 +53,7 @@ export function ServiceDirectionArtistique({ doc, related = [] }: { doc: Doc; re
                 </div>
               </div>
               <div className="sp-hero__fig">
-                <img src="/assets/img/svc-da-2026.jpg" alt="Campagne parfum Mkanidjian : mannequin en robe blanche dans une serre, flacon et roses blanches." width={1400} height={933} />
+                <ServiceHeroPicture slug="da" alt="Campagne parfum Mkanidjian : mannequin en robe blanche dans une serre, flacon et roses blanches." />
               </div>
             </div>
             <div className="sv-hero__meta">{hero.meta?.map((m: Doc, i: number) => <div key={i}><span data-field={`hero.meta.${i}.label`}>{m.label}</span><p data-field={`hero.meta.${i}.text`}>{m.text}</p></div>)}</div>

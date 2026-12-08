@@ -1,6 +1,7 @@
 /** Portage du v5 : services.html. Contenu piloté par `content/services.json`. */
 import type servicesJson from "@/content/services.json";
 import { routes } from "@/lib/routes";
+import { ServiceHeroPicture } from "@/components/site/ServiceHeroPicture";
 
 type Dict = Record<string, any>;
 export type ServicesDoc = typeof servicesJson;
@@ -61,12 +62,17 @@ function read(D: Dict) {
   return { hero, prestations, methode, livrables, faq, cta };
 }
 
+const ROW_MEDIA_DEFAULT = {
+  slug: "identite",
+  alt: "Planche d’identité visuelle Mathuraa Manokaran : logo en losange, palette bordeaux, typographies et applications papeterie.",
+};
+
 const MEDIA = [
-  { src: "/assets/img/svc-identite-2026.jpg", alt: "Planche d’identité visuelle Mathuraa Manokaran : logo en losange, palette bordeaux, typographies et applications papeterie." },
-  { src: "/assets/img/svc-da-2026.jpg", alt: "Campagne parfum Mkanidjian : mannequin en robe blanche dans une serre, flacon et roses blanches." },
-  { src: "/assets/img/svc-site-2026.jpg", alt: "Page d’accueil du site My Prestige Transport : chauffeur privé devant une Porsche Panamera." },
-  { src: "/assets/img/svc-contenu-2026.jpg", alt: "Publications Steezo pour Instagram : portraits d’étudiants, textes de mission et palette magenta." },
-  { src: "/assets/img/svc-agents-2026.jpg", alt: "Session Hermes sur ordinateur portable : conversation de stratégie de marque avec l’agent." },
+  ROW_MEDIA_DEFAULT,
+  { slug: "da", alt: "Campagne parfum Mkanidjian : mannequin en robe blanche dans une serre, flacon et roses blanches." },
+  { slug: "site", alt: "Page d’accueil du site My Prestige Transport : chauffeur privé devant une Porsche Panamera." },
+  { slug: "contenu", alt: "Publications Steezo pour Instagram : portraits d’étudiants, textes de mission et palette magenta." },
+  { slug: "agents", alt: "Session Hermes sur ordinateur portable : conversation de stratégie de marque avec l’agent." },
 ];
 
 export const pageMeta = {
@@ -125,7 +131,7 @@ export function Services({ doc }: { doc: ServicesDoc }) {
             </div>
             <div className="sv-rows">
               {prestations.rows.map((row, i) => {
-                const media = MEDIA[i] ?? { src: "/assets/img/svc-identite-2026.jpg", alt: "" };
+                const media = MEDIA[i] ?? ROW_MEDIA_DEFAULT;
                 return (
                   <a className="sv-row rv" href={row.href} key={i}>
                     <div className="sv-row__body">
@@ -138,7 +144,7 @@ export function Services({ doc }: { doc: ServicesDoc }) {
                       <span className="sv-row__more" data-field={`prestations.rows.${i}.more`}>{row.more} <span aria-hidden="true">↗</span></span>
                     </div>
                     <div className="sv-row__media">
-                      <img src={media.src} alt={media.alt} width={1400} height={933} loading="lazy" decoding="async" />
+                      <ServiceHeroPicture slug={media.slug} alt={media.alt} sizes="(max-width: 861px) 100vw, 46vw" priority={false} loading="lazy" />
                     </div>
                   </a>
                 );

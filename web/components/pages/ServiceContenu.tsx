@@ -1,4 +1,5 @@
 import { routes } from "@/lib/routes";
+import { ServiceHeroPicture } from "@/components/site/ServiceHeroPicture";
 
 /** Portage du v5 : service-contenu.html. Textes pilotés par /content/services. */
 export const pageMeta = {
@@ -51,7 +52,7 @@ export function ServiceContenu({ doc }: { doc: Doc }) {
                 </div>
               </div>
               <div className="sp-hero__fig">
-                <img src="/assets/img/svc-contenu-2026.jpg" alt="Publications Steezo pour Instagram : portraits d’étudiants, textes de mission et palette magenta." width={1400} height={933} />
+                <ServiceHeroPicture slug="contenu" alt="Publications Steezo pour Instagram : portraits d’étudiants, textes de mission et palette magenta." />
               </div>
             </div>
             <div className="sv-hero__meta">{hero.meta?.map((m: Doc, i: number) => <div key={i}><span data-field={`hero.meta.${i}.label`}>{m.label}</span><p data-field={`hero.meta.${i}.text`}>{m.text}</p></div>)}</div>

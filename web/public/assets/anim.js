@@ -14,12 +14,23 @@
      basse pour ne pas voler la bande passante du premier écran. */
   const warmList = [];
   const pushWarm = (src) => { if (src && warmList.indexOf(src) === -1) warmList.push(src); };
+  /* Une `<img>` de repli dans un `<picture>` qui déclare du WebP n'est jamais
+     téléchargée par le navigateur : la précharger revient à récupérer le JPEG
+     pleine taille en plus du WebP choisi (1161 Ko sur l'accueil). On laisse donc
+     `<picture>` décider seul. */
+  const inWebpPicture = (im) => {
+    const pic = im.parentElement && im.parentElement.tagName === 'PICTURE' ? im.parentElement : im.closest('picture');
+    return !!pic && !!pic.querySelector('source[type="image/webp"]');
+  };
   document.querySelectorAll(IMG_SEL).forEach((el) => {
     const bg = getComputedStyle(el).backgroundImage;
     const m = bg && bg.match(/url\("?(.+?)"?\)/);
     if (m) pushWarm(m[1]);
   });
-  document.querySelectorAll('img[loading="lazy"]').forEach((im) => pushWarm(im.currentSrc || im.src || im.getAttribute('src')));
+  document.querySelectorAll('img[loading="lazy"]').forEach((im) => {
+    if (inWebpPicture(im)) return;
+    pushWarm(im.currentSrc || im.getAttribute('src'));
+  });
   const warmAll = () => {
     let i = 0;
     let active = 0;

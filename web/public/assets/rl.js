@@ -6,8 +6,13 @@
   requestAnimationFrame(() => hero.classList.add('is-in'));
   if (reduce) return;
 
-  const run = () => {
-    if (typeof gsap === 'undefined') return;
+  const run = (tries = 0) => {
+    /* GSAP arrive en `lazyOnload` (components/site/scripts.tsx) : on l'attend
+       au lieu d'abandonner, sinon la pile de cartes reste plate. */
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+      if (tries < 40) setTimeout(() => run(tries + 1), 150);
+      return;
+    }
     gsap.registerPlugin(ScrollTrigger);
 
     /* M1 : le hero se replie pendant que le premier projet arrive */

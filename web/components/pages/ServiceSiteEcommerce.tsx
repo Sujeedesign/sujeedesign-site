@@ -1,4 +1,5 @@
 import { routes } from "@/lib/routes";
+import { ServiceHeroPicture } from "@/components/site/ServiceHeroPicture";
 
 /** Portage du v5 : service-site-ecommerce.html. Textes pilotés par /content/services. */
 export const pageMeta = {
@@ -51,7 +52,7 @@ export function ServiceSiteEcommerce({ doc }: { doc: Doc }) {
                 </div>
               </div>
               <div className="sp-hero__fig">
-                <img src="/assets/img/svc-site-2026.jpg" alt="Page d’accueil du site My Prestige Transport : chauffeur privé devant une Porsche Panamera." width={1400} height={933} />
+                <ServiceHeroPicture slug="site" alt="Page d’accueil du site My Prestige Transport : chauffeur privé devant une Porsche Panamera." />
               </div>
             </div>
             <div className="sv-hero__meta">{hero.meta?.map((m: Doc, i: number) => <div key={i}><span data-field={`hero.meta.${i}.label`}>{m.label}</span><p data-field={`hero.meta.${i}.text`}>{m.text}</p></div>)}</div>

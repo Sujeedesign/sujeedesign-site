@@ -1,4 +1,5 @@
 import { routes } from "@/lib/routes";
+import { ServiceHeroPicture } from "@/components/site/ServiceHeroPicture";
 
 /** Portage du v5 : service-identite.html. Textes pilotés par /content/services. */
 export const pageMeta = {
@@ -53,7 +54,7 @@ export function ServiceIdentite({ doc }: { doc: Doc }) {
                 </div>
               </div>
               <div className="sp-hero__fig">
-                <img src="/assets/img/svc-identite-2026.jpg" alt="Planche d’identité visuelle Mathuraa Manokaran : logo en losange, palette bordeaux, typographies et applications papeterie." width={1400} height={933} />
+                <ServiceHeroPicture slug="identite" alt="Planche d’identité visuelle Mathuraa Manokaran : logo en losange, palette bordeaux, typographies et applications papeterie." />
               </div>
             </div>
             <div className="sv-hero__meta">{hero.meta?.map((m: Doc, i: number) => <div key={i}><span data-field={`hero.meta.${i}.label`}>{m.label}</span><p data-field={`hero.meta.${i}.text`}>{m.text}</p></div>)}</div>
