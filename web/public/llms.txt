@@ -47,6 +47,7 @@ Sujee Design est le studio de Sujeepan Sabesan, directeur artistique et designer
 - [Générateur de brief identité](https://sujeedesign.com/ressources/generateur-brief-identite) : brief créatif en dix questions (positionnement, cible, ton, contraintes), imprimable en PDF.
 - [Tester son logo et générer un favicon](https://sujeedesign.com/ressources/tester-son-logo) : logo testé aux petites tailles, favicon .ico et PNG de 16 à 512 px, apple-touch et manifest, dans un zip.
 - [Test de contraste couleurs WCAG AA et AAA](https://sujeedesign.com/ressources/test-contraste-couleur) : seuils WCAG AA et AAA, simulation de daltonisme, correctif qui garde la teinte.
+- [Générateur de charte graphique](https://sujeedesign.com/ressources/generateur-charte-graphique) : palette de dix tons par couleur, relevé des couleurs d'un logo, paires typographiques, contrastes WCAG 2.2, export PNG, jetons CSS et JSON.
 - [Modèle de cahier des charges site internet](https://sujeedesign.com/ressources/modele-cahier-des-charges-site) : douze blocs et les questions qui évitent les devis flous, en DOCX et PDF.
 - [Guide : prix d'un logo](https://sujeedesign.com/guides/prix-logo) : fourchettes réelles et temps de travail facturé.
 - [Guide : prix d'un site vitrine en 2026](https://sujeedesign.com/guides/prix-site-internet) : fourchettes, e-commerce, refonte et coûts récurrents, poste par poste.
