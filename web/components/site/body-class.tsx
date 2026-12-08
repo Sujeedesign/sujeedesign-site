@@ -21,3 +21,15 @@ export function BodyClass() {
 
 /** Script bloquant placé en tête de `<body>` : évite un flash de fond clair. */
 export const bodyClassScript = `if(location.pathname==="/"){document.body.classList.add("has-dark-hero")}`;
+
+/**
+ * Script bloquant placé en tête de `<head>` : `html.js` annonce que le JS est là
+ * avant la première résolution de style.
+ *
+ * Il était posé par `site.js` (`afterInteractive`), donc après la première
+ * peinture : les blocs `.rv` peints puis masqués, et Chrome recalculait le style
+ * de tout le document (151 ms mesurés dans la trace t_8079b4fc, avant le LCP
+ * simulé). Posé ici, la classe est déjà là quand la feuille arrive ; sans JS,
+ * elle reste absente et le contenu reste visible.
+ */
+export const htmlClassScript = `document.documentElement.classList.add("js")`;

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { BodyClass, bodyClassScript } from "@/components/site/body-class";
+import { BodyClass, bodyClassScript, htmlClassScript } from "@/components/site/body-class";
 import { Analytics } from "@/components/site/analytics";
 import { SiteScripts } from "@/components/site/scripts";
 import { EditorGate } from "@/components/editor/editor-gate";
@@ -85,6 +85,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             d'origine fonts -> site -> light -> ds -> anim -> article.
             `?v=<hash>` : les noms ne sont pas versionnés, le paramètre évite qu'un
             cache long serve une feuille périmée après déploiement. */}
+        {/* `html.js` avant la feuille bloquante : la première résolution de style
+            connaît déjà l'état « JS actif » (cf. htmlClassScript). */}
+        <script dangerouslySetInnerHTML={{ __html: htmlClassScript }} />
         <link rel="stylesheet" href={assetHref("app.css")} />
         {/* Flux RSS des visuels : autodécouverte pour les connecteurs Pinterest. */}
         <link

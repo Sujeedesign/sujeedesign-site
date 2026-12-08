@@ -10,7 +10,10 @@
  * manuelle d'une feuille source).
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import path from "node:path";
+
+import { minifyCss } from "./minify-css.mjs";
 
 const ASSETS = path.join(process.cwd(), "public", "assets");
 const SOURCES = ["fonts.css", "site.css", "light.css", "ds.css", "anim.css", "article.css"];
@@ -29,5 +32,15 @@ for (const file of SOURCES) {
   total += css.length;
 }
 
-writeFileSync(path.join(ASSETS, "app.css"), out);
-console.log(`app.css : ${SOURCES.length} feuilles, ${total} -> ${out.length} octets`);
+/* La feuille est bloquante au premier rendu : chaque octet passe avant le
+   premier paint. Les commentaires et l'indentation représentaient 48 Ko bruts
+   (14 Ko gzip) pour zéro effet visuel ; `minifyCss` les retire sans toucher aux
+   sélecteurs ni aux valeurs (voir scripts/minify-css.mjs). */
+const minified = minifyCss(out);
+const gz = (s) => gzipSync(s, { level: 9 }).length;
+
+writeFileSync(path.join(ASSETS, "app.css"), minified);
+console.log(
+  `app.css : ${SOURCES.length} feuilles, ${total} -> ${minified.length} octets ` +
+    `(gzip ${gz(out)} -> ${gz(minified)})`,
+);

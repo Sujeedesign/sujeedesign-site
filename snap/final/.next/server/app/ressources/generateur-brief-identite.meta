@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/ressources/layout,_N_T_/ressources/generateur-brief-identite/layout,_N_T_/ressources/generateur-brief-identite/page,_N_T_/ressources/generateur-brief-identite"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/7c91b8ba7a9f8944f8f6455413d0d9098953efea2ad401fea7ff6fe0ce14d394/$/ressources/generateur-brief-identite",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/ressources/generateur-brief-identite/page"
+    },
+    "isFallback": false
+  }
+}

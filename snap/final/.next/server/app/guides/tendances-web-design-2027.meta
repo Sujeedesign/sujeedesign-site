@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/guides/layout,_N_T_/guides/tendances-web-design-2027/layout,_N_T_/guides/tendances-web-design-2027/page,_N_T_/guides/tendances-web-design-2027"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/74e7d3dca8b21830c7061a42c7d0ceb4853cd45df97b996058a2e5131686577a/$/guides/tendances-web-design-2027",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/guides/tendances-web-design-2027/page"
+    },
+    "isFallback": false
+  }
+}

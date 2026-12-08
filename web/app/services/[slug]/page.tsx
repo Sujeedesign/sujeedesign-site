@@ -117,7 +117,9 @@ export default async function Page({ params }: Params) {
           ]),
         ])}
       />
-      <main id="main">
+      {/* `svc-page` : les sections sous la ligne de flottaison de la fiche sont
+          exclues du premier rendu (content-visibility: auto, cf. light.css). */}
+      <main id="main" className="svc-page">
         <Component doc={doc} related={related} />
       </main>
     </PageShell>

@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/ressources/layout,_N_T_/ressources/calculateur-budget-identite/layout,_N_T_/ressources/calculateur-budget-identite/page,_N_T_/ressources/calculateur-budget-identite"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/b774ed8b68a5bf9bf5360eaf8bca6aba317487a3c64a38a4a4e3a99098934058/$/ressources/calculateur-budget-identite",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/ressources/calculateur-budget-identite/page"
+    },
+    "isFallback": false
+  }
+}

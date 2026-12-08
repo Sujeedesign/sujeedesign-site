@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/ressources/layout,_N_T_/ressources/prompts-key-art-gta/layout,_N_T_/ressources/prompts-key-art-gta/page,_N_T_/ressources/prompts-key-art-gta"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/836678c07c32ab3bc417ff0761244f78ee38dabbf4a6d9f9fec99e530524b717/$/ressources/prompts-key-art-gta",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/ressources/prompts-key-art-gta/page"
+    },
+    "isFallback": false
+  }
+}

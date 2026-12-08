@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>À la Prunelle de mes ongle'S · Institut de beauté à Boissy-l'Aillerie</title>
+<meta name="description" content="Institut de beauté à Boissy-l'Aillerie : pose gel, remplissage, nail art et beauté du regard, sur rendez-vous.">
+<meta name="theme-color" content="#fbf8f4">
+<link rel="icon" href="/propositions/prunelle/logo-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/propositions/_cta/fonts.css">
+<link rel="stylesheet" href="/propositions/prunelle/fonts/fraunces.css">
+<style>
+  :root{
+    --paper:#fbf8f4;
+    --paper-2:#f4eee6;
+    --ink:#241a16;
+    --ink-soft:#6b5449;
+    --brown:#a0846c;
+    --line:#e5d8ca;
+    --plum:#3b1420;
+    --plum-soft:#8e4b60;
+    --gold:#b08d57;
+    --pad:clamp(20px,5.2vw,72px);
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--plum);color:var(--paper)}
+  .wrap{max-width:1440px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:40;background:rgba(251,248,244,.94);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:78px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand svg{width:34px;height:34px;flex:none}
+  .brand .n{display:block;font-family:var(--serif);font-size:14.5px;letter-spacing:.01em;font-weight:400;line-height:1}
+  .brand .s{display:block;font-size:6.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--brown);margin-top:6px;line-height:1}
+  nav{display:flex;gap:34px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+  nav a{position:relative;padding:6px 0}
+  nav a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--plum);transition:right .35s cubic-bezier(.4,0,.2,1)}
+  nav a:hover:after{right:0}
+  .top-cta{display:inline-flex;align-items:center;gap:10px;padding:10px 0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--plum);border-bottom:1px solid var(--plum);padding-bottom:6px;white-space:nowrap}
+  .top-cta svg{width:9px;height:9px}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:minmax(0,53fr) minmax(0,47fr);border-bottom:1px solid var(--line)}
+  .hero-txt{display:flex;flex-direction:column;justify-content:center;padding-top:clamp(56px,9vh,104px);padding-bottom:clamp(40px,6vh,64px);padding-right:clamp(28px,5vw,72px);padding-left:var(--pad);max-width:800px}
+  .kick{display:flex;align-items:center;gap:14px;font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--plum-soft);margin-bottom:clamp(22px,3vw,34px)}
+  .kick:before{content:"";width:46px;height:1px;background:var(--gold)}
+  h1{font-family:var(--serif);font-weight:200;font-size:clamp(50px,7vw,102px);line-height:.9;letter-spacing:-.045em}
+  h1 em{font-style:italic;color:var(--plum)}
+  .lead{font-size:clamp(13.5px,1.05vw,15px);line-height:1.85;color:var(--ink-soft);max-width:36ch;margin-top:clamp(24px,3vw,34px)}
+  .hero-act{display:flex;align-items:center;gap:clamp(18px,3vw,34px);flex-wrap:wrap;margin-top:clamp(28px,4vw,42px)}
+  .btn{display:inline-flex;align-items:center;gap:14px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--paper);background:var(--plum);padding:17px 26px;transition:background .25s,transform .25s}
+  .btn:hover{background:#2a0e17;transform:translateY(-1px)}
+  .btn svg{width:11px;height:11px}
+  .ghost{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid #d6c6b6;padding-bottom:6px}
+  .hero-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;border-top:1px solid var(--line);margin-top:clamp(36px,6vw,60px);padding-top:20px}
+  .hero-meta .l{font-size:8px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+  .hero-meta p{font-size:10.5px;line-height:1.6;color:#42332b}
+  .hero-img{position:relative;overflow:hidden;background:var(--plum);min-height:clamp(420px,74vh,860px)}
+  .hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;position:absolute;inset:0}
+  .cap{position:absolute;left:18px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:7px;letter-spacing:.34em;text-transform:uppercase;color:rgba(251,248,244,.7)}
+  .num{position:absolute;right:24px;bottom:22px;font-family:var(--serif);font-size:11px;letter-spacing:.22em;color:rgba(251,248,244,.62)}
+
+  /* ribbon */
+  .ribbon{border-bottom:1px solid var(--line);background:var(--paper-2)}
+  .ribbon .wrap{display:flex;justify-content:space-between;gap:14px 22px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#8b6f57}
+
+  /* prestations */
+  .presta{padding-top:clamp(58px,9vw,110px);padding-bottom:clamp(48px,7vw,88px)}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding-bottom:clamp(26px,4vw,40px)}
+  .lbl{display:flex;align-items:center;gap:12px;font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--plum-soft);margin-bottom:16px}
+  .lbl:before{content:"";width:40px;height:1px;background:var(--gold)}
+  h2{font-family:var(--serif);font-weight:200;font-size:clamp(32px,4.2vw,58px);line-height:1;letter-spacing:-.035em}
+  h2 em{font-style:italic;color:var(--plum)}
+  .head .r{font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--brown);text-align:right;line-height:2.2;padding-bottom:6px}
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:56px minmax(0,1fr) auto 30px;align-items:center;gap:20px;padding:clamp(18px,2.2vw,24px) 0;border-bottom:1px solid var(--line);transition:padding-left .3s}
+  .row:hover{padding-left:8px}
+  .row .i{font-family:var(--serif);font-size:11px;letter-spacing:.08em;color:var(--gold)}
+  .row .n{font-family:var(--serif);font-weight:300;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;line-height:1.15}
+  .row .n small{display:block;font-family:var(--sans);font-weight:300;font-size:11.5px;letter-spacing:.02em;color:var(--ink-soft);margin-top:5px}
+  .row .d{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--brown);white-space:nowrap}
+  .row .a{font-size:12px;color:var(--plum);opacity:.55;text-align:right}
+
+  /* galerie */
+  .gal{background:#241a16;color:var(--paper);padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px)}
+  .gal .lbl{color:#c8998f}
+  .gal h2{color:var(--paper)}
+  .gal h2 em{color:#e3c9b4}
+  .gal .head .r{color:#a8907f}
+  .grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(10px,1.4vw,18px);margin-top:clamp(24px,3vw,34px)}
+  .grid figure{position:relative;overflow:hidden;background:#160f12}
+  .grid figure:first-child{grid-row:span 2}
+  .grid figure:last-child{grid-column:span 2}
+  .grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
+  .grid figure:hover img{transform:scale(1.035)}
+  .grid figure:first-child img{aspect-ratio:4/5.4}
+  .grid figure:not(:first-child) img{aspect-ratio:4/3.1}
+  .grid figure:last-child img{aspect-ratio:16/9.2}
+  .grid figure:after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(16,10,13,.72),rgba(16,10,13,0));pointer-events:none}
+  .grid figcaption{position:absolute;z-index:2;left:14px;bottom:13px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#fbf8f4}
+  .gal-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#a8907f}
+
+  /* institut */
+  .inst{padding-top:clamp(56px,8vw,100px);padding-bottom:clamp(56px,8vw,100px)}
+  .inst-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,90px);align-items:start}
+  .inst h2{margin-bottom:clamp(22px,3vw,32px)}
+  .inst p.body{font-size:14px;line-height:1.95;color:var(--ink-soft);max-width:44ch}
+  .inst p.body + p.body{margin-top:18px}
+  .facts{border-top:1px solid var(--line)}
+  .fact{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .fact .l{font-size:8px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);padding-top:3px}
+  .fact p{font-size:13px;line-height:1.7;color:#3a2d25}
+  .fact .todo{color:var(--brown);font-style:italic;font-size:11.5px}
+
+  /* contact */
+  .end{background:var(--plum);color:var(--paper);border-top:1px solid var(--gold)}
+  .end .wrap{display:flex;justify-content:space-between;align-items:center;gap:36px;flex-wrap:wrap;padding-top:clamp(42px,5.5vw,64px);padding-bottom:clamp(42px,5.5vw,64px)}
+  .end h2{font-size:clamp(27px,3.5vw,44px);color:var(--paper);max-width:16ch}
+  .end h2 em{color:#e3c9b4}
+  .end .sub{font-size:8px;letter-spacing:.26em;text-transform:uppercase;color:#c39a8f;margin-top:14px}
+  .end .act{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .end .btn{background:var(--paper);color:var(--plum)}
+  .end .btn:hover{background:#fff}
+  .end .ghost{color:rgba(251,248,244,.72);border-color:rgba(251,248,244,.35)}
+
+  footer{padding-top:30px;padding-bottom:38px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--brown)}
+
+  @media(max-width:980px){
+    .hero{grid-template-columns:1fr}
+    .hero-txt{max-width:none;order:2;padding-left:var(--pad);padding-right:var(--pad);padding-top:clamp(34px,7vw,54px)}
+    .hero-img{order:1;min-height:min(58vh,440px)}
+    .inst-grid{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr}
+    .grid figure:first-child{grid-row:auto;grid-column:span 2}
+    .grid figure:first-child img{aspect-ratio:4/3.4}
+    .grid figure:last-child{grid-column:span 2}
+    .grid figure:last-child img{aspect-ratio:4/3.4}
+  }
+  @media(max-width:720px){
+    .bar{height:64px}
+    nav{display:none}
+    .hero-meta{grid-template-columns:1fr 1fr;gap:16px}
+    .hero-img{min-height:min(56vh,400px)}
+    .head .r{display:none}
+    .row{grid-template-columns:34px minmax(0,1fr) auto;gap:14px}
+    .row .a{display:none}
+    .row .n small{font-size:10px;margin-top:4px}
+    .end .wrap{flex-direction:column;align-items:flex-start}
+    .end .act{width:100%}
+    .end .btn{width:100%;justify-content:space-between}
+    .brand svg{width:30px;height:30px}
+    .brand .n{font-size:13px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .grid img,.btn,.row,nav a:after{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="À la Prunelle de mes ongle'S, accueil">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="pl" x1="26%" y1="8%" x2="78%" y2="96%"><stop offset="0" stop-color="#5A2440"/><stop offset="46%" stop-color="#43192A"/><stop offset="100%" stop-color="#2A0E17"/></linearGradient>
+          <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCC08A"/><stop offset="52%" stop-color="#B08D57"/><stop offset="100%" stop-color="#8E6B39"/></linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="45.4" fill="none" stroke="url(#gd)" stroke-width="1.9"/>
+        <path d="M50 31.6C58.4 30 66.4 32.6 70.4 39.4C74.4 46.2 73.8 56.6 69.2 64.6C64.6 72.6 57.2 77.4 50 77.4C42.8 77.4 35.4 72.6 30.8 64.6C26.2 56.6 25.6 46.2 29.6 39.4C33.6 32.6 41.6 30 50 31.6Z" fill="url(#pl)"/>
+        <path d="M50 33.6C44.4 36.8 43.6 40.4 44.6 43.2" fill="none" stroke="#2A0E17" stroke-width="1.6" opacity="0.55" stroke-linecap="round"/>
+        <path d="M50 44.6C48.6 53.4 48.6 64.4 50 71.6" fill="none" stroke="#8E4B60" stroke-width="1.2" opacity="0.5" stroke-linecap="round"/>
+        <path d="M37.4 43.4C33.8 50.4 34 58.4 37.4 64.4" fill="none" stroke="#FFFFFF" stroke-width="3.4" opacity="0.10" stroke-linecap="round"/>
+        <path d="M53.4 31.2C55.6 26.8 58.2 23.4 61.4 20.8" fill="none" stroke="url(#gd)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M61.2 20.8C65.6 13.4 76 12.6 80 17.2C83.4 21.4 73.6 28.6 61.2 20.8Z" fill="url(#gd)"/>
+      </svg>
+      <span>
+        <span class="n">À la Prunelle</span>
+        <span class="s">de mes ongle’S</span>
+      </span>
+    </a>
+    <nav>
+      <a href="#prestations">Prestations</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#institut">L’institut</a>
+    </nav>
+    <a class="top-cta" href="#rendez-vous">Rendez-vous
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-txt">
+      <div class="kick">Institut de beauté · Boissy-l’Aillerie</div>
+      <h1>Le geste<br>avant <em>tout.</em></h1>
+      <p class="lead">La main se pose, le regard suit. Pose gel, nail art et beauté du regard, sur rendez-vous, dans un institut à deux pas de chez vous.</p>
+      <div class="hero-act">
+        <a class="btn" href="#rendez-vous">Prendre rendez-vous
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
+        </a>
+        <a class="ghost" href="#prestations">Voir les prestations</a>
+      </div>
+      <div class="hero-meta">
+        <div><div class="l">Adresse</div><p>Rue Pasteur<br>95650 Boissy-l’Aillerie</p></div>
+        <div><div class="l">Ouverture</div><p>Du mardi au samedi<br>sur rendez-vous</p></div>
+        <div><div class="l">Réservation</div><p>En ligne<br>ou par téléphone</p></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="/propositions/prunelle/img2/hero.webp" alt="Pose gel rouge profond, finition miroir" width="1000" height="1740" fetchpriority="high">
+      <div class="cap">01 · Pose gel, finition miroir</div>
+      <div class="num">01 / 04</div>
+    </div>
+  </section>
+
+  <div class="ribbon">
+    <div class="wrap">
+      <span>Pose gel</span><span>Remplissage</span><span>Nail art</span><span>Beauté du regard</span><span>Sur rendez-vous</span>
+    </div>
+  </div>
+
+  <section class="presta wrap" id="prestations">
+    <div class="head">
+      <div>
+        <div class="lbl">Les prestations</div>
+        <h2>Quatre gestes,<br>un seul <em>rendez-vous.</em></h2>
+      </div>
+      <div class="r">Sur rendez-vous<br>du mardi au samedi</div>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="i">01</div><div class="n">Pose gel<small>Semi-permanent, renfort, finition brillante ou mate</small></div><div class="d">1 h 15</div><div class="a">→</div></div>
+      <div class="row"><div class="i">02</div><div class="n">Remplissage<small>Entretien toutes les trois à quatre semaines</small></div><div class="d">1 h</div><div class="a">→</div></div>
+      <div class="row"><div class="i">03</div><div class="n">Nail art<small>Motifs peints à la main, dessinés sur mesure</small></div><div class="d">30 min</div><div class="a">→</div></div>
+      <div class="row"><div class="i">04</div><div class="n">Beauté du regard<small>Rehaussement de cils, teinture, ligne de sourcils</small></div><div class="d">45 min</div><div class="a">→</div></div>
+    </div>
+  </section>
+
+  <section class="gal" id="galerie">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="lbl">La galerie</div>
+          <h2>Le résultat,<br><em>de près.</em></h2>
+        </div>
+        <div class="r">Photos de l’institut<br>Boissy-l’Aillerie</div>
+      </div>
+      <div class="grid">
+        <figure><img src="/propositions/prunelle/img2/g1.webp" alt="Pose nude sur base ivoire" loading="lazy" width="1200" height="1500"><figcaption>02 · Nude ivoire</figcaption></figure>
+        <figure><img src="/propositions/prunelle/img2/g4.webp" alt="Rouge profond sur cuir matelassé" loading="lazy" width="1200" height="1500"><figcaption>03 · Rouge profond</figcaption></figure>
+        <figure><img src="/propositions/prunelle/img2/g6.webp" alt="Anthracite mat sur fond noir" loading="lazy" width="1200" height="1500"><figcaption>04 · Anthracite mat</figcaption></figure>
+        <figure><img src="/propositions/prunelle/img2/g8.webp" alt="Détail de pose et finition" loading="lazy" width="1200" height="1500"><figcaption>Détail de finition</figcaption></figure>
+      </div>
+      <div class="gal-foot"><span>Quatre poses, quatre humeurs</span><span>Institut de Boissy-l’Aillerie</span></div>
+    </div>
+  </section>
+
+  <section class="inst wrap" id="institut">
+    <div class="inst-grid">
+      <div>
+        <div class="lbl">L’institut</div>
+        <h2>Un lieu calme,<br>un <em>geste précis.</em></h2>
+        <p class="body">À la Prunelle de mes ongle’S est un institut de proximité, pensé pour celles qui aiment prendre le temps. On y vient pour une pose soignée, un remplissage dans les temps, ou simplement pour un moment à soi.</p>
+        <p class="body">Chaque rendez-vous commence par un échange : la forme, la longueur, la couleur. Le reste se fait à la main, sans précipitation, avec des produits choisis pour tenir dans le quotidien.</p>
+        <p class="body">Nail art, beauté du regard, finitions mates ou brillantes : l’essentiel est que le résultat vous ressemble.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><div class="l">Adresse</div><p>Rue Pasteur<br>95650 Boissy-l’Aillerie</p></div>
+        <div class="fact"><div class="l">Horaires</div><p>Du mardi au samedi<br>sur rendez-vous</p></div>
+        <div class="fact"><div class="l">Téléphone</div><p><span class="todo">numéro à confirmer</span></p></div>
+        <div class="fact"><div class="l">Réservation</div><p>En ligne, sur le site<br>ou par téléphone</p></div>
+        <div class="fact"><div class="l">Accès</div><p>Boissy-l’Aillerie centre<br>parking à proximité</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" id="rendez-vous">
+    <div class="wrap">
+      <div>
+        <h2>Il reste <em>des créneaux</em> cette semaine.</h2>
+        <div class="sub">Réponse le jour même · Boissy-l’Aillerie</div>
+      </div>
+      <div class="act">
+        <a class="btn" href="#rendez-vous">Prendre rendez-vous
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
+        </a>
+        <a class="ghost" href="#institut">Voir l’institut</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>À la Prunelle de mes ongle’S · Boissy-l’Aillerie</span>
+  <span>Maquette Sujee Design · proposition</span>
+  <span>Consultation mesurée de façon anonyme · données conservées 12 mois</span>
+</footer>
+
+<script src="/propositions/_cta/cta.js" data-client="À la Prunelle de mes ongle'S" defer></script>
+<script id="sj-suivi">
+(function(){
+  var slug="prunelle", session=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  // Chrono : le temps se cumule tant que l'onglet est visible. Un passage sur
+  // un autre onglet met le compteur en pause au lieu de figer la durée.
+  var total=0, depuis=Date.now(), actif=(document.visibilityState!=="hidden"), envoye=false;
+  function envoi(ev,sec){
+    var d={slug:slug,evenement:ev,session:session};
+    if(sec!=null){d.secondes=sec}
+    var corps=JSON.stringify(d);
+    if(navigator.sendBeacon){navigator.sendBeacon("/api/track/vue",new Blob([corps],{type:"application/json"}));}
+    else{fetch("/api/track/vue",{method:"POST",headers:{"Content-Type":"application/json"},body:corps,keepalive:true}).catch(function(){});}
+  }
+  envoi("ouverture");
+  function accumuler(){if(actif){total+=Math.round((Date.now()-depuis)/1000);actif=false;}}
+  function reprendre(){if(!actif){depuis=Date.now();actif=true;}}
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState==="hidden"){accumuler();}else{reprendre();}
+  });
+  // Retour depuis le cache de navigation : on repart sur le même compteur.
+  addEventListener("pageshow",function(e){if(e.persisted){envoye=false;reprendre();}});
+  // Fermeture réelle : une seule fois, sur pagehide.
+  addEventListener("pagehide",function(){if(envoye){return;}accumuler();envoye=true;envoi("fermeture",total);});
+})();
+</script>
+</body>
+</html>

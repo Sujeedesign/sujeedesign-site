@@ -1479,3 +1479,19 @@ body.has-dark-hero .nav.nav--open .brand__logo--light{display:none!important}
 
 /* Repères du hero Agents IA : sans-serif, casse normale */
 .ia-hero__meta span{font-family:var(--sans);font-size:11px;letter-spacing:0;text-transform:none;color:rgba(247,247,245,.55);margin-bottom:4px}
+
+/* ---- Fiches services : premier rendu limité au premier écran ----
+   La fiche fait ~8 200 px de haut et tout était mis en page et rastérisé avant
+   la peinture du hero : 620 ms de raster + ~570 ms de style/layout mesurés dans
+   la fenêtre navigation -> LCP (trace t_8079b4fc). Les sections sous la ligne de
+   flottaison sortent du premier rendu ; le navigateur les rend dès qu'elles
+   approchent du viewport. `contain-intrinsic-size: auto` réutilise la hauteur
+   mesurée au dernier affichage (aucun saut au retour en arrière, réserve au
+   premier passage). Sans support de `content-visibility`, rien ne change. */
+.svc-page > div > .section,
+.svc-page > div > .cta-section,
+.svc-page > .section,
+.svc-page > .cta-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

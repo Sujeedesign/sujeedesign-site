@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/guides/layout,_N_T_/guides/quelle-ia-choisir/layout,_N_T_/guides/quelle-ia-choisir/page,_N_T_/guides/quelle-ia-choisir"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/883efcf98436cb1915a6faf0a1d3dfe9c3e96b5700c8a265e97539db9521a4eb/$/guides/quelle-ia-choisir",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/guides/quelle-ia-choisir/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/creation-site-shopify/layout,_N_T_/creation-site-shopify/page,_N_T_/creation-site-shopify"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/d793ef5b40d75a34b2adef2e4aa597f298401732587e7d86dce1ce666f7cc7d1/$/creation-site-shopify",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/creation-site-shopify/page"
+    },
+    "isFallback": false
+  }
+}

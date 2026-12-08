@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/guides/layout,_N_T_/guides/logo-studio-freelance-plateforme/layout,_N_T_/guides/logo-studio-freelance-plateforme/page,_N_T_/guides/logo-studio-freelance-plateforme"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/d03449074a8ad19ff47614f4bea7a8ff83d2bf8a1ee3d7ce0cdde2be18010866/$/guides/logo-studio-freelance-plateforme",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/guides/logo-studio-freelance-plateforme/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/guides/layout,_N_T_/guides/prix-site-internet/layout,_N_T_/guides/prix-site-internet/page,_N_T_/guides/prix-site-internet"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/7fea92d98c756e903f7107e36349da2b59f4680aab01ac7cf3a0ca5a56f2adc8/$/guides/prix-site-internet",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/guides/prix-site-internet/page"
+    },
+    "isFallback": false
+  }
+}

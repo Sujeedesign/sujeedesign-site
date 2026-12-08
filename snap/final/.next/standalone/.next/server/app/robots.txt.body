@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Host: https://sujeedesign.com
+Sitemap: https://sujeedesign.com/sitemap.xml
+Sitemap: https://sujeedesign.com/sitemap-services.xml

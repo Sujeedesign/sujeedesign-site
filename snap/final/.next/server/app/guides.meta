@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/guides/layout,_N_T_/guides/page,_N_T_/guides"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/fa1989b183fd33f59a648ee0f700e54928c7edda2d9a05c86f332394cb4e8fee/$/guides",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/guides/page"
+    },
+    "isFallback": false
+  }
+}

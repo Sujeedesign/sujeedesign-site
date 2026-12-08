@@ -1,0 +1,828 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "https://admin.sujeedesign.com/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/admin(?:/)?$"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://admin.sujeedesign.com/:path*",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/admin(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/static-admin/:path*",
+      "destination": "https://admin.sujeedesign.com/static-admin/:path*",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/static-admin(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/propositions/polyrésine",
+      "destination": "/propositions/polyresine",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/propositions/polyrésine(?:/)?$"
+    },
+    {
+      "source": "/propositions/polyr%C3%A9sine",
+      "destination": "/propositions/polyresine",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/propositions/polyr%C3%A9sine(?:/)?$"
+    },
+    {
+      "source": "/services",
+      "destination": "/prestations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services(?:/)?$"
+    },
+    {
+      "source": "/v5",
+      "destination": "/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5(?:/)?$"
+    },
+    {
+      "source": "/v5/index.html",
+      "destination": "/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5/index\\.html(?:/)?$"
+    },
+    {
+      "source": "/v5/a-propos.html",
+      "destination": "/a-propos",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5/a-propos\\.html(?:/)?$"
+    },
+    {
+      "source": "/v5/agents-ia.html",
+      "destination": "/agents-ia",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5/agents-ia\\.html(?:/)?$"
+    },
+    {
+      "source": "/v5/realisations.html",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5/realisations\\.html(?:/)?$"
+    },
+    {
+      "source": "/v5/projet.html",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5/projet\\.html(?:/)?$"
+    },
+    {
+      "source": "/v5/services.html",
+      "destination": "/prestations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5/services\\.html(?:/)?$"
+    },
+    {
+      "source": "/v5/service-identite.html",
+      "destination": "/services/identite-de-marque",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5/service-identite\\.html(?:/)?$"
+    },
+    {
+      "source": "/v5/service-direction-artistique.html",
+      "destination": "/services/direction-artistique",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5/service-direction-artistique\\.html(?:/)?$"
+    },
+    {
+      "source": "/v5/service-site-ecommerce.html",
+      "destination": "/services/site-ecommerce",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5/service-site-ecommerce\\.html(?:/)?$"
+    },
+    {
+      "source": "/v5/service-contenu.html",
+      "destination": "/services/contenu-reseaux",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5/service-contenu\\.html(?:/)?$"
+    },
+    {
+      "source": "/v5/mentions-legales.html",
+      "destination": "/mentions-legales",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5/mentions-legales\\.html(?:/)?$"
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/contact\\.html(?:/)?$"
+    },
+    {
+      "source": "/v5/:path*",
+      "destination": "/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/v5(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/index\\.html(?:/)?$"
+    },
+    {
+      "source": "/realisations.html",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/realisations\\.html(?:/)?$"
+    },
+    {
+      "source": "/services.html",
+      "destination": "/prestations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services\\.html(?:/)?$"
+    },
+    {
+      "source": "/apropos.html",
+      "destination": "/a-propos",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/apropos\\.html(?:/)?$"
+    },
+    {
+      "source": "/mentions-legales.html",
+      "destination": "/mentions-legales",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/mentions-legales\\.html(?:/)?$"
+    },
+    {
+      "source": "/identite.html",
+      "destination": "/services/identite-de-marque",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/identite\\.html(?:/)?$"
+    },
+    {
+      "source": "/creation-visuelle.html",
+      "destination": "/services/direction-artistique",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/creation-visuelle\\.html(?:/)?$"
+    },
+    {
+      "source": "/web.html",
+      "destination": "/services/site-ecommerce",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/web\\.html(?:/)?$"
+    },
+    {
+      "source": "/marketing.html",
+      "destination": "/services/contenu-reseaux",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/marketing\\.html(?:/)?$"
+    },
+    {
+      "source": "/ia.html",
+      "destination": "/agents-ia",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/ia\\.html(?:/)?$"
+    },
+    {
+      "source": "/projet-vaasam.html",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/projet-vaasam\\.html(?:/)?$"
+    },
+    {
+      "source": "/projet-rfa.html",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/projet-rfa\\.html(?:/)?$"
+    },
+    {
+      "source": "/projet-ia.html",
+      "destination": "/agents-ia",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/projet-ia\\.html(?:/)?$"
+    },
+    {
+      "source": "/projet-formation.html",
+      "destination": "/a-propos",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/projet-formation\\.html(?:/)?$"
+    },
+    {
+      "source": "/realisations/vaasam",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/realisations/vaasam(?:/)?$"
+    },
+    {
+      "source": "/realisations/rfa",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/realisations/rfa(?:/)?$"
+    },
+    {
+      "source": "/realisations/atelier-24",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/realisations/atelier-24(?:/)?$"
+    },
+    {
+      "source": "/realisations/atelier-24-dix-ans",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/realisations/atelier-24-dix-ans(?:/)?$"
+    },
+    {
+      "source": "/realisations/mpt",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/realisations/mpt(?:/)?$"
+    },
+    {
+      "source": "/realisations/psw",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/realisations/psw(?:/)?$"
+    },
+    {
+      "source": "/services/identite",
+      "destination": "/services/identite-de-marque",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/identite(?:/)?$"
+    },
+    {
+      "source": "/services/creation-visuelle",
+      "destination": "/services/direction-artistique",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/creation-visuelle(?:/)?$"
+    },
+    {
+      "source": "/services/web",
+      "destination": "/services/site-ecommerce",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/web(?:/)?$"
+    },
+    {
+      "source": "/services/marketing",
+      "destination": "/services/contenu-reseaux",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/marketing(?:/)?$"
+    },
+    {
+      "source": "/services/ia",
+      "destination": "/agents-ia",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/ia(?:/)?$"
+    },
+    {
+      "source": "/services/agents-ia",
+      "destination": "/agents-ia",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/agents-ia(?:/)?$"
+    },
+    {
+      "source": "/realisations/vaasam-paris",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/realisations/vaasam-paris(?:/)?$"
+    },
+    {
+      "source": "/realisations/resto-franchise-africain",
+      "destination": "/realisations",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/realisations/resto-franchise-africain(?:/)?$"
+    },
+    {
+      "source": "/realisations/solutions-ia-automations",
+      "destination": "/agents-ia",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/realisations/solutions-ia-automations(?:/)?$"
+    },
+    {
+      "source": "/realisations/formation-ui-ux-pao",
+      "destination": "/a-propos",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/realisations/formation-ui-ux-pao(?:/)?$"
+    },
+    {
+      "source": "/:page.html",
+      "destination": "/:page",
+      "statusCode": 301,
+      "regex": "^(?!/_next)(?:/([^/]+?))\\.html(?:/)?$"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=15552000"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self' https://admin.sujeedesign.com https://sujeedesign.com"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
+      ],
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/((?!_next/|assets/|static-admin/|bo/|api/|admin|medias/|robots.txt|sitemap.xml|favicon).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ],
+      "regex": "^(?:/((?!_next/|assets/|static-admin/|bo/|api/|admin|medias/|robots.txt|sitemap.xml|favicon).*))(?:/)?$"
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ],
+      "regex": "^/admin(?:/)?$"
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ],
+      "regex": "^/admin(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/propositions/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ],
+      "regex": "^/propositions(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/assets/img/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/img(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/assets/sujeepan_sabesan.jpg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/sujeepan_sabesan\\.jpg(?:/)?$"
+    },
+    {
+      "source": "/assets/app.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/app\\.css(?:/)?$"
+    },
+    {
+      "source": "/assets/site.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/site\\.css(?:/)?$"
+    },
+    {
+      "source": "/assets/light.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/light\\.css(?:/)?$"
+    },
+    {
+      "source": "/assets/ds.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/ds\\.css(?:/)?$"
+    },
+    {
+      "source": "/assets/anim.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/anim\\.css(?:/)?$"
+    },
+    {
+      "source": "/assets/gsap.min.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/gsap\\.min\\.js(?:/)?$"
+    },
+    {
+      "source": "/assets/ScrollTrigger.min.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/ScrollTrigger\\.min\\.js(?:/)?$"
+    },
+    {
+      "source": "/assets/site.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/site\\.js(?:/)?$"
+    },
+    {
+      "source": "/assets/anim.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/anim\\.js(?:/)?$"
+    },
+    {
+      "source": "/assets/rl.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/rl\\.js(?:/)?$"
+    },
+    {
+      "source": "/assets/fonts/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/fonts(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/assets/fonts.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ],
+      "regex": "^/assets/fonts\\.css(?:/)?$"
+    }
+  ],
+  "rewrites": {
+    "beforeFiles": [
+      {
+        "source": "/medias/:path*",
+        "destination": "https://admin.sujeedesign.com/medias/:path*",
+        "regex": "^/medias(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      },
+      {
+        "source": "/api/agent/:path*",
+        "destination": "https://admin.sujeedesign.com/api/agent/:path*",
+        "regex": "^/api/agent(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      },
+      {
+        "source": "/api/editor/:path*",
+        "destination": "https://admin.sujeedesign.com/api/editor/:path*",
+        "regex": "^/api/editor(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      },
+      {
+        "source": "/api/track/:path*",
+        "destination": "https://admin.sujeedesign.com/api/track/:path*",
+        "regex": "^/api/track(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      }
+    ],
+    "afterFiles": [
+      {
+        "source": "/propositions/n2e",
+        "destination": "/propositions/n2e/index.html",
+        "regex": "^/propositions/n2e(?:/)?$"
+      },
+      {
+        "source": "/propositions/dimension-nouvelle",
+        "destination": "/propositions/dimension-nouvelle/index.html",
+        "regex": "^/propositions/dimension-nouvelle(?:/)?$"
+      },
+      {
+        "source": "/propositions/polyresine",
+        "destination": "/propositions/polyresine/index.html",
+        "regex": "^/propositions/polyresine(?:/)?$"
+      },
+      {
+        "source": "/propositions/sei",
+        "destination": "/propositions/sei/index.html",
+        "regex": "^/propositions/sei(?:/)?$"
+      },
+      {
+        "source": "/propositions/prunelle",
+        "destination": "/propositions/prunelle/index.html",
+        "regex": "^/propositions/prunelle(?:/)?$"
+      },
+      {
+        "source": "/propositions/institut-jl",
+        "destination": "/propositions/institut-jl/index.html",
+        "regex": "^/propositions/institut-jl(?:/)?$"
+      }
+    ],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/realisations/[slug]",
+      "regex": "^/realisations/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/realisations/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/services/[slug]",
+      "regex": "^/services/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/services/(?<nxtPslug>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/a-propos",
+      "regex": "^/a\\-propos(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/a\\-propos(?:/)?$"
+    },
+    {
+      "page": "/agents-ia",
+      "regex": "^/agents\\-ia(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/agents\\-ia(?:/)?$"
+    },
+    {
+      "page": "/contact",
+      "regex": "^/contact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/contact(?:/)?$"
+    },
+    {
+      "page": "/creation-site-shopify",
+      "regex": "^/creation\\-site\\-shopify(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/creation\\-site\\-shopify(?:/)?$"
+    },
+    {
+      "page": "/creation-site-sur-mesure",
+      "regex": "^/creation\\-site\\-sur\\-mesure(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/creation\\-site\\-sur\\-mesure(?:/)?$"
+    },
+    {
+      "page": "/creation-site-wordpress",
+      "regex": "^/creation\\-site\\-wordpress(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/creation\\-site\\-wordpress(?:/)?$"
+    },
+    {
+      "page": "/guides",
+      "regex": "^/guides(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/guides(?:/)?$"
+    },
+    {
+      "page": "/guides/agence-ou-freelance",
+      "regex": "^/guides/agence\\-ou\\-freelance(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/guides/agence\\-ou\\-freelance(?:/)?$"
+    },
+    {
+      "page": "/guides/logo-studio-freelance-plateforme",
+      "regex": "^/guides/logo\\-studio\\-freelance\\-plateforme(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/guides/logo\\-studio\\-freelance\\-plateforme(?:/)?$"
+    },
+    {
+      "page": "/guides/prix-charte-graphique",
+      "regex": "^/guides/prix\\-charte\\-graphique(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/guides/prix\\-charte\\-graphique(?:/)?$"
+    },
+    {
+      "page": "/guides/prix-identite-visuelle",
+      "regex": "^/guides/prix\\-identite\\-visuelle(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/guides/prix\\-identite\\-visuelle(?:/)?$"
+    },
+    {
+      "page": "/guides/prix-logo",
+      "regex": "^/guides/prix\\-logo(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/guides/prix\\-logo(?:/)?$"
+    },
+    {
+      "page": "/guides/prix-site-internet",
+      "regex": "^/guides/prix\\-site\\-internet(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/guides/prix\\-site\\-internet(?:/)?$"
+    },
+    {
+      "page": "/guides/quelle-ia-choisir",
+      "regex": "^/guides/quelle\\-ia\\-choisir(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/guides/quelle\\-ia\\-choisir(?:/)?$"
+    },
+    {
+      "page": "/guides/tendances-logo-2027",
+      "regex": "^/guides/tendances\\-logo\\-2027(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/guides/tendances\\-logo\\-2027(?:/)?$"
+    },
+    {
+      "page": "/guides/tendances-web-design-2027",
+      "regex": "^/guides/tendances\\-web\\-design\\-2027(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/guides/tendances\\-web\\-design\\-2027(?:/)?$"
+    },
+    {
+      "page": "/mentions-legales",
+      "regex": "^/mentions\\-legales(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mentions\\-legales(?:/)?$"
+    },
+    {
+      "page": "/pinterest.xml",
+      "regex": "^/pinterest\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/pinterest\\.xml(?:/)?$"
+    },
+    {
+      "page": "/prestations",
+      "regex": "^/prestations(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/prestations(?:/)?$"
+    },
+    {
+      "page": "/realisations",
+      "regex": "^/realisations(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/realisations(?:/)?$"
+    },
+    {
+      "page": "/ressources",
+      "regex": "^/ressources(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ressources(?:/)?$"
+    },
+    {
+      "page": "/ressources/calculateur-budget-identite",
+      "regex": "^/ressources/calculateur\\-budget\\-identite(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ressources/calculateur\\-budget\\-identite(?:/)?$"
+    },
+    {
+      "page": "/ressources/generateur-brief-identite",
+      "regex": "^/ressources/generateur\\-brief\\-identite(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ressources/generateur\\-brief\\-identite(?:/)?$"
+    },
+    {
+      "page": "/ressources/generateur-charte-graphique",
+      "regex": "^/ressources/generateur\\-charte\\-graphique(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ressources/generateur\\-charte\\-graphique(?:/)?$"
+    },
+    {
+      "page": "/ressources/modele-cahier-des-charges-site",
+      "regex": "^/ressources/modele\\-cahier\\-des\\-charges\\-site(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ressources/modele\\-cahier\\-des\\-charges\\-site(?:/)?$"
+    },
+    {
+      "page": "/ressources/prompts-key-art-gta",
+      "regex": "^/ressources/prompts\\-key\\-art\\-gta(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ressources/prompts\\-key\\-art\\-gta(?:/)?$"
+    },
+    {
+      "page": "/ressources/test-contraste-couleur",
+      "regex": "^/ressources/test\\-contraste\\-couleur(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ressources/test\\-contraste\\-couleur(?:/)?$"
+    },
+    {
+      "page": "/ressources/tester-son-logo",
+      "regex": "^/ressources/tester\\-son\\-logo(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ressources/tester\\-son\\-logo(?:/)?$"
+    },
+    {
+      "page": "/reussir-examen-vtc",
+      "regex": "^/reussir\\-examen\\-vtc(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/reussir\\-examen\\-vtc(?:/)?$"
+    },
+    {
+      "page": "/robots.txt",
+      "regex": "^/robots\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/robots\\.txt(?:/)?$"
+    },
+    {
+      "page": "/sitemap-services.xml",
+      "regex": "^/sitemap\\-services\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap\\-services\\.xml(?:/)?$"
+    },
+    {
+      "page": "/sitemap.xml",
+      "regex": "^/sitemap\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap\\.xml(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments"
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
