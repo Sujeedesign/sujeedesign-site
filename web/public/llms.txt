@@ -36,6 +36,10 @@ Sujee Design est le studio de Sujeepan Sabesan, directeur artistique et designer
 - [Le Kolam](https://sujeedesign.com/realisations/le-kolam) : direction artistique, identité et édition, 2017.
 - [Logofolio 2013 — 2017](https://sujeedesign.com/realisations/logofolio) : sélection de logotypes réalisés entre 2013 et 2017.
 - [Vœux Société Générale](https://sujeedesign.com/realisations/societe-generale-voeux-2018) : deux films de vœux 2018 animés à partir d'œuvres de la collection du groupe, direction artistique et animation After Effects, 2017.
+- [Prevenzione](https://sujeedesign.com/realisations/prevenzione) : film de lancement d'un parfum, tourné dans un quartier parisien au petit matin, direction artistique, 2026.
+- [XVIII•XIX](https://sujeedesign.com/realisations/xviii-xix) : second film d'une duologie partagée avec Prevenzione, même jour de tournage, direction artistique, 2026.
+- [Harmozo](https://sujeedesign.com/realisations/harmozo) : film du premier parfum de la marque, JUSTE, dans Paris Nord, direction artistique, 2026.
+- [Fleur de Louse](https://sujeedesign.com/realisations/fleur-de-louse) : film du parfum Loser tourné dans le métro, de Barbès-Rochechouart à Mairie de Montreuil, direction artistique, 2026.
 
 ## Ressources
 
@@ -53,6 +57,8 @@ Sujee Design est le studio de Sujeepan Sabesan, directeur artistique et designer
 - [Guide : prix d'une charte graphique](https://sujeedesign.com/guides/prix-charte-graphique) : mini-charte 700 €, charte complète 1 200 €, brand book 3 200 €, et ce que contient le document.
 - [Guide : agence ou graphiste freelance](https://sujeedesign.com/guides/agence-ou-freelance) : ce que change chaque option sur le prix, le délai, la continuité et la propriété des fichiers.
 - [Guide : tendances web design 2027](https://sujeedesign.com/guides/tendances-web-design-2027) : huit signaux relevés sur des sites de référence, de la typographie au logo.
+- [Guide : tendance logo 2027](https://sujeedesign.com/guides/tendances-logo-2027) : six directions jugées pour une TPE et six refontes réelles décryptées (KFC, Lacoste, Xerox, Pfizer, Calendly, Apple Music).
+- [Prompts key art GTA VI pour GPT Image 2.6](https://sujeedesign.com/ressources/prompts-key-art-gta) : quatre prompts prêts à copier, et un composeur pour changer sujet, cadrage et format.
 - [Guide : réussir l'examen VTC 2027 en candidat libre](https://sujeedesign.com/reussir-examen-vtc) : les 7 épreuves, les 3 seuils et un plan de révision de 45 jours.
 
 ## Contact
