@@ -25,6 +25,7 @@ export default function Page() {
             { name: "Combien coûte un logo en 2026 ?", path: routes.guidePrixLogo },
             { name: "Combien coûte un site internet ?", path: routes.guidePrixSite },
             { name: "Agence ou freelance, comment choisir", path: routes.guideAgenceFreelance },
+            { name: "Logo : plateforme, freelance ou studio", path: routes.guideLogoOptions },
             { name: "Tendances web design 2027", path: routes.guideTendances2027 },
             { name: "Réussir l'examen VTC 2027", path: routes.vtc },
           ]),

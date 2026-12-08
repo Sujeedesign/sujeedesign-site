@@ -37,6 +37,8 @@ export const routes = {
   guidePrixCharte: "/guides/prix-charte-graphique",
   /** Guide : agence ou freelance, comment choisir. */
   guideAgenceFreelance: "/guides/agence-ou-freelance",
+  /** Guide D2 : logo, plateforme, freelance ou studio. */
+  guideLogoOptions: "/guides/logo-studio-freelance-plateforme",
   /** Guide des tendances web design 2027. */
   guideTendances2027: "/guides/tendances-web-design-2027",
   /** Guide des tendances logo 2027 (séparé du guide site, pour ne pas mélanger les deux sujets). */

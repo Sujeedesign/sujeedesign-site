@@ -44,6 +44,7 @@ export const PAGE_UPDATED = {
   [routes.guidePrixLogo]: "2026-12-07",
   [routes.guidePrixSite]: "2026-12-07",
   [routes.guideAgenceFreelance]: "2026-12-07",
+  [routes.guideLogoOptions]: "2026-12-07",
   [routes.modeleCahierDesCharges]: "2026-11-11",
   [routes.guideTendances2027]: "2026-12-07",
   [routes.guideTendancesLogo2027]: "2026-12-07",

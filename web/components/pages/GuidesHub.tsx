@@ -6,7 +6,7 @@ import vtc from "./GuidesHub.module.css";
 export const pageMeta = {
   title: "Tous les guides : prix, choix, tendances",
   description:
-    "Les sept guides du studio : prix d'un logo, d'un site, d'une identité, d'une charte, agence ou freelance, tendances web et logo 2027. Chiffres réels.",
+    "Les huit guides du studio : prix d'un logo, d'un site, d'une identité, d'une charte, agence ou freelance, origine du logo, tendances web et logo 2027. Chiffres réels.",
 };
 
 type Entree = {
@@ -54,6 +54,17 @@ const DECIDER: Entree[] = [
     more: "Lire le guide",
     cover: "freelance-ou-agence",
     alt: "Équipe de designers travaillant ensemble autour d'une table blanche dans un studio lumineux.",
+  },
+  {
+    href: routes.guideLogoOptions,
+    num: "06",
+    kind: "Décision",
+    title: "Logo : plateforme, freelance ou studio ?",
+    text:
+      "Ce que chaque option livre vraiment, les six fichiers à exiger et le moment où il faut changer de format.",
+    more: "Lire le guide",
+    cover: "creer-un-logo",
+    alt: "Comparaison de déclinaisons de logo sur un écran de création vectorielle.",
   },
   {
     href: routes.guidePrixIdentite,

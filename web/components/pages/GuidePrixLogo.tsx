@@ -504,7 +504,10 @@ export function GuidePrixLogo() {
                   <Link href={routes.generateurBriefIdentite}>générateur de brief</Link> le met en
                   forme avant le premier rendez-vous. Et si vous doutez du logo actuel, le{" "}
                   <Link href={routes.testerSonLogo}>test de logo et générateur de favicon</Link>{" "}
-                  le mesure à 16 px et produit les fichiers d&apos;icône.
+                  le mesure à 16 px et produit les fichiers d&apos;icône. Et si la vraie
+                  question est de savoir à qui confier le dessin, le{" "}
+                  <Link href={routes.guideLogoOptions}>guide plateforme, freelance ou studio</Link>{" "}
+                  compare ce que chaque option livre, fichiers et droits compris.
                 </p>
 
                 <Faq items={faqItems} />
