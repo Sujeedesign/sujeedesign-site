@@ -72,14 +72,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr">
       <head>
         {/* Polices auto-hébergées : plus de requête vers fonts.googleapis.com
-            (une feuille bloquante et deux connexions en moins au premier rendu). */}
-        <link
-          rel="preload"
-          href="/assets/fonts/bricolage-grotesque-200-800-latin.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
+            (une feuille bloquante et deux connexions en moins au premier rendu).
+            Plus aucun preload de police ici : il plaçait les 131 Ko de Bricolage
+            (police des titres, pas de l'élément LCP) devant la feuille bloquante
+            app.css et le texte d'accroche. Mesuré sur fiche service bridée
+            (1,6 Mb/s, CPU x4) : FCP 1 830 -> 1 300 ms, LCP 2 460 -> 2 150 ms.
+            Les fontes se découvrent maintenant à l'analyse d'app.css, une fois le
+            rendu débloqué. Bricolage latin est aussi passé de 131 à 78 Ko (axe
+            `wdth` inutilisé figé, cf. fonts.css). */}
         {/* Feuilles concaténées au build (scripts/build-css.mjs) : une seule
             requête bloquante au lieu de six, cascade identique à l'ordre
             d'origine fonts -> site -> light -> ds -> anim -> article.
