@@ -290,3 +290,17 @@
     background: transparent;
   }
 }
+
+/* Mobile : les deux actions du résultat occupent la largeur, pas de moignon
+   de bouton qui laisse un vide à droite. */
+@media (max-width: 560px) {
+  .actions {
+    display: grid;
+    gap: 10px;
+    justify-items: stretch;
+  }
+
+  .action {
+    width: 100%;
+  }
+}

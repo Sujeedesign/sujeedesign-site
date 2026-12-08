@@ -262,3 +262,18 @@ select.input {
     max-height: none;
   }
 }
+
+/* Mobile : actions pleine largeur, dans l'ordre de lecture. */
+@media (max-width: 560px) {
+  .actions {
+    display: grid;
+    gap: 10px;
+    justify-items: stretch;
+  }
+
+  .actions :global(.btn-fill),
+  .actions :global(.btn-line) {
+    width: 100%;
+    justify-content: center;
+  }
+}

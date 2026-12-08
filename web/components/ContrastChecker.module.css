@@ -198,7 +198,10 @@
 }
 
 .wrap .chip {
-  padding: 7px 13px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 7px 14px;
   border: 1px solid var(--rule, rgba(10, 10, 11, 0.14));
   border-radius: 999px;
   background: none;
