@@ -6015,3 +6015,59 @@ html.no-anim [data-stagger] > *{ opacity: 1 !important; transform: none !importa
 .prose h3[id] {
   scroll-margin-top: 108px;
 }
+
+/* ============================================================
+   CTA du header — pilule noire fine
+   Décision Sujee, 08/12/2026. Remplace le contour vermillon :
+   noir plein, rayon pilule, 9,5 px, hauteur 34 px.
+   Contraste : #F4F4F1 sur #0A0A0B = 17,6:1 ; hover #0A0A09 sur
+   #FF4B1F = 6,2:1. Sur hero sombre, la pilule passe en #17171A
+   avec filet clair pour rester distincte du fond.
+   ============================================================ */
+.nav-cta,
+.nav.nav--open .nav-cta{
+  background: var(--ink) !important;
+  color: #F4F4F1 !important;
+  border: 1px solid var(--ink) !important;
+  border-radius: 999px !important;
+  font-size: 9.5px !important;
+  letter-spacing: .14em !important;
+  padding: 0 15px !important;
+  gap: 8px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+}
+.nav-cta:hover,
+.nav.nav--open .nav-cta:hover{
+  background: var(--accent-bright) !important;
+  border-color: var(--accent-bright) !important;
+  color: #0A0A09 !important;
+}
+.nav-cta svg,
+.nav.nav--open .nav-cta svg{
+  width: 12px !important;
+  height: 12px !important;
+  color: currentColor;
+}
+
+/* hero sombre : la pilule garde sa forme, le noir se détache par le filet */
+body.has-dark-hero .nav:not(.scrolled) .nav-cta{
+  background: #17171A !important;
+  color: #F4F4F1 !important;
+  border: 1px solid rgba(244, 244, 241, .28) !important;
+}
+body.has-dark-hero .nav:not(.scrolled) .nav-cta:hover{
+  background: var(--accent-bright) !important;
+  border-color: var(--accent-bright) !important;
+  color: #0A0A09 !important;
+}
+
+@media (max-width: 900px){
+  .nav-cta,
+  .nav.nav--open .nav-cta{
+    font-size: 9px !important;
+    padding: 0 12px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+  }
+}
