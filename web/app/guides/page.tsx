@@ -27,6 +27,7 @@ export default function Page() {
             { name: "Agence ou freelance, comment choisir", path: routes.guideAgenceFreelance },
             { name: "Logo : plateforme, freelance ou studio", path: routes.guideLogoOptions },
             { name: "Tendances web design 2027", path: routes.guideTendances2027 },
+            { name: "Quelle IA choisir", path: routes.guideQuelleIA },
             { name: "Réussir l'examen VTC 2027", path: routes.vtc },
           ]),
           breadcrumbNode([

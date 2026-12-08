@@ -6,7 +6,7 @@ import vtc from "./GuidesHub.module.css";
 export const pageMeta = {
   title: "Tous les guides : prix, choix, tendances",
   description:
-    "Les huit guides du studio : prix d'un logo, d'un site, d'une identité, d'une charte, agence ou freelance, origine du logo, tendances web et logo 2027. Chiffres réels.",
+    "Les neuf guides du studio : prix d'un logo, d'un site, d'une identité, d'une charte, agence ou freelance, origine du logo, choix d'une IA, tendances web et logo 2027.",
 };
 
 type Entree = {
@@ -87,6 +87,17 @@ const DECIDER: Entree[] = [
     more: "Lire le guide",
     cover: "creer-un-logo",
     alt: "Charte graphique ouverte sur un bureau : palette, typographies et règles d'usage.",
+  },
+  {
+    href: routes.guideQuelleIA,
+    num: "07",
+    kind: "Choix",
+    title: "Quelle IA choisir, et pour quoi faire",
+    text:
+      "GPT, Claude, Gemini, Grok : les usages où chacun gagne, les prix réels, la différence entre une IA et un agent.",
+    more: "Lire le guide",
+    cover: "ia",
+    alt: "Couverture du guide : quatre cartes GPT, Claude, Gemini et Grok sur fond clair.",
   },
 ];
 
@@ -231,7 +242,7 @@ export function GuidesHub() {
               de <span style={{ color: "var(--accent)" }}>signer</span>
             </h1>
             <p className="intro">
-              Huit guides écrits à partir de projets réels : ce que coûtent un logo, une
+              Neuf guides écrits à partir de projets réels : ce que coûtent un logo, une
               identité, une charte ou un site, comment choisir entre une agence et un
               indépendant, à qui confier le dessin du logo, et ce qui va vraiment changer dans
               le web et le logo d&apos;ici 2027. Pas de promesse, des chiffres et du temps de
@@ -244,7 +255,7 @@ export function GuidesHub() {
               et veut comprendre ce qu&apos;il achète avant de demander un devis.
             </p>
             <p className={styles.meta}>
-              <span>7 guides</span>
+              <span>9 guides</span>
               <span>6 outils</span>
               <span>Gratuit</span>
               <span>Sans inscription</span>
@@ -271,8 +282,8 @@ export function GuidesHub() {
             <div className={styles.blocHead}>
               <h2 className={styles.blocTitle}>Situer le budget</h2>
               <p className={styles.blocText}>
-                Cinq guides de prix et une grille de lecture pour choisir à qui confier le
-                projet, avec le temps de travail réel derrière chaque fourchette.
+                Cinq guides de prix, deux grilles de lecture pour choisir (le prestataire, les
+                outils IA), avec le temps de travail réel derrière chaque fourchette.
               </p>
             </div>
             <div className={styles.grid}>

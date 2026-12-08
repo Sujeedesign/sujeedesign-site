@@ -43,6 +43,8 @@ export const routes = {
   guideTendances2027: "/guides/tendances-web-design-2027",
   /** Guide des tendances logo 2027 (séparé du guide site, pour ne pas mélanger les deux sujets). */
   guideTendancesLogo2027: "/guides/tendances-logo-2027",
+  /** Guide de choix des assistants IA : comparatif, agents, usages en PME. */
+  guideQuelleIA: "/guides/quelle-ia-choisir",
   /** Modèle de cahier des charges de site, DOCX et PDF. */
   modeleCahierDesCharges: "/ressources/modele-cahier-des-charges-site",
   /** Générateur de brief identité, avec export PDF. */

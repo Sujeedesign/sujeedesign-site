@@ -48,6 +48,7 @@ export const PAGE_UPDATED = {
   [routes.modeleCahierDesCharges]: "2026-11-11",
   [routes.guideTendances2027]: "2026-12-07",
   [routes.guideTendancesLogo2027]: "2026-12-07",
+  [routes.guideQuelleIA]: "2026-12-08",
   [routes.promptsKeyArtGta]: "2026-12-03",
   [routes.generateurBriefIdentite]: "2026-11-28",
   [routes.testerSonLogo]: "2026-11-22",
