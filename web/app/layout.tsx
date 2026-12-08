@@ -2,11 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { BodyClass, bodyClassScript } from "@/components/site/body-class";
 import { Analytics } from "@/components/site/analytics";
 import { SiteScripts } from "@/components/site/scripts";
-import EditorRuntime from "@/components/editor/EditorRuntime";
-import AdminBar from "@/components/editor/AdminBar";
+import { EditorGate } from "@/components/editor/editor-gate";
 import { RevealOnRoute } from "@/components/site/RevealOnRoute";
-import { MotionProvider } from "@/components/motion/motion-provider";
-import { SiteMotion } from "@/components/motion/site-motion";
+import { MotionBoot } from "@/components/motion/motion-boot";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { GOOGLE_SITE_VERIFICATION } from "@/lib/analytics";
 import { assetHref } from "@/lib/asset-version";
@@ -99,13 +97,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body id="top" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: bodyClassScript }} />
         <BodyClass />
-        <AdminBar />
-        <MotionProvider>
-          <ScrollProgress />
-          {children}
-        </MotionProvider>
-        <SiteMotion />
-        <EditorRuntime />
+        <ScrollProgress />
+        {children}
+        <MotionBoot />
+        <EditorGate />
         <RevealOnRoute />
         <SiteScripts />
         <Analytics />
