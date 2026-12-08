@@ -5770,11 +5770,17 @@ html.no-anim [data-stagger] > *{ opacity: 1 !important; transform: none !importa
   .m-scrollbar{display:none}
 }
 
-/* Fondu d'entrée par navigation (app/template.tsx) */
-.page-fade{animation:pageFade .55s cubic-bezier(.19,1,.22,1) both}
-@keyframes pageFade{from{opacity:0}to{opacity:1}}
+/* Fondu d'entrée par navigation (app/template.tsx).
+   Il n'est PAS appliqué au premier chargement : une rampe d'opacité de 0,55 s
+   sur tout le document empêchait Chrome de compter l'image du hero comme
+   candidat LCP avant la fin de l'animation (mesuré : +300 à 500 ms de LCP
+   bridé sur les fiches services, FCP inchangé). `RevealOnRoute` pose
+   `.route-fade` sur le conteneur lors d'une navigation client, où il n'y a plus
+   de LCP de chargement à dégrader. */
+.page-fade.route-fade{animation:pageFade .55s cubic-bezier(.19,1,.22,1) both}
+@keyframes pageFade{from{opacity:.25}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
-  .page-fade{animation:none}
+  .page-fade.route-fade{animation:none}
 }
 
 /* ==== article.css ==== */

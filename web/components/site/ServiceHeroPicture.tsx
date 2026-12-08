@@ -6,8 +6,10 @@
  * rendue et ne télécharge plus le 1400 px d'office.
  *
  * Sur une fiche service l'image est le LCP : `priority` (défaut) pose
- * `fetchpriority="high"` et `decoding="async"`. Dans la liste, les visuels sont
- * sous la ligne de flottaison : `loading="lazy"` et priorité basse.
+ * `fetchpriority="high"` et décode l'image en synchrone (`decoding="sync"`) :
+ * en asynchrone, le décodage peut tomber un ou deux frames après la peinture
+ * et repousser le LCP. Dans la liste, les visuels sont sous la ligne de
+ * flottaison : `loading="lazy"`, priorité basse et décodage asynchrone.
  *
  * `width`/`height` + `aspect-ratio` en CSS réservent la place (CLS).
  */
@@ -47,7 +49,7 @@ export function ServiceHeroPicture({
         sizes={sizes}
         loading={loading}
         fetchPriority={priority ? "high" : "auto"}
-        decoding="async"
+        decoding={priority ? "sync" : "async"}
       />
     </picture>
   );
