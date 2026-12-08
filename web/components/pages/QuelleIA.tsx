@@ -73,7 +73,7 @@ export function QuelleIA() {
         <div className="wrap">
           <div className="page-head">
             <h1 className={styles.titre}>
-              Quelle IA choisir,
+              Quelle IA choisir,{" "}
               <br />
               et <span className={styles.accent}>pour quoi faire</span>
             </h1>
