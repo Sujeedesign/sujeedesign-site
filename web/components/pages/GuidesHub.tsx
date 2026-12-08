@@ -231,10 +231,11 @@ export function GuidesHub() {
               de <span style={{ color: "var(--accent)" }}>signer</span>
             </h1>
             <p className="intro">
-              Sept guides écrits à partir de projets réels : ce que coûtent un logo, une
+              Huit guides écrits à partir de projets réels : ce que coûtent un logo, une
               identité, une charte ou un site, comment choisir entre une agence et un
-              indépendant, et ce qui va vraiment changer dans le web et le logo d&apos;ici 2027.
-              Pas de promesse, des chiffres et du temps de travail.
+              indépendant, à qui confier le dessin du logo, et ce qui va vraiment changer dans
+              le web et le logo d&apos;ici 2027. Pas de promesse, des chiffres et du temps de
+              travail.
             </p>
           </div>
           <div className={styles.sousHead}>
