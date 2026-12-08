@@ -24,7 +24,8 @@ type Cover =
   | "identite-visuelle"
   | "site-internet"
   | "brief-identite"
-  | "testeur-de-logo";
+  | "testeur-de-logo"
+  | "charte-graphique";
 
 type Entree = {
   href: string;
@@ -121,8 +122,19 @@ const PREPARER: Entree[] = [
     alt: "Ordinateur portable affichant la couverture d'un cahier des charges de site internet, dans un bureau.",
   },
   {
-    href: routes.promptsKeyArtGta,
+    href: routes.generateurCharte,
     num: "08",
+    kind: "Générateur",
+    title: "Générateur de charte graphique",
+    text:
+      "Trois couleurs, dix tons chacune, une paire typographique et des contrastes vérifiés. Export PNG, CSS et JSON, tout dans le navigateur.",
+    more: "Construire ma palette",
+    cover: "charte-graphique",
+    alt: "Planche de charte graphique : rampes de couleur, spécimen typographique et bouton vermillon sur fond clair.",
+  },
+  {
+    href: routes.promptsKeyArtGta,
+    num: "09",
     kind: "Prompts",
     title: "Prompts key art Rockstar GTA VI",
     text:
@@ -196,7 +208,7 @@ export function RessourcesHub() {
               de signer.
             </p>
             <p className={styles.meta}>
-              <span>8 pages</span>
+              <span>9 pages</span>
               <span>Gratuit</span>
               <span>Sans inscription ni e-mail</span>
             </p>

@@ -29,6 +29,7 @@ export default function Page() {
             { name: "Tester son logo", path: routes.testerSonLogo },
             { name: "Générateur de brief identité", path: routes.generateurBriefIdentite },
             { name: "Modèle de cahier des charges de site", path: routes.modeleCahierDesCharges },
+            { name: "Générateur de charte graphique", path: routes.generateurCharte },
           ]),
           breadcrumbNode([
             { name: "Accueil", path: routes.home },

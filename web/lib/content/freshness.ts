@@ -52,6 +52,7 @@ export const PAGE_UPDATED = {
   [routes.generateurBriefIdentite]: "2026-11-28",
   [routes.testerSonLogo]: "2026-11-22",
   [routes.testContraste]: "2026-11-18",
+  [routes.generateurCharte]: "2026-12-08",
   [routes.guides]: "2026-11-15",
   [routes.vtc]: "2026-11-30",
   [routes.landingWordpress]: "2026-12-01",

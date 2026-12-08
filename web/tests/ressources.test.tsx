@@ -65,12 +65,12 @@ describe("hub ressources", () => {
     expect(container.querySelectorAll("h2")).toHaveLength(4);
   });
 
-  it("affiche huit cartes, sept photos et une tuile typographique", () => {
+  it("affiche neuf cartes, huit photos et une tuile typographique", () => {
     const { container } = render(<RessourcesHub />);
     const cartes = container.querySelectorAll("a[class*=card]");
-    expect(cartes).toHaveLength(8);
+    expect(cartes).toHaveLength(9);
     const images = [...container.querySelectorAll("img[src*=\"/covers/\"]")];
-    expect(images).toHaveLength(7);
+    expect(images).toHaveLength(8);
     for (const img of images) {
       expect(img.getAttribute("src")).toMatch(/^\/assets\/img\/covers\/.+-800\.webp$/);
       expect(img.getAttribute("srcset")).toContain("-1200.webp 1200w");
@@ -83,7 +83,7 @@ describe("hub ressources", () => {
 
   it("annonce le bon nombre de pages", () => {
     const { container } = render(<RessourcesHub />);
-    expect(container).toHaveTextContent("8 pages");
+    expect(container).toHaveTextContent("9 pages");
     expect(container).not.toHaveTextContent("Quatre pages");
   });
 
