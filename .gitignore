@@ -20,3 +20,25 @@ __pycache__/
 # Impeccable : runtime local seulement (PRODUCT.md, DESIGN.md et config.json se committent)
 .impeccable/hook.cache.json
 .impeccable/config.local.json
+
+# Bancs de mesure Webperf : artefacts locaux, ne jamais committer.
+# (copies de build Next, rapports Lighthouse, traces CDP, proxys et scripts jetables)
+/snap/
+/lh/
+/*.log
+/assets/cv-*.json
+# scripts de banc posés à la racine pendant les mesures
+/asset.cjs
+/chains.py
+/freeport.py
+/gzip-proxy.cjs
+/inspect.py
+/killpid.py
+/killport.py
+/measure.cjs
+/metrics.py
+/one.cjs
+/pairs.cjs
+/showpairs.py
+/snap.sh
+/tasks.py
