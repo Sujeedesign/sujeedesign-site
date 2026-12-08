@@ -1,27 +1,30 @@
 /* Scène d'outil — bande noire pleine largeur sous le hero.
-   Jetons repris de la bande « composeur » de /ressources/prompts-key-art-gta :
+   Décor repris de la bande « composeur » de /ressources/prompts-key-art-gta :
    noir #0a0a09, halos vermillon, filets 1 px, accent #ff4b1f.
-   Les jetons de thème sont redistribués ici en version sombre, les îlots
-   clients n'ont donc pas besoin d'un second jeu de couleurs. */
+   Les jetons de thème sont redistribués ici en version sombre : surfaces, rayon
+   et échelle typographique sont communs aux quatre outils. */
 
 .stage {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(30px, 3.6vw, 54px) 0 clamp(38px, 4.8vw, 68px);
+  padding: clamp(34px, 4vw, 60px) 0 clamp(40px, 5vw, 72px);
   border-top: 1px solid rgba(255, 75, 31, 0.55);
   background:
-    radial-gradient(760px 460px at 8% 0%, rgba(201, 52, 15, 0.14), transparent 62%),
-    radial-gradient(700px 520px at 92% 100%, rgba(255, 75, 31, 0.1), transparent 64%),
+    radial-gradient(760px 460px at 8% 0%, rgba(201, 52, 15, 0.12), transparent 62%),
+    radial-gradient(700px 520px at 94% 100%, rgba(255, 75, 31, 0.07), transparent 64%),
     #0a0a09;
   color: #f4f4f2;
 
-  /* Thème sombre local */
-  --bg: #0b0b0a;
-  --bg-2: #191918;
-  --paper: #131312;
-  --field-bg: #1a1a19;
-  --sand: #131312;
+  /* Surfaces : trois niveaux seulement, partagés par les quatre outils. */
+  --paper: #161615; /* panneau, carte */
+  --bg: #1b1b1a; /* zone encastrée : option, champ, aperçu */
+  --field-bg: #1b1b1a;
+  --bg-2: #201f1e; /* bloc mis en avant : résultat, note */
+  --panel-strong: #201f1e;
+  --sand: #161615;
+
+  /* Encre et filets */
   --ink: #f4f4f2;
   --bone: #f4f4f2;
   --muted: rgba(242, 242, 240, 0.68);
@@ -31,27 +34,26 @@
   --rule: rgba(224, 224, 222, 0.26);
   --accent: #ff4b1f;
   --danger: #ff8f7a;
-  --ds-radius: 3px;
-  /* Texte posé sur un aplat `--ink` (bouton plein, pastille active) : inversé lui aussi. */
-  --on-ink: #0a0a09;
-  /* Panneau fort (note du logo) : reste sombre avec un texte clair. */
-  --panel-strong: #141413;
-  --on-panel-strong: #f4f4f2;
-}
 
-/* Grille technique très discrète, masquée en dégradé : elle donne l'échelle
-   sans concurrencer les panneaux de l'outil. */
-.stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(244, 244, 242, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 244, 242, 0.05) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(78% 72% at 50% 34%, #000 24%, transparent 100%);
+  /* Arrondis : un seul rayon pour les blocs et les champs. */
+  --ds-radius: 4px;
+  --r: 4px;
+  --r-field: 4px;
+
+  /* Échelle typographique commune */
+  --t-micro: 10.5px;
+  --t-small: 12.5px;
+  --t-body: 14px;
+  --t-lead: 15.5px;
+  --t-title: clamp(18px, 2vw, 20px);
+  /* Les titres du site sont fixés globalement par `--ds-h2` en `!important` :
+     on ramène l'échelle locale à celle de la bande, pas à celle d'une page. */
+  --ds-h2: clamp(24px, 2.2vw, 30px);
+  --ds-h3: 17px;
+
+  /* Texte posé sur un aplat `--ink` (bouton plein, pastille active). */
+  --on-ink: #0a0a09;
+  --on-panel-strong: #f4f4f2;
 }
 
 .inner {
@@ -63,52 +65,32 @@
 
 .head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr);
   gap: clamp(14px, 2vw, 34px);
   align-items: end;
-  margin-bottom: clamp(20px, 2.6vw, 32px);
+  margin-bottom: clamp(22px, 2.8vw, 36px);
   padding-bottom: clamp(14px, 1.6vw, 20px);
   border-bottom: 1px solid var(--line);
-}
-
-.headMain {
-  min-width: 0;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 10px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  color: #ff4b1f;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 18px;
-  height: 1px;
-  background: #ff4b1f;
 }
 
 .title {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(21px, 2.4vw, 30px);
+  font-size: clamp(24px, 2.8vw, 34px);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.028em;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   color: #fbfbf9;
   text-wrap: balance;
 }
 
 .lead {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.62;
-  color: rgba(242, 242, 240, 0.68);
+  max-width: 44ch;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: rgba(242, 242, 240, 0.8);
+  text-wrap: pretty;
 }
 
 .body {
@@ -120,7 +102,7 @@
 }
 
 /* Boutons pleins : `.btn-fill` est peint avec `var(--ink)`, qui devient clair ici.
-   On garde la même intention (aplat clair, texte encre) mais sans hériter du
+   On garde la même intention (aplat clair, texte encre) sans hériter du
    `color:#fff` global, illisible sur un aplat os. */
 .stage :global(.btn-fill) {
   background: #f4f4f2;
@@ -151,19 +133,21 @@
   .head {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
+    gap: 10px;
   }
 
   .lead {
-    font-size: 13px;
+    font-size: var(--t-small);
+    line-height: 1.55;
   }
 }
 
 @media (max-width: 600px) {
   .stage {
-    padding-block: 26px 34px;
+    padding-block: 28px 36px;
   }
 
-  .stage::before {
-    background-size: 48px 48px;
+  .title {
+    font-size: 24px;
   }
 }

@@ -94,7 +94,6 @@ export function TestContraste() {
 
       <ToolStage
         id="outil"
-        eyebrow="Outil · contraste WCAG"
         title="Le vérificateur de contraste"
         lead="Entrez la couleur du texte et celle du fond, en hexadécimal ou au sélecteur. Le rapport s'affiche immédiatement, avec les quatre seuils et un aperçu aux trois tailles qui comptent : 30, 18 et 16 pixels."
       >

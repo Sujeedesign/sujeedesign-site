@@ -15,7 +15,7 @@
 .progress {
   margin: 0;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-micro);
   letter-spacing: 0.06em;
   color: var(--muted);
 }
@@ -52,14 +52,14 @@
 
 .label {
   font-family: var(--display);
-  font-size: 15px;
+  font-size: var(--t-lead);
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
 
 .hint {
-  font-size: 13px;
+  font-size: var(--t-body);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -69,12 +69,12 @@
   margin-top: 4px;
   padding: 10px 12px;
   font-family: var(--sans);
-  font-size: 14.5px;
+  font-size: var(--t-body);
   line-height: 1.55;
   color: var(--ink);
   background: var(--field-bg, var(--paper));
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--r);
   resize: vertical;
 }
 
@@ -107,7 +107,7 @@ select.input {
 .chip {
   padding: 8px 12px;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: var(--t-body);
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--line);
@@ -136,7 +136,7 @@ select.input {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13.5px;
+  font-size: var(--t-body);
   line-height: 1.4;
   color: var(--ink);
   cursor: pointer;
@@ -169,7 +169,7 @@ select.input {
 .summaryLabel {
   margin: 0;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-micro);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -178,7 +178,7 @@ select.input {
 .missing,
 .ready {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--t-body);
   line-height: 1.45;
 }
 
@@ -197,7 +197,7 @@ select.input {
   padding: 12px 0 0;
   border-top: 1px solid var(--line);
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: var(--t-small);
   line-height: 1.6;
   color: var(--ink);
   white-space: pre-wrap;
@@ -214,7 +214,7 @@ select.input {
 .reset {
   padding: 0;
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: var(--t-small);
   color: var(--muted);
   background: none;
   border: 0;
@@ -229,7 +229,7 @@ select.input {
 .status {
   margin: 0;
   min-height: 16px;
-  font-size: 12.5px;
+  font-size: var(--t-small);
   line-height: 1.45;
   color: var(--accent);
 }
@@ -238,7 +238,7 @@ select.input {
   margin: 0;
   padding-top: 10px;
   border-top: 1px solid var(--line);
-  font-size: 11.5px;
+  font-size: var(--t-micro);
   line-height: 1.5;
   color: var(--muted);
 }

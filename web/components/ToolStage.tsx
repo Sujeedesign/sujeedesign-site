@@ -13,25 +13,20 @@ import styles from "./ToolStage.module.css";
 type ToolStageProps = {
   /** Ancre du sommaire (`#outil`, `#calculateur`...). */
   id: string;
-  /** Étiquette mono au-dessus du titre. */
-  eyebrow: string;
   title: ReactNode;
   /** Une phrase d'explication, affichée à droite du titre sur grand écran. */
   lead?: ReactNode;
   children: ReactNode;
 };
 
-export function ToolStage({ id, eyebrow, title, lead, children }: ToolStageProps) {
+export function ToolStage({ id, title, lead, children }: ToolStageProps) {
   return (
     <section className={styles.stage} id={id} aria-labelledby={`${id}-titre`}>
       <div className={styles.inner}>
         <div className={styles.head}>
-          <div className={styles.headMain}>
-            <p className={styles.eyebrow}>{eyebrow}</p>
-            <h2 className={styles.title} id={`${id}-titre`}>
-              {title}
-            </h2>
-          </div>
+          <h2 className={styles.title} id={`${id}-titre`}>
+            {title}
+          </h2>
           {lead ? <p className={styles.lead}>{lead}</p> : null}
         </div>
         <div className={styles.body}>{children}</div>

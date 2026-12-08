@@ -151,7 +151,6 @@ export function CalculateurBudget() {
 
       <ToolStage
         id="calculateur"
-        eyebrow="Outil · budget identité"
         title="Le calculateur de budget"
         lead="Cochez un point de départ, ajoutez les options : la fourchette se recalcule à chaque clic. Aucune donnée n'est envoyée, tout se passe dans votre navigateur."
       >

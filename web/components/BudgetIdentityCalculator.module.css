@@ -22,7 +22,7 @@
   padding: 0;
   margin-bottom: 12px;
   font-family: var(--display);
-  font-size: clamp(17px, 2vw, 20px);
+  font-size: var(--t-title);
   letter-spacing: -0.01em;
   color: var(--ink);
 }
@@ -37,7 +37,7 @@
   display: block;
   margin-bottom: 4px;
   font-family: var(--mono, ui-monospace, monospace);
-  font-size: 11px;
+  font-size: var(--t-micro);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
@@ -96,19 +96,19 @@
 }
 
 .optionLabel {
-  font-size: 15px;
+  font-size: var(--t-lead);
   line-height: 1.35;
   color: var(--ink);
 }
 
 .optionNote {
-  font-size: 12px;
+  font-size: var(--t-small);
   line-height: 1.4;
   color: var(--muted-2);
 }
 
 .optionPrice {
-  font-size: 13px;
+  font-size: var(--t-body);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--muted);
@@ -126,7 +126,7 @@
 
 .hint {
   margin: 0 0 12px;
-  font-size: 13px;
+  font-size: var(--t-body);
   line-height: 1.55;
   color: var(--muted-2);
 }
@@ -174,7 +174,7 @@
   gap: 12px;
   padding-bottom: 6px;
   border-bottom: 1px dashed var(--line);
-  font-size: 13px;
+  font-size: var(--t-body);
   color: var(--muted);
 }
 
@@ -187,7 +187,7 @@
 .top,
 .context {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--t-body);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -225,13 +225,13 @@
 .copyStatus {
   margin: 0;
   min-height: 1.2em;
-  font-size: 12px;
+  font-size: var(--t-small);
   color: var(--accent);
 }
 
 .empty {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--t-body);
   color: var(--muted-2);
 }
 

@@ -41,7 +41,7 @@
 
 .dropTitle {
   font-family: var(--display);
-  font-size: clamp(17px, 2vw, 21px);
+  font-size: var(--t-title);
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -49,7 +49,7 @@
 
 .dropHint {
   max-width: 52ch;
-  font-size: 13px;
+  font-size: var(--t-body);
   line-height: 1.55;
   color: var(--muted);
 }
@@ -57,7 +57,7 @@
 .error {
   margin: 0;
   padding: 10px 12px;
-  font-size: 13.5px;
+  font-size: var(--t-body);
   line-height: 1.5;
   color: var(--accent);
   border-left: 2px solid var(--accent);
@@ -67,7 +67,7 @@
 .busy {
   margin: 0;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-micro);
   color: var(--muted);
 }
 
@@ -84,7 +84,7 @@
 .fileName {
   margin: 0;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-micro);
   letter-spacing: 0.04em;
   color: var(--ink);
   word-break: break-all;
@@ -92,7 +92,7 @@
 
 .reset {
   padding: 0;
-  font-size: 12.5px;
+  font-size: var(--t-small);
   color: var(--muted);
   background: none;
   border: 0;
@@ -123,13 +123,13 @@
   width: 80px;
   height: 80px;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--r);
 }
 
 .sizeLabel {
   margin: 0;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-micro);
   letter-spacing: 0.08em;
   color: var(--muted-2);
 }
@@ -171,7 +171,7 @@
   margin: 0;
   padding: 8px 12px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-micro);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted-2);
@@ -189,7 +189,7 @@
 .verdict {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(16px, 1.9vw, 19px);
+  font-size: var(--t-title);
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.01em;
@@ -237,28 +237,28 @@
 
 .metricHead {
   margin: 0;
-  font-size: 14.5px;
+  font-size: var(--t-body);
   font-weight: 500;
   color: var(--ink);
 }
 
 .metricValue {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-micro);
   letter-spacing: 0.03em;
   color: var(--muted-2);
 }
 
 .metricDetail {
   margin: 3px 0 0;
-  font-size: 13.5px;
+  font-size: var(--t-body);
   line-height: 1.6;
   color: var(--muted);
 }
 
 .disclaimer {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--t-small);
   line-height: 1.6;
   color: var(--muted-2);
 }
@@ -284,7 +284,7 @@
   margin: 0;
   padding: 11px 0 11px 14px;
   border-left: 2px solid var(--accent);
-  font-size: 13.5px;
+  font-size: var(--t-body);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -311,7 +311,7 @@
   height: 26px;
   margin: 2px 0 0;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: var(--t-small);
   color: var(--paper);
   background: var(--ink);
   border-radius: 50%;
@@ -320,7 +320,7 @@
 .blockTitle {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(17px, 2vw, 21px);
+  font-size: var(--t-title);
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -329,7 +329,7 @@
 .blockIntro {
   max-width: 62ch;
   margin: 4px 0 0;
-  font-size: 13.5px;
+  font-size: var(--t-body);
   line-height: 1.55;
   color: var(--muted);
 }
@@ -347,7 +347,7 @@
   position: relative;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--r);
   /* Damier gris moyen : un logo blanc reste visible, un logo noir aussi. */
   background-color: #8f8f8f;
   background-image:
@@ -428,13 +428,13 @@
 .run {
   padding: 8px 14px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-micro);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--paper);
   background: var(--ink);
   border: 1px solid var(--ink);
-  border-radius: 2px;
+  border-radius: var(--r);
   cursor: pointer;
   transition: opacity 0.2s ease;
 }
@@ -461,7 +461,7 @@
 
 .analysisPrompt p {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--t-body);
   line-height: 1.55;
   color: var(--muted);
 }
@@ -477,14 +477,14 @@
 .analysisFoot p {
   margin: 0;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--t-micro);
   letter-spacing: 0.04em;
   color: var(--muted-2);
 }
 
 .reportPending {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--t-body);
   line-height: 1.55;
   color: var(--muted-2);
 }
@@ -500,7 +500,7 @@
   width: 128px;
   height: 128px;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--r);
   /* Damier gris moyen : un logo blanc reste visible, un logo noir aussi. */
   background-color: #8f8f8f;
   background-image:
@@ -521,13 +521,13 @@
 .slider {
   display: grid;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: var(--t-small);
   color: var(--muted);
 }
 
 .sliderValue {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-micro);
   color: var(--ink);
 }
 
@@ -538,7 +538,7 @@
 
 .hint {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--t-small);
   line-height: 1.55;
   color: var(--muted-2);
 }
@@ -552,12 +552,12 @@
 .ghost {
   padding: 7px 12px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-micro);
   letter-spacing: 0.04em;
   color: var(--ink);
   background: none;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--r);
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
@@ -587,11 +587,11 @@
   min-width: 200px;
   max-width: 260px;
   padding: 8px 10px;
-  font-size: 12.5px;
+  font-size: var(--t-small);
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 6px 6px 0 0;
+  border-radius: var(--r) var(--r) 0 0;
 }
 
 .tabDark {
@@ -630,7 +630,7 @@
 
 .tabClose {
   margin-left: auto;
-  font-size: 14px;
+  font-size: var(--t-body);
   opacity: 0.45;
 }
 
@@ -682,13 +682,13 @@
 
 .faviconLabel {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-micro);
   letter-spacing: 0.06em;
   color: var(--ink);
 }
 
 .faviconUse {
-  font-size: 12px;
+  font-size: var(--t-small);
   color: var(--muted-2);
 }
 
@@ -705,7 +705,7 @@
 .downloadNote {
   max-width: 46ch;
   margin: 0;
-  font-size: 12px;
+  font-size: var(--t-small);
   line-height: 1.5;
   color: var(--muted-2);
 }
@@ -748,7 +748,7 @@
 
 .plateLabel {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--t-micro);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -758,7 +758,7 @@
 .plateChip,
 .plateChipOn {
   font: inherit;
-  font-size: 12px;
+  font-size: var(--t-small);
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -798,7 +798,7 @@
 
 .scoreKick {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--t-micro);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.74);
@@ -837,7 +837,7 @@
 
 .scoreVerdict {
   margin: 6px 0 0;
-  font-size: 14px;
+  font-size: var(--t-body);
   color: rgba(255, 255, 255, 0.78);
 }
 
@@ -858,8 +858,8 @@
   gap: 10px;
   padding: 8px 10px 8px 24px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 6px;
-  font-size: 12px;
+  border-radius: var(--r);
+  font-size: var(--t-small);
 }
 
 .scoreItem::before {
@@ -881,13 +881,13 @@
 }
 
 .scoreItemSize {
-  font-size: 10.5px;
+  font-size: var(--t-micro);
   color: rgba(255, 255, 255, 0.66);
 }
 
 .scoreItemState {
   flex: none;
-  font-size: 10.5px;
+  font-size: var(--t-micro);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -925,7 +925,7 @@
 }
 
 .siteNameLabel {
-  font-size: 11px;
+  font-size: var(--t-micro);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted, #6B6B66);
@@ -935,10 +935,10 @@
   width: 100%;
   padding: 9px 11px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--r);
   background: var(--paper);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--t-body);
   color: var(--ink);
 }
 
@@ -948,7 +948,7 @@
 }
 
 .siteNameHint {
-  font-size: 12px;
+  font-size: var(--t-small);
   line-height: 1.5;
   color: var(--muted, #6B6B66);
 }
@@ -960,7 +960,7 @@
   border-radius: 999px;
   background: transparent;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--t-body);
   color: var(--ink);
   cursor: pointer;
 }
@@ -979,13 +979,13 @@
 .failBox {
   padding: 14px 16px;
   border: 1px solid rgba(179, 38, 30, 0.4);
-  border-radius: 6px;
+  border-radius: var(--r);
   background: rgba(179, 38, 30, 0.05);
 }
 
 .failTitle {
   margin: 0 0 8px;
-  font-size: 13px;
+  font-size: var(--t-body);
   font-weight: 600;
   color: var(--danger, #8f1d17);
 }
@@ -1001,7 +1001,7 @@
 .failItem {
   display: grid;
   gap: 1px;
-  font-size: 12.5px;
+  font-size: var(--t-small);
 }
 
 .failItem span {

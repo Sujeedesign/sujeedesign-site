@@ -110,7 +110,6 @@ export function GenerateurBrief() {
 
       <ToolStage
         id="outil"
-        eyebrow="Outil · brief créatif"
         title="Le générateur de brief"
         lead="Dix questions, quatre minutes. Le brief se remplit dans votre navigateur, s'imprime en PDF et ne part nulle part tant que vous ne l'envoyez pas."
       >

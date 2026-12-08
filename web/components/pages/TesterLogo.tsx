@@ -94,7 +94,6 @@ export function TesterLogo() {
 
       <ToolStage
         id="outil"
-        eyebrow="Outil · test de logo"
         title="Le testeur de logo"
         lead="Déposez le fichier : il s'affiche à 16 pixels, en gris, en un seul ton, sur fond clair et sur fond sombre. Rien ne quitte votre navigateur."
       >
