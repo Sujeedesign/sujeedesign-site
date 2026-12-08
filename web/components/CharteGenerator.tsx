@@ -177,7 +177,9 @@ export function CharteGenerator() {
 
   const ink = "#0A0A0B";
   const paper = "#FFFFFF";
-  const base = scales[0]?.[5]?.hex ?? "#C9340F";
+  // La couleur affichée comme « principale » est celle saisie, pas le palier 500 :
+  // c'est elle qui porte le bouton, donc c'est elle qu'on mesure.
+  const base = hexToRgb(colors[0] ?? "") ? (colors[0] as string) : "#C9340F";
   const baseDeep = scales[0]?.[7]?.hex ?? "#8F2409";
   const baseLight = scales[0]?.[1]?.hex ?? "#F7DDD6";
   const neutral = scales[1] ?? buildScale("#0A0A0B");
