@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
-import { CONSENT_KEY, GA_MEASUREMENT_ID } from "@/lib/analytics";
+import { CONSENT_KEY, GA_MEASUREMENT_ID, flushEvents } from "@/lib/analytics";
 
 type Choice = "granted" | "denied" | null;
 
@@ -62,8 +62,9 @@ export function Analytics() {
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
             strategy="afterInteractive"
+            onReady={flushEvents}
           />
-          <Script id="ga4-init" strategy="afterInteractive">
+          <Script id="ga4-init" strategy="afterInteractive" onReady={flushEvents}>
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{anonymize_ip:true});`}
           </Script>

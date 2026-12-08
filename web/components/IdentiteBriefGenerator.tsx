@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
+import { routes } from "@/lib/routes";
 import {
   BUDGETS,
   EXISTING,
@@ -83,6 +85,24 @@ export function IdentiteBriefGenerator() {
   const state = useMemo(() => completeness(answers), [answers]);
   const text = useMemo(() => briefToText(answers), [answers]);
 
+  // « Brief généré » = le brief existe vraiment : tous les points essentiels
+  // couverts, ou export (copie / PDF) déclenché. Jamais au premier champ saisi.
+  const briefFired = useRef(false);
+  function markBriefProduced(moment: "complet" | "export") {
+    if (briefFired.current) return;
+    briefFired.current = true;
+    trackEvent("brief_identite_genere", {
+      page: routes.generateurBriefIdentite,
+      moment,
+      points: state.total,
+    });
+  }
+
+  useEffect(() => {
+    if (state.missing.length === 0) markBriefProduced("complet");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.missing.length]);
+
   useEffect(() => {
     if (status.length === 0) return;
     const timer = window.setTimeout(() => setStatus(""), 3200);
@@ -116,6 +136,7 @@ export function IdentiteBriefGenerator() {
     try {
       await navigator.clipboard.writeText(text);
       setStatus("Brief copié, à coller dans un mail ou un document.");
+      markBriefProduced("export");
     } catch {
       setStatus("Copie refusée par le navigateur. Utilise l'impression PDF.");
     }
@@ -132,6 +153,7 @@ export function IdentiteBriefGenerator() {
     win.focus();
     window.setTimeout(() => win.print(), 400);
     setStatus("Fenêtre d'impression ouverte : choisis « Enregistrer au format PDF ».");
+    markBriefProduced("export");
   }
 
   return (

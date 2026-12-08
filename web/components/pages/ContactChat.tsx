@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import { LiquidBackdrop } from "@/components/site/LiquidBackdrop";
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, mailto } from "@/lib/routes";
+import { trackEvent } from "@/lib/analytics";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, mailto, routes } from "@/lib/routes";
 import styles from "./ContactChat.module.css";
 
 type Role = "agent" | "user";
@@ -405,6 +406,12 @@ export default function ContactChat() {
       setLeadRef(body.reference);
       if (body.session_id) setSessionId(body.session_id);
       setLeadState("sent");
+      // Conversion : le lead existe côté serveur (référence DEM-...). On ne
+      // mesure pas le clic, seulement l'accusé 200 du CRM.
+      trackEvent("lead_envoye", {
+        page: routes.contact,
+        reference: body.reference,
+      });
     } catch {
       setLeadState("idle");
       setError(`L'envoi a échoué. Réessayez ou écrivez directement à ${CONTACT_EMAIL}.`);

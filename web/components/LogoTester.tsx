@@ -17,6 +17,8 @@ import {
 } from "@/lib/logo-icon";
 import { buildReportPdf } from "@/lib/report-pdf";
 import { buildIco, buildManifest, buildZip } from "@/lib/favicon-pack";
+import { trackEvent } from "@/lib/analytics";
+import { routes } from "@/lib/routes";
 import styles from "./LogoTester.module.css";
 
 type Preview = {
@@ -58,6 +60,8 @@ export function LogoTester() {
   const sourceRef = useRef<HTMLCanvasElement | null>(null);
   const iconRef = useRef<HTMLCanvasElement | null>(null);
   const dragRef = useRef<{ mode: DragMode; x: number; y: number; origin: Rect } | null>(null);
+  // Un seul `logo_test_termine` par logo testé, remis à zéro au fichier suivant.
+  const testFired = useRef(false);
 
   const [fileName, setFileName] = useState("");
   const [sourceUrl, setSourceUrl] = useState("");
@@ -96,6 +100,7 @@ export function LogoTester() {
     setSizePreviews([]);
     sourceRef.current = null;
     iconRef.current = null;
+    testFired.current = false;
     if (inputRef.current) inputRef.current.value = "";
   }, []);
 
@@ -212,6 +217,19 @@ export function LogoTester() {
     [supports, iconReport],
   );
   const failures = useMemo(() => supports.filter((item) => item.state !== "ok"), [supports]);
+
+  // Conversion « test terminé » : la note est affichée (analyse lancée, cadre
+  // inchangé). On l'envoie une fois par logo testé, jamais à l'import.
+  useEffect(() => {
+    if (testFired.current || !analysisShot || !score || stale) return;
+    testFired.current = true;
+    trackEvent("logo_test_termine", {
+      page: routes.testerSonLogo,
+      note: score.value,
+      verdict: score.grade,
+      alertes: failures.length,
+    });
+  }, [analysisShot, score, stale, failures.length]);
 
   const maxSide = useMemo(
     () =>

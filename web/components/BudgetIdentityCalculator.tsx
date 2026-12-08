@@ -58,7 +58,8 @@ export function BudgetIdentityCalculator() {
     if (signature === resultRef.current) return;
     resultRef.current = signature;
     trackEvent("calculateur_resultat", {
-      fourchette: signature,
+      page: routes.calculateurBudgetIdentite,
+      montant: signature,
       base: result.base,
       options: result.options.length,
     });
