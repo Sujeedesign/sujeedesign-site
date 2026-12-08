@@ -10,6 +10,7 @@ import Faq from "@/components/Faq";
 import { ContrastChecker } from "@/components/ContrastChecker";
 import { routes, serviceHref } from "@/lib/routes";
 import styles from "./TestContraste.module.css";
+import { ToolStage } from "../ToolStage";
 
 export const pageMeta = {
   title: "Test de contraste couleurs WCAG AA et AAA",
@@ -91,6 +92,15 @@ export function TestContraste() {
         </div>
       </header>
 
+      <ToolStage
+        id="outil"
+        eyebrow="Outil · contraste WCAG"
+        title="Le vérificateur de contraste"
+        lead="Entrez la couleur du texte et celle du fond, en hexadécimal ou au sélecteur. Le rapport s'affiche immédiatement, avec les quatre seuils et un aperçu aux trois tailles qui comptent : 30, 18 et 16 pixels."
+      >
+        <ContrastChecker />
+      </ToolStage>
+
       <section className="section">
         <div className="wrap">
           <div className="sec-head rv">
@@ -116,16 +126,6 @@ export function TestContraste() {
               </nav>
 
               <div className="prose">
-                <div id="outil">
-                  <h2>Le vérificateur</h2>
-                  <p>
-                    Entrez la couleur du texte et celle du fond, en hexadécimal ou au sélecteur. Le
-                    rapport s&apos;affiche immédiatement, avec les quatre seuils et un aperçu aux trois
-                    tailles qui comptent : 30, 18 et 16 pixels.
-                  </p>
-                  <ContrastChecker />
-                </div>
-
                 <h2 id="seuils">Les seuils à connaître</h2>
                 <p>
                   Le WCAG définit deux niveaux utiles au quotidien. AA est le niveau exigé par la

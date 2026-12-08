@@ -23,6 +23,7 @@ import { BASES, OPTIONS, formatRange } from "@/lib/budget-identity";
 import { routes, serviceHref } from "@/lib/routes";
 import styles from "./CalculateurBudget.module.css";
 import { CoverFigure } from "./CoverFigure";
+import { ToolStage } from "../ToolStage";
 
 export const pageMeta = {
   title: "Calculateur de budget identité visuelle",
@@ -148,6 +149,15 @@ export function CalculateurBudget() {
         </div>
       </header>
 
+      <ToolStage
+        id="calculateur"
+        eyebrow="Outil · budget identité"
+        title="Le calculateur de budget"
+        lead="Cochez un point de départ, ajoutez les options : la fourchette se recalcule à chaque clic. Aucune donnée n'est envoyée, tout se passe dans votre navigateur."
+      >
+        <BudgetIdentityCalculator />
+      </ToolStage>
+
       <section className="section">
         <div className="wrap">
           <div className="sec-head rv">
@@ -187,9 +197,6 @@ export function CalculateurBudget() {
                 prix dépend aussi de votre secteur, de vos délais et de qui fournit les textes et
                 les photos.
               </p>
-
-              <h2 id="calculateur">Le calculateur</h2>
-              <BudgetIdentityCalculator />
 
               <h2>Ce qui fait varier le budget</h2>
               {FACTEURS.map((facteur) => (

@@ -72,7 +72,7 @@
   font-size: 14.5px;
   line-height: 1.55;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--field-bg, var(--paper));
   border: 1px solid var(--line);
   border-radius: 2px;
   resize: vertical;

@@ -140,6 +140,8 @@
   gap: clamp(10px, 1.6vw, 16px);
 }
 
+/* Aperçus : ces deux fonds figurent le papier et l'encre, ils ne suivent pas
+   le thème de la page. */
 .figure {
   display: grid;
   grid-template-rows: 1fr auto;
@@ -147,14 +149,14 @@
   margin: 0;
   border: 1px solid var(--line);
   border-radius: var(--ds-radius);
-  background: var(--bg);
+  background: #ffffff;
   overflow: hidden;
   min-width: 0;
 }
 
 .figureDark {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: #0a0a0b;
+  border-color: #0a0a0b;
 }
 
 .previewImg {
@@ -593,7 +595,7 @@
 }
 
 .tabDark {
-  color: var(--paper);
+  color: #f7f7f5;
   background: #1c1c1f;
   border-color: #1c1c1f;
 }
@@ -785,8 +787,8 @@
   align-items: center;
   padding: clamp(20px, 3vw, 30px);
   border-radius: var(--ds-radius);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--panel-strong, var(--ink));
+  color: var(--on-panel-strong, var(--paper));
 }
 
 .scoreLeft {
@@ -985,7 +987,7 @@
   margin: 0 0 8px;
   font-size: 13px;
   font-weight: 600;
-  color: #8f1d17;
+  color: var(--danger, #8f1d17);
 }
 
 .failList {

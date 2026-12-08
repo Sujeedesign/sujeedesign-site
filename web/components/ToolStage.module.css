@@ -1,0 +1,169 @@
+/* Scène d'outil — bande noire pleine largeur sous le hero.
+   Jetons repris de la bande « composeur » de /ressources/prompts-key-art-gta :
+   noir #0a0a09, halos vermillon, filets 1 px, accent #ff4b1f.
+   Les jetons de thème sont redistribués ici en version sombre, les îlots
+   clients n'ont donc pas besoin d'un second jeu de couleurs. */
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(30px, 3.6vw, 54px) 0 clamp(38px, 4.8vw, 68px);
+  border-top: 1px solid rgba(255, 75, 31, 0.55);
+  background:
+    radial-gradient(760px 460px at 8% 0%, rgba(201, 52, 15, 0.14), transparent 62%),
+    radial-gradient(700px 520px at 92% 100%, rgba(255, 75, 31, 0.1), transparent 64%),
+    #0a0a09;
+  color: #f4f4f2;
+
+  /* Thème sombre local */
+  --bg: #0b0b0a;
+  --bg-2: #191918;
+  --paper: #131312;
+  --field-bg: #1a1a19;
+  --sand: #131312;
+  --ink: #f4f4f2;
+  --bone: #f4f4f2;
+  --muted: rgba(242, 242, 240, 0.68);
+  --muted-2: rgba(242, 242, 240, 0.84);
+  --line: rgba(224, 224, 222, 0.22);
+  --line-2: rgba(224, 224, 222, 0.4);
+  --rule: rgba(224, 224, 222, 0.26);
+  --accent: #ff4b1f;
+  --danger: #ff8f7a;
+  --ds-radius: 3px;
+  /* Texte posé sur un aplat `--ink` (bouton plein, pastille active) : inversé lui aussi. */
+  --on-ink: #0a0a09;
+  /* Panneau fort (note du logo) : reste sombre avec un texte clair. */
+  --panel-strong: #141413;
+  --on-panel-strong: #f4f4f2;
+}
+
+/* Grille technique très discrète, masquée en dégradé : elle donne l'échelle
+   sans concurrencer les panneaux de l'outil. */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(244, 244, 242, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 244, 242, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(78% 72% at 50% 34%, #000 24%, transparent 100%);
+}
+
+.inner {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+  gap: clamp(14px, 2vw, 34px);
+  align-items: end;
+  margin-bottom: clamp(20px, 2.6vw, 32px);
+  padding-bottom: clamp(14px, 1.6vw, 20px);
+  border-bottom: 1px solid var(--line);
+}
+
+.headMain {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #ff4b1f;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: #ff4b1f;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(21px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  color: #fbfbf9;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: rgba(242, 242, 240, 0.68);
+}
+
+.body {
+  min-width: 0;
+}
+
+.body > * {
+  min-width: 0;
+}
+
+/* Boutons pleins : `.btn-fill` est peint avec `var(--ink)`, qui devient clair ici.
+   On garde la même intention (aplat clair, texte encre) mais sans hériter du
+   `color:#fff` global, illisible sur un aplat os. */
+.stage :global(.btn-fill) {
+  background: #f4f4f2;
+  border-color: #f4f4f2;
+  color: #0a0a09;
+}
+
+.stage :global(.btn-fill:hover),
+.stage :global(.btn-fill:focus-visible) {
+  background: #ff4b1f;
+  border-color: #ff4b1f;
+  color: #0a0a09;
+}
+
+.stage :global(.btn-line) {
+  background: transparent;
+  color: #f4f4f2;
+  border-color: rgba(224, 224, 222, 0.34);
+}
+
+.stage :global(.btn-line:hover),
+.stage :global(.btn-line:focus-visible) {
+  border-color: #ff4b1f;
+  color: #ff4b1f;
+}
+
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .lead {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stage {
+    padding-block: 26px 34px;
+  }
+
+  .stage::before {
+    background-size: 48px 48px;
+  }
+}

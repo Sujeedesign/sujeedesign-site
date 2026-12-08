@@ -5,6 +5,7 @@ import { routes, serviceHref } from "@/lib/routes";
 import { STEPS } from "@/lib/logo-brief";
 import styles from "./GenerateurBrief.module.css";
 import { CoverFigure } from "./CoverFigure";
+import { ToolStage } from "../ToolStage";
 
 export const pageMeta = {
   title: "Brief créatif : générateur en 10 questions",
@@ -107,6 +108,15 @@ export function GenerateurBrief() {
         </div>
       </header>
 
+      <ToolStage
+        id="outil"
+        eyebrow="Outil · brief créatif"
+        title="Le générateur de brief"
+        lead="Dix questions, quatre minutes. Le brief se remplit dans votre navigateur, s'imprime en PDF et ne part nulle part tant que vous ne l'envoyez pas."
+      >
+        <IdentiteBriefGenerator />
+      </ToolStage>
+
       <section className="section">
         <div className="wrap">
           <div className="sec-head rv">
@@ -119,11 +129,9 @@ export function GenerateurBrief() {
         </div>
       </section>
 
-      <section className="section" id="outil">
+      <section className="section">
         <div className="wrap">
           <div className={styles.conteneur}>
-            <IdentiteBriefGenerator />
-
             <div className={`legal ${styles.legalInner}`}>
               <nav className="toc" aria-label="Sommaire de la page">
                 {SOMMAIRE.map((item) => (

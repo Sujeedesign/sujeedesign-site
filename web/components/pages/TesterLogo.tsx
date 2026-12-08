@@ -3,6 +3,7 @@ import Faq from "@/components/Faq";
 import { LogoTester } from "@/components/LogoTester";
 import { routes, serviceHref } from "@/lib/routes";
 import styles from "./TesterLogo.module.css";
+import { ToolStage } from "../ToolStage";
 import { CoverFigure } from "./CoverFigure";
 
 export const pageMeta = {
@@ -91,6 +92,15 @@ export function TesterLogo() {
         </div>
       </header>
 
+      <ToolStage
+        id="outil"
+        eyebrow="Outil · test de logo"
+        title="Le testeur de logo"
+        lead="Déposez le fichier : il s'affiche à 16 pixels, en gris, en un seul ton, sur fond clair et sur fond sombre. Rien ne quitte votre navigateur."
+      >
+        <LogoTester />
+      </ToolStage>
+
       <section className="section">
         <div className="wrap">
           <div className="sec-head rv">
@@ -103,11 +113,9 @@ export function TesterLogo() {
         </div>
       </section>
 
-      <section className="section" id="outil">
+      <section className="section">
         <div className="wrap">
           <div className={styles.conteneur}>
-            <LogoTester />
-
             <div className={`legal ${styles.legalInner}`}>
               <nav className="toc" aria-label="Sommaire de la page">
                 {SOMMAIRE.map((item) => (
