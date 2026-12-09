@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { AgentIA, faqItems as faqAgent, pageMeta as metaAgent } from "@/components/pages/AgentIA";
@@ -27,12 +29,12 @@ import { routes } from "@/lib/routes";
  */
 
 const PAGES = [
-  { path: routes.guideQuelleIA, meta: metaPilier, faq: faqPilier },
-  { path: routes.guideCommentFonctionneIA, meta: metaFonctionne, faq: faqFonctionne },
-  { path: routes.guideAgentIA, meta: metaAgent, faq: faqAgent },
-  { path: routes.guideIAPourEntreprise, meta: metaEntreprise, faq: faqEntreprise },
-  { path: routes.guideUtiliserIA, meta: metaUtiliser, faq: faqUtiliser },
-  { path: routes.guideGlossaireIA, meta: metaGlossaire, faq: faqGlossaire },
+  { path: routes.guideQuelleIA, meta: metaPilier, faq: faqPilier, component: "QuelleIA" },
+  { path: routes.guideCommentFonctionneIA, meta: metaFonctionne, faq: faqFonctionne, component: "CommentFonctionneIA" },
+  { path: routes.guideAgentIA, meta: metaAgent, faq: faqAgent, component: "AgentIA" },
+  { path: routes.guideIAPourEntreprise, meta: metaEntreprise, faq: faqEntreprise, component: "IAPourEntreprise" },
+  { path: routes.guideUtiliserIA, meta: metaUtiliser, faq: faqUtiliser, component: "UtiliserIA" },
+  { path: routes.guideGlossaireIA, meta: metaGlossaire, faq: faqGlossaire, component: "GlossaireIA" },
 ];
 
 const SUFFIX = " — Sujee Design".length;
@@ -79,6 +81,20 @@ describe("cluster IA", () => {
     const hrefs = SERIE_IA.map((item) => item.href);
     expect(new Set(hrefs).size).toBe(6);
     expect(new Set(hrefs)).toEqual(new Set(PAGES.map((p) => p.path)));
+  });
+
+  it("garde un sommaire dans la première colonne de la grille .legal", () => {
+    // .legal est une grille 190px + 1fr : sans <nav class="toc"> en premier
+    // enfant, le texte tombe dans la colonne de 190 px et les tableaux
+    // débordent. La régression est invisible en test de rendu, d'où ce garde.
+    for (const page of PAGES) {
+      const file = path.join(process.cwd(), "components/pages", `${page.component}.tsx`);
+      const source = readFileSync(file, "utf8");
+      expect(source.includes('className="toc"'), page.path).toBe(true);
+      expect(source.indexOf('className="toc"'), page.path).toBeLessThan(
+        source.indexOf('className="prose"'),
+      );
+    }
   });
 
   it("expose les composants attendus", () => {

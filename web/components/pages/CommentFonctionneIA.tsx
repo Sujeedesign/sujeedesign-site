@@ -89,6 +89,16 @@ export function CommentFonctionneIA() {
       <section className="section">
         <div className="wrap">
           <div className="legal">
+            <nav className="toc" aria-label="Sommaire de la page">
+              <a href="#prediction">Un modèle prédit</a>
+              <a href="#token">Le token</a>
+              <a href="#contexte">La fenêtre de contexte</a>
+              <a href="#hallucination">Pourquoi ça invente</a>
+              <a href="#raisonnement">Le raisonnement</a>
+              <a href="#open">Ouvert ou fermé</a>
+              <a href="#consequences">Cinq conséquences</a>
+              <a href="#faq">FAQ</a>
+            </nav>
             <div className="prose">
               <h2 id="prediction">Un modèle ne cherche pas, il prédit</h2>
               <p>

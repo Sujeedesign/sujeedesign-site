@@ -142,6 +142,15 @@ export function UtiliserIA() {
       <section className="section">
         <div className="wrap">
           <div className="legal">
+            <nav className="toc" aria-label="Sommaire de la page">
+              <a href="#interface">Les interfaces</a>
+              <a href="#methode">Six blocs</a>
+              <a href="#cas">Dix cas concrets</a>
+              <a href="#verifier">Vérifier</a>
+              <a href="#erreurs">Douze erreurs</a>
+              <a href="#mesure">Mesurer</a>
+              <a href="#faq">FAQ</a>
+            </nav>
             <div className="prose">
               <h2 id="interface">Ce que vous avez sous les yeux</h2>
               <p>

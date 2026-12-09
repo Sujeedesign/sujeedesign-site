@@ -88,6 +88,16 @@ export function AgentIA() {
       <section className="section">
         <div className="wrap">
           <div className="legal">
+            <nav className="toc" aria-label="Sommaire de la page">
+              <a href="#echelle">Quatre niveaux</a>
+              <a href="#anatomie">Anatomie</a>
+              <a href="#rag">Le RAG</a>
+              <a href="#mcp">MCP</a>
+              <a href="#exemple">Un cas concret</a>
+              <a href="#echecs">Quatre échecs</a>
+              <a href="#pas-automatiser">Ce qu&apos;on n&apos;automatise pas</a>
+              <a href="#faq">FAQ</a>
+            </nav>
             <div className="prose">
               <h2 id="echelle">Quatre niveaux, du plus passif au plus autonome</h2>
               <p>

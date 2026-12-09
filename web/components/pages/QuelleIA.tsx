@@ -86,6 +86,15 @@ export function QuelleIA() {
       <section className="section">
         <div className="wrap">
           <div className="legal">
+            <nav className="toc" aria-label="Sommaire de la page">
+              <a href="#trois-questions">Trois questions</a>
+              <a href="#comparatif">Le comparatif</a>
+              <a href="#prix">Ce que ça coûte</a>
+              <a href="#pieges">Trois pièges</a>
+              <a href="#test">Le test d&apos;une heure</a>
+              <a href="#profils">Quatre profils</a>
+              <a href="#faq">FAQ</a>
+            </nav>
             <div className="prose">
               <h2 id="trois-questions">Trois questions avant de comparer</h2>
               <ol>

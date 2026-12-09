@@ -127,6 +127,16 @@ export function IAPourEntreprise() {
       <section className="section">
         <div className="wrap">
           <div className="legal">
+            <nav className="toc" aria-label="Sommaire de la page">
+              <a href="#methode">Trois questions</a>
+              <a href="#usages">Usages par métier</a>
+              <a href="#couts">Le coût complet</a>
+              <a href="#conformite">RGPD et AI Act</a>
+              <a href="#charte">La charte</a>
+              <a href="#route">90 jours</a>
+              <a href="#erreurs">Cinq erreurs</a>
+              <a href="#faq">FAQ</a>
+            </nav>
             <div className="prose">
               <h2 id="methode">Trois questions avant d&apos;acheter quoi que ce soit</h2>
               <ol>

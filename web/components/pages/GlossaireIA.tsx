@@ -290,23 +290,27 @@ const GROUPE_ECO: Terme[] = [
   },
 ];
 
-const GROUPES: { titre: string; intro: string; termes: Terme[] }[] = [
+const GROUPES: { id: string; titre: string; intro: string; termes: Terme[] }[] = [
   {
+    id: "le-modele",
     titre: "Le modèle",
     intro: "Ce qui se passe à l'intérieur, et pourquoi les limites sont structurelles.",
     termes: GROUPE_MODEL,
   },
   {
+    id: "la-demande",
     titre: "La demande",
     intro: "Comment on parle à un modèle, et ce qui fait la différence entre une réponse utilisable et un brouillon.",
     termes: GROUPE_PROMPT,
   },
   {
+    id: "les-agents",
     titre: "Les agents",
     intro: "Quand le modèle agit au lieu de répondre, et ce qu'il faut autour pour que ça tienne.",
     termes: GROUPE_AGENT,
   },
   {
+    id: "economie-droit",
     titre: "L'économie et le droit",
     intro: "Les mots qui apparaissent sur une facture, un contrat ou une note de conformité.",
     termes: GROUPE_ECO,
@@ -348,10 +352,17 @@ export function GlossaireIA() {
       <section className="section">
         <div className="wrap">
           <div className="legal">
+            <nav className="toc" aria-label="Sommaire de la page">
+              <a href="#le-modele">Le modèle</a>
+              <a href="#la-demande">La demande</a>
+              <a href="#les-agents">Les agents</a>
+              <a href="#economie-droit">Économie et droit</a>
+              <a href="#faq">FAQ</a>
+            </nav>
             <div className="prose">
               {GROUPES.map((groupe) => (
                 <section key={groupe.titre} className={styles.groupe}>
-                  <h2 id={groupe.titre.toLowerCase().replace(/[^a-z]+/g, "-")}>{groupe.titre}</h2>
+                  <h2 id={groupe.id}>{groupe.titre}</h2>
                   <p className={styles.groupeIntro}>{groupe.intro}</p>
                   <dl className={styles.glossaire}>
                     {groupe.termes.map((item) => (
