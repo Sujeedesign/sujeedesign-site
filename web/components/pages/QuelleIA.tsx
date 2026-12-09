@@ -308,6 +308,84 @@ export function QuelleIA() {
                 modèle sans réécriture : c&apos;est un choix d&apos;architecture, pas de fidélité.
               </p>
 
+              <h2 id="test">Le test d&apos;une heure, à faire avant d&apos;acheter</h2>
+              <p>
+                Un comparatif lu pendant trois semaines ne remplace pas une heure d&apos;essai sur vos
+                propres documents. Le protocole tient en quatre étapes, et il se refait à chaque
+                changement de modèle.
+              </p>
+              <ol>
+                <li>
+                  <strong>Prenez trois documents réels.</strong> Un texte court à réécrire, un
+                  document long à résumer, un cas où l&apos;information manque volontairement. Ce
+                  troisième cas est le plus révélateur : il montre si l&apos;outil invente ou
+                  signale le manque.
+                </li>
+                <li>
+                  <strong>Écrivez un seul prompt, identique partout.</strong> Même rôle, même
+                  contexte, mêmes contraintes, même format. Sans cette égalité, la comparaison ne
+                  mesure que la qualité de vos prompts.
+                </li>
+                <li>
+                  <strong>Notez cinq critères, pas une impression.</strong> Justesse factuelle,
+                  respect du format, respect du ton, temps de relecture, et refus d&apos;inventer.
+                  Une note de 1 à 3 suffit.
+                </li>
+                <li>
+                  <strong>Recommencez le lendemain.</strong> Un modèle qui donne un bon résultat une
+                  fois peut décevoir sur la même demande le jour suivant. La régularité compte plus
+                  que le meilleur essai.
+                </li>
+              </ol>
+              <div className="tableWrap">
+                <table>
+                  <caption>
+                    La grille à remplir pour chaque outil testé. Le total sur 15 départage rarement
+                    à lui seul : regardez surtout la ligne qui compte pour vous.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Critère</th>
+                      <th scope="col">Ce qu&apos;on observe</th>
+                      <th scope="col">Pourquoi ça décide</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Justesse factuelle</th>
+                      <td>Chiffres, noms et dates conformes au document fourni</td>
+                      <td>Un seul faux chiffre suffit à faire relire tout le texte</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Respect du format</th>
+                      <td>Longueur, structure et consignes tenues du premier coup</td>
+                      <td>Chaque aller-retour de correction coûte plus que le token</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Respect du ton</th>
+                      <td>La voix de l&apos;entreprise, pas un style générique</td>
+                      <td>C&apos;est ce qui distingue un contenu publiable d&apos;un brouillon</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Temps de relecture</th>
+                      <td>Minutes passées à corriger avant publication</td>
+                      <td>Le seul chiffre qui dit si le gain est réel</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Refus d&apos;inventer</th>
+                      <td>Signale l&apos;information manquante au lieu de la fabriquer</td>
+                      <td>La différence entre un assistant utile et une source d&apos;erreurs</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                À l&apos;issue de ce test, la décision est presque toujours plus simple qu&apos;au
+                départ : un outil gagne sur deux critères, l&apos;autre sur le reste. Le bon choix
+                consiste souvent à garder le moins cher qui passe la barre sur la tâche principale,
+                plutôt qu&apos;à chercher celui qui excelle partout.
+              </p>
+
               <h2 id="profils">La décision en quatre profils</h2>
               <div className="tableWrap">
                 <table>
