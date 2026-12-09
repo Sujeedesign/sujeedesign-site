@@ -6,12 +6,14 @@ import { routes, realisationPath, serviceHref } from "@/lib/routes";
 import styles from "./GuideTendances2027.module.css";
 
 export const pageMeta = {
-  // 46 caractères : le gabarit ajoute « — Sujee Design » et garde le titre sous 62.
+  // 48 caractères : le gabarit ajoute « — Sujee Design » et garde le titre sous 63.
   // Le logo est parti sur /guides/tendances-logo-2027 le 7 déc. 2026 : ce guide
   // garde le cluster « design graphique 2027 » et ne mélange plus les deux sujets.
-  title: "Tendances design graphique 2027 : 8 signaux",
+  // Angle « 3 rentables » : sur ce SERP, neuf résultats annoncent des tendances,
+  // aucun ne dit lesquelles servent une PME. C'est ce que la page démontre plus bas.
+  title: "Design graphique 2027 : 8 tendances, 3 rentables",
   description:
-    "Typographies, couleurs, mise en page, motion, 3D : huit tendances design graphique 2027 repérées sur des sites réels, et celles qui servent vraiment une PME.",
+    "Huit tendances design graphique 2027 repérées sur de vrais sites : typographie, couleur, motion, 3D, IA. Les trois qui servent une PME, et celles à ignorer.",
 };
 
 /**
