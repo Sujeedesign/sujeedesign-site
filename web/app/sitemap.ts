@@ -131,6 +131,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}${routes.guideCommentFonctionneIA}`,
+      lastModified: pageUpdated(routes.guideCommentFonctionneIA),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}${routes.guideAgentIA}`,
+      lastModified: pageUpdated(routes.guideAgentIA),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}${routes.guideIAPourEntreprise}`,
+      lastModified: pageUpdated(routes.guideIAPourEntreprise),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}${routes.guideUtiliserIA}`,
+      lastModified: pageUpdated(routes.guideUtiliserIA),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}${routes.guideGlossaireIA}`,
+      lastModified: pageUpdated(routes.guideGlossaireIA),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}${routes.promptsKeyArtGta}`,
       lastModified: pageUpdated(routes.promptsKeyArtGta),
       changeFrequency: "monthly",

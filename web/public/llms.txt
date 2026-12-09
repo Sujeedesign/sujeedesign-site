@@ -59,7 +59,12 @@ Sujee Design est le studio de Sujeepan Sabesan, directeur artistique et designer
 - [Guide : agence ou graphiste freelance](https://sujeedesign.com/guides/agence-ou-freelance) : ce que change chaque option sur le prix, le délai, la continuité et la propriété des fichiers.
 - [Guide : logo, plateforme, freelance ou studio](https://sujeedesign.com/guides/logo-studio-freelance-plateforme) : ce que chaque option livre vraiment, les six fichiers à exiger, les droits et le moment de changer.
 - [Guide : tendances web design 2027](https://sujeedesign.com/guides/tendances-web-design-2027) : huit signaux relevés sur des sites de référence, de la typographie au logo.
-- [Guide : quelle IA choisir](https://sujeedesign.com/guides/quelle-ia-choisir) : comparatif GPT, Claude, Gemini, Grok par usage, prix API relevés, différence entre IA et agent, choix pour une PME et méthode d'usage.
+- [Guide : quelle IA choisir](https://sujeedesign.com/guides/quelle-ia-choisir) : carte de décision par usage entre GPT, Claude, Gemini et Grok, avec les prix relevés le 8 décembre 2026.
+- [Guide : comment fonctionne une IA générative](https://sujeedesign.com/guides/comment-fonctionne-une-ia) : tokens, fenêtre de contexte, probabilités, hallucinations, raisonnement, ce que cela change à l'usage.
+- [Guide : une IA, un agent](https://sujeedesign.com/guides/quest-ce-qu-un-agent-ia) : chatbot, assistant outillé, agent, multi-agents, RAG, MCP, garde-fous et modes d'échec.
+- [Guide : quelle IA pour mon entreprise](https://sujeedesign.com/guides/ia-pour-mon-entreprise) : usages par métier, coûts complets, RGPD, AI Act, charte d'usage et feuille de route 90 jours.
+- [Guide : utiliser ChatGPT, Claude, Gemini](https://sujeedesign.com/guides/utiliser-chatgpt-claude-gemini) : méthode de demande en six blocs et dix prompts à copier pour une TPE.
+- [Guide : glossaire de l'IA](https://sujeedesign.com/guides/glossaire-ia) : quarante termes définis sans jargon, du token au MCP en passant par le RAG et l'AI Act.
 - [Guide : tendance logo 2027](https://sujeedesign.com/guides/tendances-logo-2027) : six directions jugées pour une TPE et six refontes réelles décryptées (KFC, Lacoste, Xerox, Pfizer, Calendly, Apple Music).
 - [Prompts key art GTA VI pour GPT Image 2.6](https://sujeedesign.com/ressources/prompts-key-art-gta) : quatre prompts prêts à copier, et un composeur pour changer sujet, cadrage et format.
 - [Guide : réussir l'examen VTC 2027 en candidat libre](https://sujeedesign.com/reussir-examen-vtc) : les 7 épreuves, les 3 seuils et un plan de révision de 45 jours.

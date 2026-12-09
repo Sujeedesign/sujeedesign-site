@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SERIE_IA } from "@/components/pages/IaSerie";
 import { routes } from "@/lib/routes";
 import styles from "./RessourcesHub.module.css";
 import vtc from "./GuidesHub.module.css";
@@ -242,7 +243,7 @@ export function GuidesHub() {
               de <span style={{ color: "var(--accent)" }}>signer</span>
             </h1>
             <p className="intro">
-              Neuf guides écrits à partir de projets réels : ce que coûtent un logo, une
+              Quatorze guides écrits à partir de projets réels : ce que coûtent un logo, une
               identité, une charte ou un site, comment choisir entre une agence et un
               indépendant, à qui confier le dessin du logo, et ce qui va vraiment changer dans
               le web et le logo d&apos;ici 2027. Pas de promesse, des chiffres et du temps de
@@ -255,7 +256,7 @@ export function GuidesHub() {
               et veut comprendre ce qu&apos;il achète avant de demander un devis.
             </p>
             <p className={styles.meta}>
-              <span>9 guides</span>
+              <span>14 guides</span>
               <span>6 outils</span>
               <span>Gratuit</span>
               <span>Sans inscription</span>
@@ -309,6 +310,29 @@ export function GuidesHub() {
                 <Wide key={entree.href} entree={entree} />
               ))}
             </div>
+          </div>
+
+          <div className={styles.bloc}>
+            <div className={styles.blocHead}>
+              <h2 className={styles.blocTitle}>Comprendre l&apos;IA</h2>
+              <p className={styles.blocText}>
+                Six pages écrites pour servir, pas pour vendre : la mécanique d&apos;un modèle,
+                la différence entre une IA et un agent, les usages qui rapportent en TPE, la
+                prise en main des trois assistants et un glossaire de quarante termes.
+              </p>
+            </div>
+            <ul className={vtc.outils}>
+              {SERIE_IA.map((item) => (
+                <li key={item.href} className={vtc.outil}>
+                  <Link href={item.href}>
+                    <span className={vtc.outilTitre}>
+                      {item.titre} <span aria-hidden="true">↗</span>
+                    </span>
+                    <span className={vtc.outilTexte}>{item.resume}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className={styles.bloc}>

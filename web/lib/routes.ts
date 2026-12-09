@@ -45,6 +45,16 @@ export const routes = {
   guideTendancesLogo2027: "/guides/tendances-logo-2027",
   /** Guide de choix des assistants IA : comparatif, agents, usages en PME. */
   guideQuelleIA: "/guides/quelle-ia-choisir",
+  /** Cluster IA : la mécanique d'un modèle de langage. */
+  guideCommentFonctionneIA: "/guides/comment-fonctionne-une-ia",
+  /** Cluster IA : agent, outils, RAG, garde-fous. */
+  guideAgentIA: "/guides/quest-ce-qu-un-agent-ia",
+  /** Cluster IA : usages, coûts, RGPD et AI Act en entreprise. */
+  guideIAPourEntreprise: "/guides/ia-pour-mon-entreprise",
+  /** Cluster IA : prise en main des trois assistants. */
+  guideUtiliserIA: "/guides/utiliser-chatgpt-claude-gemini",
+  /** Cluster IA : glossaire de quarante termes. */
+  guideGlossaireIA: "/guides/glossaire-ia",
   /** Modèle de cahier des charges de site, DOCX et PDF. */
   modeleCahierDesCharges: "/ressources/modele-cahier-des-charges-site",
   /** Générateur de brief identité, avec export PDF. */

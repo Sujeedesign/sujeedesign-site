@@ -28,6 +28,11 @@ export default function Page() {
             { name: "Logo : plateforme, freelance ou studio", path: routes.guideLogoOptions },
             { name: "Tendances web design 2027", path: routes.guideTendances2027 },
             { name: "Quelle IA choisir", path: routes.guideQuelleIA },
+            { name: "Comment fonctionne une IA", path: routes.guideCommentFonctionneIA },
+            { name: "Une IA, un agent", path: routes.guideAgentIA },
+            { name: "Quelle IA pour mon entreprise", path: routes.guideIAPourEntreprise },
+            { name: "Utiliser ChatGPT, Claude, Gemini", path: routes.guideUtiliserIA },
+            { name: "Glossaire de l'IA", path: routes.guideGlossaireIA },
             { name: "Réussir l'examen VTC 2027", path: routes.vtc },
           ]),
           breadcrumbNode([

@@ -1,0 +1,77 @@
+/* Bandeau de série du cluster IA : encadré papier, filet d'encre, grille de
+   liens en deux colonnes. Volontairement sobre, il apparaît en fin de page. */
+
+.serie {
+  margin: 64px 0 0;
+  padding: 28px 28px 24px;
+  border: 1px solid rgb(10 10 11 / 12%);
+  border-radius: 4px;
+  background: var(--paper, #f7f7f5);
+}
+
+.kick {
+  margin: 0 0 8px;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b6b64;
+}
+
+.titre {
+  margin: 0 0 20px;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.liste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li {
+  border-top: 1px solid rgb(10 10 11 / 10%);
+}
+
+.liste a {
+  display: block;
+  padding: 14px 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.itemTitre {
+  display: block;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.itemResume {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #5b5b55;
+}
+
+.liste a:hover .itemTitre,
+.liste a:focus-visible .itemTitre {
+  color: var(--accent, #c9340f);
+}
+
+@media (max-width: 720px) {
+  .serie {
+    margin-top: 48px;
+    padding: 22px 20px 18px;
+  }
+
+  .liste {
+    grid-template-columns: 1fr;
+  }
+}
