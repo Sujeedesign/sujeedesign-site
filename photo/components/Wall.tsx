@@ -11,21 +11,31 @@ const STEP = 22; // écart entre deux nappes : c'est lui qui donne l'espace
 const START_D = 12; // recul initial : la première nappe remplit l'écran
 const END_D = 10;
 
-/** Blur "profondeur de champ" : un seul jeu de taps, partagé couleur + emissive. */
+/** Flou gaussien en disque (16 taps, spirale de Vogel) : un vrai défocus d'objectif. */
 const BLUR_CHUNK = /* glsl */ `
   #ifdef USE_MAP
     vec4 sampledDiffuseColor = texture2D( map, vMapUv );
     if ( uBlur > 0.00005 ) {
-      vec2 o = vec2( uBlur, 0.0 );
-      vec2 oy = vec2( 0.0, uBlur );
-      sampledDiffuseColor = (
-        sampledDiffuseColor * 2.0 +
-        texture2D( map, vMapUv + o ) +
-        texture2D( map, vMapUv - o ) +
-        texture2D( map, vMapUv + oy ) +
-        texture2D( map, vMapUv - oy )
-      ) / 6.0;
+      vec4 acc = sampledDiffuseColor * 0.149465;
+      acc += texture2D( map, vMapUv + vec2( +0.176777, +0.000000 ) * uBlur ) * 0.137802;
+      acc += texture2D( map, vMapUv + vec2( -0.225772, +0.206826 ) * uBlur ) * 0.117134;
+      acc += texture2D( map, vMapUv + vec2( +0.034558, -0.393771 ) * uBlur ) * 0.099565;
+      acc += texture2D( map, vMapUv + vec2( +0.284571, +0.371173 ) * uBlur ) * 0.084632;
+      acc += texture2D( map, vMapUv + vec2( -0.522223, -0.092374 ) * uBlur ) * 0.071939;
+      acc += texture2D( map, vMapUv + vec2( +0.494695, -0.314685 ) * uBlur ) * 0.061149;
+      acc += texture2D( map, vMapUv + vec2( -0.165466, +0.615525 ) * uBlur ) * 0.051978;
+      acc += texture2D( map, vMapUv + vec2( -0.315561, -0.607594 ) * uBlur ) * 0.044182;
+      acc += texture2D( map, vMapUv + vec2( +0.684642, +0.250030 ) * uBlur ) * 0.037555;
+      acc += texture2D( map, vMapUv + vec2( -0.712256, +0.294009 ) * uBlur ) * 0.031923;
+      acc += texture2D( map, vMapUv + vec2( +0.343355, -0.733729 ) * uBlur ) * 0.027135;
+      acc += texture2D( map, vMapUv + vec2( +0.253730, +0.808932 ) * uBlur ) * 0.023065;
+      acc += texture2D( map, vMapUv + vec2( -0.764746, -0.443186 ) * uBlur ) * 0.019606;
+      acc += texture2D( map, vMapUv + vec2( +0.897134, -0.197232 ) * uBlur ) * 0.016665;
+      acc += texture2D( map, vMapUv + vec2( -0.547507, +0.778772 ) * uBlur ) * 0.014166;
+      acc += texture2D( map, vMapUv + vec2( -0.126487, -0.976090 ) * uBlur ) * 0.012041;
+      sampledDiffuseColor = acc;
     }
+
     // modelé du tirage : lumière venant du haut, bords légèrement dans l'ombre
     float vertical = mix( 1.08, 0.82, 1.0 - vTileUv.y );
     float edge = min( min( vTileUv.x, 1.0 - vTileUv.x ), min( vTileUv.y, 1.0 - vTileUv.y ) );
@@ -98,7 +108,8 @@ export default function Wall({ onReady, onLevel }: Props) {
       return; // pas de WebGL : on garde le hero noir, les sections restent lisibles
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // 16 taps de flou par pixel : on plafonne un peu plus bas sur mobile
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, narrow ? 1.6 : 2));
     renderer.setSize(el.clientWidth, el.clientHeight, false);
     renderer.domElement.style.cssText =
       "position:absolute;inset:0;width:100%;height:100%;display:block";
@@ -452,12 +463,13 @@ export default function Wall({ onReady, onLevel }: Props) {
 
         // ---- profondeur de champ : net au premier plan, flou vers le fond ----
         // mise au point sur la nappe que la caméra aborde : tout ce qui est derrière se défait
-        const defocus = clamp01((d - 12) / 22);
+        const defocus = clamp01((d - 12) / 26);
         tile.blur.value =
-          FORCE_BLUR >= 0 ? FORCE_BLUR : defocus * defocus * 0.055;
+          FORCE_BLUR >= 0 ? FORCE_BLUR : defocus * defocus * 0.075;
 
         // perspective aérienne : les nappes du fond perdent de la lumière
-        const dim = 1 - 0.5 * clamp01((d - 14) / 70);
+        // chute de lumière franche : une nappe à 60 unités est presque éteinte
+        const dim = 1 - 0.68 * clamp01((d - 10) / 52);
         tile.mat.color.setScalar(dim);
         tile.mat.emissiveIntensity = 0.36 * dim;
       }
