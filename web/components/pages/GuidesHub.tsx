@@ -95,7 +95,7 @@ const DECIDER: Entree[] = [
     kind: "Choix",
     title: "Quelle IA choisir, et pour quoi faire",
     text:
-      "GPT, Claude, Gemini, Grok : les usages où chacun gagne, les prix réels, la différence entre une IA et un agent.",
+      "GPT, Claude, Gemini, Grok, Perplexity : les usages où chacun gagne, les prix réels, la différence entre une IA et un agent.",
     more: "Lire le guide",
     cover: "ia",
     alt: "Couverture du guide : quatre cartes GPT, Claude, Gemini et Grok sur fond clair.",

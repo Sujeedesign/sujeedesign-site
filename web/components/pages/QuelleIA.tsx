@@ -12,13 +12,13 @@ import styles from "./IaPage.module.css";
 export const pageMeta = {
   title: "Quelle IA choisir : GPT, Claude, Gemini",
   description:
-    "Quelle IA pour quel usage : comparatif GPT, Claude, Gemini et Grok, prix réels, et la décision en quatre profils, sans classement.",
+    "Quelle IA pour quel usage : comparatif GPT, Claude, Gemini, Grok et Perplexity, prix réels, quatre profils de décision, sans classement.",
 };
 
 export const aeo = {
   question: "Quelle IA choisir, et pour quoi faire ?",
   answer:
-    "Il n'y a pas de meilleure IA dans l'absolu. Pour rédiger et structurer en français, Claude et GPT arrivent en tête. Pour travailler dans Gmail et Docs ou avaler un rapport de 200 pages, Gemini est le plus intégré. Pour le temps réel, Grok s'appuie sur X. Pour des données sensibles, Mistral est la seule option européenne sérieuse. Le vrai critère n'est pas le classement, c'est le couple tâche / coût / données que vous acceptez de confier.",
+    "Il n'y a pas de meilleure IA dans l'absolu. Pour rédiger et structurer en français, Claude et GPT arrivent en tête. Pour travailler dans Gmail et Docs ou avaler un rapport de 200 pages, Gemini est le plus intégré. Pour une réponse sourcée et vérifiable, Perplexity cite chaque page utilisée. Pour le temps réel, Grok s'appuie sur X. Pour des données sensibles, Mistral est la seule option européenne sérieuse. Le vrai critère n'est pas le classement, c'est le couple tâche / coût / données que vous acceptez de confier.",
 };
 
 export const faqItems = [
@@ -26,6 +26,11 @@ export const faqItems = [
     question: "Quel est le meilleur modèle aujourd'hui ?",
     answer:
       "Aucun ne l'est durablement. Les trois fronts se tiennent dans quelques points de benchmark et l'ordre change à chaque sortie, soit tous les deux à trois mois. Ce qui ne change pas : Claude est réputé sur la rédaction longue et le code, GPT sur la polyvalence et les outils, Gemini sur le contexte très long et l'écosystème Google, Grok sur le temps réel. Un test sur vos propres documents vaut mieux que n'importe quel classement.",
+  },
+  {
+    question: "Perplexity, c'est une IA comme les autres ?",
+    answer:
+      "Non, c'est une couche de recherche, pas un modèle maison. Perplexity route vos questions vers GPT-6.2, Claude, Gemini ou Grok, consulte le web et rend une réponse dont chaque affirmation renvoie à ses sources. C'est ce qui le distingue : on vérifie en un clic. Il est donc mauvais juge pour rédiger une page de marque, et très bon pour une veille, un comparatif ou un rapport qu'un client va challenger.",
   },
   {
     question: "Abonnement ou API ?",
@@ -64,8 +69,8 @@ export function QuelleIA() {
               Il n&apos;y a pas de meilleure IA, il y a de meilleurs couples tâche / outil. Cette
               page donne la décision : quel assistant pour quel usage, à quel prix, avec quelles
               données. Les cinq pages de la série expliquent ensuite la mécanique, les agents, les
-              usages en entreprise, la prise en main et le vocabulaire. Prix relevés le 9 décembre
-              2026 sur les pages tarifaires officielles.
+              usages en entreprise, la prise en main et le vocabulaire. Prix relevés les 9 et 11
+              décembre 2026 sur les pages tarifaires officielles.
             </p>
           </div>
         </div>
@@ -89,6 +94,7 @@ export function QuelleIA() {
             <nav className="toc" aria-label="Sommaire de la page">
               <a href="#trois-questions">Trois questions</a>
               <a href="#comparatif">Le comparatif</a>
+              <a href="#perplexity">Perplexity</a>
               <a href="#prix">Ce que ça coûte</a>
               <a href="#pieges">Trois pièges</a>
               <a href="#test">Le test d&apos;une heure</a>
@@ -150,6 +156,11 @@ export function QuelleIA() {
                       <td>Recherche web native ; Grok reste le plus rapide sur X</td>
                     </tr>
                     <tr>
+                      <th scope="row">Recherche sourcée, veille, rapport à justifier</th>
+                      <td data-label="Modèle">Perplexity</td>
+                      <td>Chaque phrase renvoie à sa source : la vérification prend un clic</td>
+                    </tr>
+                    <tr>
                       <th scope="row">Travail dans Gmail, Docs, Sheets</th>
                       <td data-label="Modèle">Gemini</td>
                       <td>Le seul à vivre dans les outils Google au quotidien</td>
@@ -173,6 +184,35 @@ export function QuelleIA() {
                 </table>
               </div>
 
+              <h2 id="perplexity">Perplexity : un moteur, pas un modèle</h2>
+              <p>
+                Perplexity est le cinquième nom qui revient dès qu&apos;on compare les assistants, et
+                c&apos;est le seul qui ne soit pas un modèle. C&apos;est une couche de recherche : il
+                envoie votre question à un modèle externe (GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4
+                Neon, Grok 4.7 selon le mode choisi), consulte le web, puis rédige une réponse dont
+                chaque affirmation porte un lien vers la page utilisée.
+              </p>
+              <p>
+                Conséquence pratique : <strong>on peut vérifier</strong>. Sur une veille
+                concurrentielle, un comparatif de prix ou un mémoire, c&apos;est la différence entre
+                une réponse qu&apos;il faut recouper à la main et une réponse qu&apos;on contrôle en
+                trois clics. C&apos;est aussi sa limite : Perplexity répond vite et bien à « que dit
+                le web », pas à « écris dans ma voix ». Pour une page de marque, un texte long ou un
+                ton maison, Claude ou GPT restent devant.
+              </p>
+              <p>
+                Trois usages où il gagne sa place dans une TPE : la veille sectorielle (ses rapports
+                citent leurs sources), le renseignement avant un rendez-vous client, et la
+                vérification d&apos;un chiffre ou d&apos;une date avant publication. Le navigateur
+                Comet, inclus dans l&apos;abonnement, ajoute l&apos;assistant à la navigation
+                elle-même, avec la mémoire des projets ouverts.
+              </p>
+              <p>
+                À l&apos;inverse, ne lui demandez pas de trancher une question sans source publique, ni
+                de produire un document de vingt pages cohérent : il répond à ce qui existe en ligne,
+                avec les défauts de ce qui existe en ligne.
+              </p>
+
               <h2 id="prix">Ce que ça coûte</h2>
               <p>
                 Deux façons de payer, deux usages. L&apos;abonnement donne un accès dans une
@@ -182,7 +222,7 @@ export function QuelleIA() {
               <div className="tableWrap">
                 <table>
                   <caption>
-                    Abonnements grand public, prix d&apos;appel relevés le 9 décembre 2026, hors
+                    Abonnements grand public, prix d&apos;appel relevés les 9 et 11 décembre 2026, hors
                     promotions et hors taxes selon les pays.
                   </caption>
                   <thead>
@@ -217,6 +257,12 @@ export function QuelleIA() {
                       <td data-label="Gratuit">Oui</td>
                       <td data-label="Payant">Inclus dans X Premium+ à 30 $</td>
                       <td>Offres entreprise xAI</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Perplexity</th>
+                      <td data-label="Gratuit">Oui, avec recherches illimitées en mode Best</td>
+                      <td data-label="Payant">Pro à 20 $ par mois, 22 € TTC en France ; 10 $ en tarif étudiant</td>
+                      <td>Max à 200 $, Enterprise sur devis</td>
                     </tr>
                     <tr>
                       <th scope="row">Mistral (Le Chat)</th>
@@ -421,6 +467,11 @@ export function QuelleIA() {
                       <th scope="row">Production de contenus longs</th>
                       <td>Claude Pro</td>
                       <td>Une charte de ton fournie en prompt système, un fil par projet</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Veille, recherche, rapports à sourcer</th>
+                      <td>Perplexity Pro, en complément de l&apos;assistant principal</td>
+                      <td>Des collections par sujet, et les sources exportées avec le rapport</td>
                     </tr>
                     <tr>
                       <th scope="row">Données sensibles, secteur réglementé</th>
