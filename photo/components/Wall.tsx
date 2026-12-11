@@ -7,7 +7,7 @@ const COUNT = 24;
 const URLS = Array.from({ length: COUNT }, (_, i) => `/photos/w${i + 1}.jpg`);
 const FOV = 54;
 const LAYERS = 5;
-const STEP = 22; // écart entre deux nappes : c'est lui qui donne l'espace
+const STEP = 17; // écart moyen entre deux nappes (chaque tirage est ensuite décalé)
 const START_D = 12; // recul initial : la première nappe remplit l'écran
 const END_D = 10;
 
@@ -65,6 +65,7 @@ function rnd(i: number, s = 1): number {
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 type Tile = {
+  pivot: THREE.Group;
   mesh: THREE.Mesh;
   mat: THREE.MeshLambertMaterial;
   z: number;
@@ -91,6 +92,9 @@ export default function Wall({ onReady, onLevel }: Props) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const narrow = el.clientWidth / el.clientHeight < 0.9;
     const lowPower = narrow || (window.devicePixelRatio || 1) > 2.5;
+    const FORCE_OPEN = parseFloat(
+      new URLSearchParams(window.location.search).get("open") || "",
+    );
     const FORCE_BLUR = window.location.search.includes("noblur")
       ? 0
       : window.location.search.includes("blurtest")
@@ -266,7 +270,7 @@ export default function Wall({ onReady, onLevel }: Props) {
       if (nextCols === cols) return;
 
       tiles.forEach((t) => {
-        group.remove(t.mesh);
+        group.remove(t.pivot);
         t.mesh.geometry.dispose();
         t.mat.dispose();
       });
@@ -300,11 +304,37 @@ export default function Wall({ onReady, onLevel }: Props) {
             const coin = (r === 0 || r === rows - 1) && (c === 0 || c === cols - 1);
             if (!dense && coin && rnd(key, 2) < 0.55) continue;
 
-            const geo = new THREE.PlaneGeometry(tileW, tileH);
+            // décalage d'une demi-cellule d'une nappe à l'autre : les écarts de la nappe
+            // de devant ne s'alignent plus sur ceux de la nappe de derrière, donc on la voit
+            const shiftX = l % 2 === 0 ? 0 : 0.5;
+            const shiftY = l % 3 === 0 ? 0 : 0.34;
+            // chaque tirage a sa propre profondeur : plus de « mur » plan.
+            // la première nappe ne part que vers l'arrière, sinon des tirages
+            // seraient déjà en train de s'ouvrir au premier écran
+            const jitter =
+              l === 0
+                ? -rnd(key, 8) * STEP * 0.85
+                : (rnd(key, 8) - 0.5) * STEP * 0.9;
+            const z = layerZ + jitter + ((rows - 1) / 2 - r) * cellH * 0.35;
+
+            // physique : un tirage deux fois plus loin doit être deux fois plus grand
+            // pour occuper la même surface à l'écran. C'est ce qui garde l'écran couvert
+            // tout en laissant chaque image à sa vraie distance.
+            // la compensation de distance est partielle (exposant 0.55) : physiquement
+            // juste, mais une compensation pleine fait des tuiles lointaines de 6x la
+            // taille écran et multiplie l'overdraw par 20
+            const f = Math.min(
+              2.6,
+              Math.max(0.7, Math.pow((START_D - z) / START_D, 0.55)),
+            );
+
+            const w2 = tileW * f;
+            const h2 = tileH * f;
+            const geo = new THREE.PlaneGeometry(w2, h2);
 
             // recadrage "cover" de l'image dans la tuile, cuit dans les UV
             const imgAspect = 900 / 1125;
-            const tileAspect = tileW / tileH;
+            const tileAspect = w2 / h2;
             const rx = tileAspect > imgAspect ? 1 : tileAspect / imgAspect;
             const ry = tileAspect > imgAspect ? imgAspect / tileAspect : 1;
             const ox = (1 - rx) / 2 + (rnd(key, 1) - 0.5) * (1 - rx) * 0.55;
@@ -319,43 +349,44 @@ export default function Wall({ onReady, onLevel }: Props) {
             const mesh = new THREE.Mesh(geo, mat);
             mesh.userData.slot = Math.floor(rnd(key, 9) * COUNT);
 
-            // décalage d'une demi-cellule d'une nappe à l'autre : les écarts de la nappe
-            // de devant ne s'alignent plus sur ceux de la nappe de derrière, donc on la voit
-            const shiftX = l % 2 === 0 ? 0 : 0.5;
-            const shiftY = l % 3 === 0 ? 0 : 0.34;
             const x =
-              (c - (cols - 1) / 2 + shiftX) * cellW +
-              (rnd(key, 4) - 0.5) * cellW * 0.14;
+              ((c - (cols - 1) / 2 + shiftX) * cellW +
+                (rnd(key, 4) - 0.5) * cellW * 0.14) * f;
             const y =
-              ((rows - 1) / 2 - r + shiftY) * cellH +
-              (rnd(key, 6) - 0.5) * cellH * 0.14;
-            const z = layerZ + (rnd(key, 8) - 0.5) * 2.8;
+              (((rows - 1) / 2 - r + shiftY) * cellH +
+                (rnd(key, 6) - 0.5) * cellH * 0.14) * f;
 
             const baseRotY = (rnd(key, 10) - 0.5) * 0.06;
             const baseRotZ = (rnd(key, 12) - 0.5) * 0.025;
 
-            mesh.position.set(x, y, z);
+            // charnière sur le bord intérieur : le tirage s'ouvre comme une porte
+            const side = x >= 0 ? 1 : -1;
+            const pivot = new THREE.Group();
+            pivot.position.set(x - (side * w2) / 2, y, z);
+            mesh.position.set((side * w2) / 2, 0, 0);
             mesh.rotation.y = baseRotY;
             mesh.rotation.x = (rnd(key, 11) - 0.5) * 0.04;
             mesh.rotation.z = baseRotZ;
+            pivot.add(mesh);
 
             const sha = new THREE.Mesh(shadowGeo, shadowMat);
             if (window.location.search.includes("noshadow2")) sha.visible = false;
-            sha.scale.set(tileW * 1.14, tileH * 1.14, 1);
-            sha.position.set(tileW * 0.11, -tileH * 0.1, -0.45);
+            sha.scale.set(w2 * 1.14, h2 * 1.14, 1);
+            sha.position.set(w2 * 0.11, -h2 * 0.1, -0.45);
             sha.renderOrder = -1;
             mesh.add(sha);
 
-            group.add(mesh);
+            group.add(pivot);
             tiles.push({
+              pivot,
               mesh,
               mat,
               z,
-              baseX: x,
+              baseX: x - (side * w2) / 2,
               baseY: y,
               baseRotY,
               baseRotZ,
-              side: x >= 0 ? 1 : -1,
+              side,
               blur,
             });
           }
@@ -438,6 +469,7 @@ export default function Wall({ onReady, onLevel }: Props) {
         side.position.set(34, 4, camZ + 2);
       }
 
+      let openMax = 0;
       for (let i = 0; i < tiles.length; i++) {
         const tile = tiles[i];
         const d = camZ - tile.z; // distance devant la caméra
@@ -445,20 +477,20 @@ export default function Wall({ onReady, onLevel }: Props) {
         // ---- ouverture : la tuile pivote pour laisser passer la caméra ----
         // la nappe commence à s'ouvrir de loin : on voit les tirages pivoter
         // sur le côté bien avant que l'objectif ne les touche
-        const open = clamp01((10.5 - d) / 7.5); // 0 loin, 1 quand la caméra arrive
-        const ease = open * open * (3 - 2 * open);
-        tile.mesh.rotation.y = tile.baseRotY + ease * 1.35 * tile.side;
-        tile.mesh.rotation.z = tile.baseRotZ + ease * 0.2 * tile.side;
-        tile.mesh.position.x = tile.baseX + ease * 2.6 * tile.side;
-        tile.mesh.position.y = tile.baseY + ease * 0.12 * (rnd(i, 3) - 0.5);
-        tile.mesh.position.z = tile.z + ease * 1.4;
+        const open = clamp01((12.5 - d) / 10); // 0 loin, 1 quand la caméra arrive
+        const ease = Number.isFinite(FORCE_OPEN)
+          ? FORCE_OPEN
+          : open * open * (3 - 2 * open);
+        // vraie charnière : le tirage pivote autour de son bord intérieur et
+        // s'efface parce qu'il devient de profil, pas parce qu'on baisse son opacité
+        tile.pivot.rotation.y = -ease * 1.58 * tile.side;
+        if (ease > openMax) openMax = ease;
+        tile.pivot.position.x = tile.baseX + ease * 0.5 * tile.side;
+        tile.pivot.position.z = tile.z + ease * 1.1;
 
-        // ---- fondu : jamais devant l'objectif ----
-        const near = clamp01((d - 0.8) / 3.2);
-        const far = clamp01((STEP * 3 - d) / (STEP * 1.1));
+        // pas de fondu à l'approche : le tirage reste pleinement opaque
         const intro = reduce ? 1 : clamp01((t - 0.1) / 0.9);
-        const o = Math.min(near, far, 1 - ease * 0.92) * intro;
-        tile.mat.opacity = tile.mat.map ? o : 0;
+        tile.mat.opacity = tile.mat.map ? intro : 0;
         tile.mesh.visible = tile.mat.opacity > 0.004;
 
         // ---- profondeur de champ : net au premier plan, flou vers le fond ----
@@ -469,7 +501,7 @@ export default function Wall({ onReady, onLevel }: Props) {
 
         // perspective aérienne : les nappes du fond perdent de la lumière
         // chute de lumière franche : une nappe à 60 unités est presque éteinte
-        const dim = 1 - 0.68 * clamp01((d - 10) / 52);
+        const dim = 1 - 0.6 * clamp01((d - 12) / 60);
         tile.mat.color.setScalar(dim);
         tile.mat.emissiveIntensity = 0.36 * dim;
       }
@@ -498,6 +530,7 @@ export default function Wall({ onReady, onLevel }: Props) {
           level,
           vis: tiles.filter((x) => x.mesh.visible).length,
           blurMax: +Math.max(...tiles.map((x) => x.blur.value)).toFixed(4),
+          openMax: +openMax.toFixed(2),
           w: renderer.domElement.width,
           h: renderer.domElement.height,
         };
