@@ -11,6 +11,39 @@ const STEP = 22; // écart entre deux nappes : c'est lui qui donne l'espace
 const START_D = 12; // recul initial : la première nappe remplit l'écran
 const END_D = 10;
 
+/** Blur "profondeur de champ" : un seul jeu de taps, partagé couleur + emissive. */
+const BLUR_CHUNK = /* glsl */ `
+  #ifdef USE_MAP
+    vec4 sampledDiffuseColor = texture2D( map, vMapUv );
+    if ( uBlur > 0.00005 ) {
+      vec2 o = vec2( uBlur, 0.0 );
+      vec2 oy = vec2( 0.0, uBlur );
+      sampledDiffuseColor = (
+        sampledDiffuseColor * 2.0 +
+        texture2D( map, vMapUv + o ) +
+        texture2D( map, vMapUv - o ) +
+        texture2D( map, vMapUv + oy ) +
+        texture2D( map, vMapUv - oy )
+      ) / 6.0;
+    }
+    // modelé du tirage : lumière venant du haut, bords légèrement dans l'ombre
+    float vertical = mix( 1.08, 0.82, 1.0 - vTileUv.y );
+    float edge = min( min( vTileUv.x, 1.0 - vTileUv.x ), min( vTileUv.y, 1.0 - vTileUv.y ) );
+    float rim = mix( 0.78, 1.0, smoothstep( 0.0, 0.055, edge ) );
+    float shade = vertical * rim;
+
+    gTileColor = vec4( sampledDiffuseColor.rgb * shade, 1.0 );
+    diffuseColor *= vec4( sampledDiffuseColor.rgb * shade, sampledDiffuseColor.a );
+  #endif
+`;
+
+/** Même flou pour la couche "emissive" : on réutilise l'échantillon déjà calculé. */
+const BLUR_EMISSIVE = /* glsl */ `
+  #ifdef USE_EMISSIVEMAP
+    totalEmissiveRadiance *= gTileColor.rgb;
+  #endif
+`;
+
 type Props = { onReady?: () => void; onLevel?: (n: number) => void };
 
 /** Bruit déterministe : la paroi ne doit pas changer d'aspect à chaque remontage. */
@@ -20,6 +53,18 @@ function rnd(i: number, s = 1): number {
 }
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+type Tile = {
+  mesh: THREE.Mesh;
+  mat: THREE.MeshLambertMaterial;
+  z: number;
+  baseX: number;
+  baseY: number;
+  baseRotY: number;
+  baseRotZ: number;
+  side: number;
+  blur: { value: number };
+};
 
 export default function Wall({ onReady, onLevel }: Props) {
   const host = useRef<HTMLDivElement | null>(null);
@@ -34,6 +79,13 @@ export default function Wall({ onReady, onLevel }: Props) {
 
     const DEBUG = window.location.search.includes("debug");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const narrow = el.clientWidth / el.clientHeight < 0.9;
+    const lowPower = narrow || (window.devicePixelRatio || 1) > 2.5;
+    const FORCE_BLUR = window.location.search.includes("noblur")
+      ? 0
+      : window.location.search.includes("blurtest")
+        ? 0.05
+        : -1;
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -55,7 +107,7 @@ export default function Wall({ onReady, onLevel }: Props) {
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x08080a);
     // brume mesurée depuis la caméra : c'est elle qui installe la profondeur
-    scene.fog = new THREE.Fog(0x08080a, 26, 190);
+    scene.fog = new THREE.Fog(0x08080a, 34, 240);
 
     const camera = new THREE.PerspectiveCamera(
       FOV,
@@ -66,8 +118,55 @@ export default function Wall({ onReady, onLevel }: Props) {
     camera.position.set(0, 0, START_D);
     camera.lookAt(0, 0, 0);
 
+    /* ---------- éclairage ---------- */
+    const ambient = new THREE.AmbientLight(0xffffff, lowPower ? 0.42 : 0.4);
+    scene.add(ambient);
+
+    // lumière principale : presque dans l'axe de la caméra, décalée vers le haut,
+    // pour que chaque nappe projette son ombre sur celle qui est derrière
+    const key = new THREE.DirectionalLight(0xfff6ea, lowPower ? 0.9 : 1.38);
+    key.position.set(5, 10, 18);
+    scene.add(key);
+    scene.add(key.target);
+
+    // lumière latérale douce : elle donne le dégradé clair/foncé d'un bord à l'autre
+    const side = new THREE.DirectionalLight(0xffffff, 0.9);
+    side.position.set(30, 4, START_D);
+    scene.add(side);
+
+    // un léger contre-jour pour détacher les bords des photos du noir
+    const rim = new THREE.DirectionalLight(0x9fb4d8, 0.45);
+    rim.position.set(-18, -8, START_D);
+    scene.add(rim);
+
     const group = new THREE.Group();
     scene.add(group);
+
+    // ombre portée façon studio : une tache douce derrière chaque tirage.
+    // Un vrai shadow map sur 113 plans coûtait des frames pour un gain invisible.
+    const shadowTex = (() => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 128;
+      const g = c.getContext("2d")!;
+      const grd = g.createRadialGradient(64, 64, 6, 64, 64, 62);
+      grd.addColorStop(0, "rgba(0,0,0,0.85)");
+      grd.addColorStop(0.55, "rgba(0,0,0,0.45)");
+      grd.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = grd;
+      g.fillRect(0, 0, 128, 128);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    })();
+    const shadowGeo = new THREE.PlaneGeometry(1, 1);
+    const shadowMat = new THREE.MeshBasicMaterial({
+      map: shadowTex,
+      transparent: true,
+      opacity: 0.78,
+      depthWrite: false,
+      color: 0x000000,
+      toneMapped: false,
+    });
 
     /* ---------- textures ---------- */
     const loader = new THREE.TextureLoader();
@@ -75,7 +174,6 @@ export default function Wall({ onReady, onLevel }: Props) {
     let disposed = false;
     let arrived = 0;
 
-    type Tile = { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; z: number };
     let tiles: Tile[] = [];
     let built = false;
 
@@ -88,6 +186,7 @@ export default function Wall({ onReady, onLevel }: Props) {
         if (!src) return;
         src.colorSpace = THREE.SRGBColorSpace;
         t.mat.map = src;
+        t.mat.emissiveMap = src;
         t.mat.needsUpdate = true;
       });
     };
@@ -113,6 +212,36 @@ export default function Wall({ onReady, onLevel }: Props) {
       );
     });
 
+    /** Matériau éclairé + flou de profondeur de champ par tuile. */
+    const makeMaterial = (): { mat: THREE.MeshLambertMaterial; blur: { value: number } } => {
+      const blur = { value: 0 };
+      const mat = new THREE.MeshLambertMaterial({
+        map: null,
+        emissive: 0xffffff,
+        emissiveIntensity: 0.36,
+        transparent: true,
+        opacity: 0,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      mat.shadowSide = THREE.DoubleSide;
+      mat.onBeforeCompile = (shader) => {
+        shader.uniforms.uBlur = blur;
+        shader.vertexShader = shader.vertexShader
+          .replace("#include <common>", "#include <common>\nvarying vec2 vTileUv;")
+          .replace("#include <begin_vertex>", "#include <begin_vertex>\nvTileUv = uv;");
+        shader.fragmentShader = shader.fragmentShader
+          .replace(
+            "#include <common>",
+            "#include <common>\nuniform float uBlur;\nvec4 gTileColor = vec4( 0.0 );\nvarying vec2 vTileUv;",
+          )
+          .replace("#include <map_fragment>", BLUR_CHUNK)
+          .replace("#include <emissivemap_fragment>", BLUR_EMISSIVE);
+      };
+      mat.customProgramCacheKey = () => "tile-blur";
+      return { mat, blur };
+    };
+
     /* ---------- nappes ---------- */
     let cols = 0;
     let rows = 0;
@@ -121,8 +250,8 @@ export default function Wall({ onReady, onLevel }: Props) {
       const w = el.clientWidth || window.innerWidth;
       const h = el.clientHeight || window.innerHeight;
       const aspect = w / h;
-      const narrow = aspect < 0.9;
-      const nextCols = narrow ? 4 : 6;
+      const isNarrow = aspect < 0.9;
+      const nextCols = isNarrow ? 4 : 6;
       if (nextCols === cols) return;
 
       tiles.forEach((t) => {
@@ -132,13 +261,14 @@ export default function Wall({ onReady, onLevel }: Props) {
       });
       tiles = [];
       cols = nextCols;
-      rows = narrow ? 5 : 4;
+      rows = isNarrow ? 5 : 4;
 
       // une nappe doit couvrir l'écran au moment où la caméra l'aborde :
       // la distance de référence est celle du départ (le cadrage initial)
       const refD = START_D / 1.15;
       const vh = 2 * refD * Math.tan((FOV / 2) * (Math.PI / 180));
       const vw = vh * aspect;
+
       for (let l = 0; l < LAYERS; l++) {
         const layerZ = -l * STEP;
         // une nappe lointaine est physiquement plus large : elle reste visible
@@ -146,7 +276,7 @@ export default function Wall({ onReady, onLevel }: Props) {
         const cov = 1.15 * (1 + 0.5 * l);
         const cellW = (vw * cov) / cols;
         const cellH = (vh * cov) / rows;
-        // 0.9 : les tuiles ne se touchent plus, l'écart laisse voir la nappe du fond
+        // 0.86 : les tuiles ne se touchent plus, l'écart laisse voir la nappe du fond
         const tileW = cellW * 0.86;
         const tileH = cellH * 0.86;
         const dense = l === 0 || l === LAYERS - 1; // départ plein, fond bouché
@@ -156,8 +286,7 @@ export default function Wall({ onReady, onLevel }: Props) {
             const cell = r * cols + c;
             const key = l * 100 + cell;
             // des trous seulement dans les coins : on voit les nappes suivantes
-            const coin =
-              (r === 0 || r === rows - 1) && (c === 0 || c === cols - 1);
+            const coin = (r === 0 || r === rows - 1) && (c === 0 || c === cols - 1);
             if (!dense && coin && rnd(key, 2) < 0.55) continue;
 
             const geo = new THREE.PlaneGeometry(tileW, tileH);
@@ -175,27 +304,49 @@ export default function Wall({ onReady, onLevel }: Props) {
             }
             uv.needsUpdate = true;
 
-            const mat = new THREE.MeshBasicMaterial({
-              map: null,
-              transparent: true,
-              opacity: 0,
-              side: THREE.DoubleSide,
-              depthWrite: false,
-            });
+            const { mat, blur } = makeMaterial();
             const mesh = new THREE.Mesh(geo, mat);
             mesh.userData.slot = Math.floor(rnd(key, 9) * COUNT);
 
-            const x = (c - (cols - 1) / 2) * cellW + (rnd(key, 4) - 0.5) * cellW * 0.1;
-            const y = ((rows - 1) / 2 - r) * cellH + (rnd(key, 6) - 0.5) * cellH * 0.1;
+            // décalage d'une demi-cellule d'une nappe à l'autre : les écarts de la nappe
+            // de devant ne s'alignent plus sur ceux de la nappe de derrière, donc on la voit
+            const shiftX = l % 2 === 0 ? 0 : 0.5;
+            const shiftY = l % 3 === 0 ? 0 : 0.34;
+            const x =
+              (c - (cols - 1) / 2 + shiftX) * cellW +
+              (rnd(key, 4) - 0.5) * cellW * 0.14;
+            const y =
+              ((rows - 1) / 2 - r + shiftY) * cellH +
+              (rnd(key, 6) - 0.5) * cellH * 0.14;
             const z = layerZ + (rnd(key, 8) - 0.5) * 2.8;
 
+            const baseRotY = (rnd(key, 10) - 0.5) * 0.06;
+            const baseRotZ = (rnd(key, 12) - 0.5) * 0.025;
+
             mesh.position.set(x, y, z);
-            mesh.rotation.y = (rnd(key, 10) - 0.5) * 0.06;
+            mesh.rotation.y = baseRotY;
             mesh.rotation.x = (rnd(key, 11) - 0.5) * 0.04;
-            mesh.rotation.z = (rnd(key, 12) - 0.5) * 0.025;
+            mesh.rotation.z = baseRotZ;
+
+            const sha = new THREE.Mesh(shadowGeo, shadowMat);
+            if (window.location.search.includes("noshadow2")) sha.visible = false;
+            sha.scale.set(tileW * 1.14, tileH * 1.14, 1);
+            sha.position.set(tileW * 0.11, -tileH * 0.1, -0.45);
+            sha.renderOrder = -1;
+            mesh.add(sha);
 
             group.add(mesh);
-            tiles.push({ mesh, mat, z });
+            tiles.push({
+              mesh,
+              mat,
+              z,
+              baseX: x,
+              baseY: y,
+              baseRotY,
+              baseRotZ,
+              side: x >= 0 ? 1 : -1,
+              blur,
+            });
           }
         }
       }
@@ -268,15 +419,47 @@ export default function Wall({ onReady, onLevel }: Props) {
       camera.lookAt(mx * 0.7 + sway * 0.5, -my * 0.5 + bob * 0.5, camZ - 12);
       group.rotation.z = (reduce ? 0 : Math.sin(t * 0.13) * 0.006) + mx * 0.012;
 
+      // la lumière suit l'avance pour garder des ombres nettes
+      if (!lowPower) {
+        key.position.set(camZ + 5, 10, camZ + 18);
+        key.target.position.set(0, -1, camZ - 30);
+        key.target.updateMatrixWorld();
+        side.position.set(34, 4, camZ + 2);
+      }
+
       for (let i = 0; i < tiles.length; i++) {
         const tile = tiles[i];
         const d = camZ - tile.z; // distance devant la caméra
-        const near = clamp01((d - 0.7) / 2.6); // on traverse sans rester bloqué dessus
-        const far = clamp01((STEP * 3 - d) / (STEP * 1.1)); // les nappes du fond restent visibles
+
+        // ---- ouverture : la tuile pivote pour laisser passer la caméra ----
+        // la nappe commence à s'ouvrir de loin : on voit les tirages pivoter
+        // sur le côté bien avant que l'objectif ne les touche
+        const open = clamp01((10.5 - d) / 7.5); // 0 loin, 1 quand la caméra arrive
+        const ease = open * open * (3 - 2 * open);
+        tile.mesh.rotation.y = tile.baseRotY + ease * 1.35 * tile.side;
+        tile.mesh.rotation.z = tile.baseRotZ + ease * 0.2 * tile.side;
+        tile.mesh.position.x = tile.baseX + ease * 2.6 * tile.side;
+        tile.mesh.position.y = tile.baseY + ease * 0.12 * (rnd(i, 3) - 0.5);
+        tile.mesh.position.z = tile.z + ease * 1.4;
+
+        // ---- fondu : jamais devant l'objectif ----
+        const near = clamp01((d - 0.8) / 3.2);
+        const far = clamp01((STEP * 3 - d) / (STEP * 1.1));
         const intro = reduce ? 1 : clamp01((t - 0.1) / 0.9);
-        const o = Math.min(near, far) * intro;
+        const o = Math.min(near, far, 1 - ease * 0.92) * intro;
         tile.mat.opacity = tile.mat.map ? o : 0;
         tile.mesh.visible = tile.mat.opacity > 0.004;
+
+        // ---- profondeur de champ : net au premier plan, flou vers le fond ----
+        // mise au point sur la nappe que la caméra aborde : tout ce qui est derrière se défait
+        const defocus = clamp01((d - 12) / 22);
+        tile.blur.value =
+          FORCE_BLUR >= 0 ? FORCE_BLUR : defocus * defocus * 0.055;
+
+        // perspective aérienne : les nappes du fond perdent de la lumière
+        const dim = 1 - 0.5 * clamp01((d - 14) / 70);
+        tile.mat.color.setScalar(dim);
+        tile.mat.emissiveIntensity = 0.36 * dim;
       }
 
       renderer.render(scene, camera);
@@ -302,6 +485,7 @@ export default function Wall({ onReady, onLevel }: Props) {
           camZ: +camZ.toFixed(2),
           level,
           vis: tiles.filter((x) => x.mesh.visible).length,
+          blurMax: +Math.max(...tiles.map((x) => x.blur.value)).toFixed(4),
           w: renderer.domElement.width,
           h: renderer.domElement.height,
         };
