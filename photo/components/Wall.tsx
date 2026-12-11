@@ -7,7 +7,7 @@ const COUNT = 24;
 const URLS = Array.from({ length: COUNT }, (_, i) => `/photos/w${i + 1}.jpg`);
 const FOV = 54;
 const LAYERS = 5;
-const STEP = 13;
+const STEP = 22; // écart entre deux nappes : c'est lui qui donne l'espace
 const START_D = 12; // recul initial : la première nappe remplit l'écran
 const END_D = 10;
 
@@ -55,13 +55,13 @@ export default function Wall({ onReady, onLevel }: Props) {
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x08080a);
     // brume mesurée depuis la caméra : c'est elle qui installe la profondeur
-    scene.fog = new THREE.Fog(0x08080a, 22, 112);
+    scene.fog = new THREE.Fog(0x08080a, 26, 190);
 
     const camera = new THREE.PerspectiveCamera(
       FOV,
       el.clientWidth / el.clientHeight,
       0.1,
-      240,
+      420,
     );
     camera.position.set(0, 0, START_D);
     camera.lookAt(0, 0, 0);
@@ -122,7 +122,7 @@ export default function Wall({ onReady, onLevel }: Props) {
       const h = el.clientHeight || window.innerHeight;
       const aspect = w / h;
       const narrow = aspect < 0.9;
-      const nextCols = narrow ? 3 : 4;
+      const nextCols = narrow ? 4 : 6;
       if (nextCols === cols) return;
 
       tiles.forEach((t) => {
@@ -132,20 +132,23 @@ export default function Wall({ onReady, onLevel }: Props) {
       });
       tiles = [];
       cols = nextCols;
-      rows = narrow ? 4 : 3;
+      rows = narrow ? 5 : 4;
 
       // une nappe doit couvrir l'écran au moment où la caméra l'aborde :
       // la distance de référence est celle du départ (le cadrage initial)
-      const refD = START_D / 1.24;
+      const refD = START_D / 1.15;
       const vh = 2 * refD * Math.tan((FOV / 2) * (Math.PI / 180));
       const vw = vh * aspect;
-      const cellW = (vw * 1.24) / cols;
-      const cellH = (vh * 1.24) / rows;
-      const tileW = cellW * 1.07;
-      const tileH = cellH * 1.07;
-
       for (let l = 0; l < LAYERS; l++) {
         const layerZ = -l * STEP;
+        // une nappe lointaine est physiquement plus large : elle reste visible
+        // dans le champ, donc dans les écarts de la nappe de devant
+        const cov = 1.15 * (1 + 0.5 * l);
+        const cellW = (vw * cov) / cols;
+        const cellH = (vh * cov) / rows;
+        // 0.9 : les tuiles ne se touchent plus, l'écart laisse voir la nappe du fond
+        const tileW = cellW * 0.86;
+        const tileH = cellH * 0.86;
         const dense = l === 0 || l === LAYERS - 1; // départ plein, fond bouché
 
         for (let r = 0; r < rows; r++) {
@@ -184,7 +187,7 @@ export default function Wall({ onReady, onLevel }: Props) {
 
             const x = (c - (cols - 1) / 2) * cellW + (rnd(key, 4) - 0.5) * cellW * 0.1;
             const y = ((rows - 1) / 2 - r) * cellH + (rnd(key, 6) - 0.5) * cellH * 0.1;
-            const z = layerZ + (rnd(key, 8) - 0.5) * 1.4;
+            const z = layerZ + (rnd(key, 8) - 0.5) * 2.8;
 
             mesh.position.set(x, y, z);
             mesh.rotation.y = (rnd(key, 10) - 0.5) * 0.06;
@@ -258,15 +261,18 @@ export default function Wall({ onReady, onLevel }: Props) {
       // la caméra avance dans l'espace : c'est tout le principe
       const camZ = START_D + (zEnd - START_D) * smooth(p);
 
-      camera.position.set(mx * 1.3, -my * 0.9, camZ);
-      camera.lookAt(mx * 0.7, -my * 0.5, camZ - 12);
+      // léger balancement latéral pendant l'avance : le parallaxe rend la profondeur évidente
+      const sway = reduce ? 0 : Math.sin(p * Math.PI * 2) * 0.8;
+      const bob = reduce ? 0 : Math.cos(p * Math.PI * 2) * 0.45;
+      camera.position.set(mx * 1.3 + sway, -my * 0.9 + bob, camZ);
+      camera.lookAt(mx * 0.7 + sway * 0.5, -my * 0.5 + bob * 0.5, camZ - 12);
       group.rotation.z = (reduce ? 0 : Math.sin(t * 0.13) * 0.006) + mx * 0.012;
 
       for (let i = 0; i < tiles.length; i++) {
         const tile = tiles[i];
         const d = camZ - tile.z; // distance devant la caméra
-        const near = clamp01((d - 0.7) / 2.1); // on traverse sans rester bloqué dessus
-        const far = clamp01((STEP * 2.5 - d) / (STEP * 0.9)); // la brume avale le fond
+        const near = clamp01((d - 0.7) / 2.6); // on traverse sans rester bloqué dessus
+        const far = clamp01((STEP * 3 - d) / (STEP * 1.1)); // les nappes du fond restent visibles
         const intro = reduce ? 1 : clamp01((t - 0.1) / 0.9);
         const o = Math.min(near, far) * intro;
         tile.mat.opacity = tile.mat.map ? o : 0;
