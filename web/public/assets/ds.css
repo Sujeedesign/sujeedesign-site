@@ -651,14 +651,14 @@ footer.sf{
   font-size: 13.5px;
 }
 
-/* Colonnes de liens : traits verticaux de hauteur égale. Sans eux, quatre
-   listes de longueurs différentes donnaient une ligne de base en dents de
-   scie. Le trait range les colonnes au lieu de les couper court. */
+/* Cinq colonnes de liens après la marque, sans filet : Sujee ne veut pas de
+   séparateur vertical. L'alignement tient par la gouttière et l'alignement
+   en haut des listes. */
 .sf__grid{
   display: grid;
-  grid-template-columns: 1.45fr repeat(4, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 34px);
-  align-items: stretch;
+  grid-template-columns: 1.2fr repeat(5, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 30px);
+  align-items: start;
 }
 
 .sf__brand{ max-width: 30ch; }
@@ -734,13 +734,7 @@ footer.sf .sf__reach a{
 }
 footer.sf .sf__reach a:hover{ color: var(--accent); }
 
-.sf__col{
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-left: 14px;
-  border-left: 1px solid rgba(255, 255, 255, .09);
-}
+.sf__col{ display: flex; flex-direction: column; align-items: flex-start; }
 .sf__lbl{
   width: 100%;
   margin: 0 0 8px;
@@ -883,7 +877,7 @@ footer.sf .sf__social a:hover span,
 footer.sf .sf__social a:focus-visible span{ color: #0A0A09; }
 
 @media (max-width: 1180px){
-  .sf__grid{ grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 24px; }
+  .sf__grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 24px; }
   .sf__brand{ grid-column: 1 / -1; max-width: 46ch; }
 }
 
@@ -904,7 +898,7 @@ footer.sf .sf__social a:focus-visible span{ color: #0A0A09; }
   .sf__social{ display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   footer.sf .sf__base{ flex-direction: column; align-items: flex-start; gap: 10px; }
   .sf__base{ font-size: 10.5px; }
-  .sf__col{ padding-left: 0; border-left: 0; }
+
   /* le bandeau cookies occupe le bas de l'écran : on libère la place */
   body:has(#cookie-banner) footer.sf{ padding-bottom: 226px; }
 }

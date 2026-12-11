@@ -195,10 +195,11 @@ export function ReadRail() {
  * Pied de page.
  *
  * Version unique pour tout le site : mêmes colonnes, mêmes liens partout.
- * Marque + quatre colonnes de liens séparées par des filets verticaux, puis la
- * ligne légale et les réseaux. Le guide VTC n'a plus de bandeau dédié : il
- * reste accessible en lien de service dans la ligne légale. Quatre colonnes
- * égales sous 1180 px, deux sous 1024 px.
+ * Marque + cinq colonnes de liens (Studio, Métiers, Sites, Guides, Outils),
+ * puis la ligne légale et les réseaux. Les landings WordPress, Shopify et sur
+ * mesure ont leur colonne : ce ne sont pas des métiers. Le guide VTC reste
+ * accessible en lien de service dans la ligne légale. Trois colonnes sous
+ * 1180 px, deux sous 1024 px.
  */
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -211,13 +212,14 @@ export function SiteFooter() {
     { href: routes.contact, label: "Contact" },
   ];
 
-  const metiers = [
-    ...serviceSlugs.map((slug) => ({
-      href: serviceHref(slug),
-      label: serviceLabels[slug],
-    })),
-    // Landings de vente : elles n'ont pas de place dans le menu principal,
-    // le pied de page est leur point d'entrée permanent depuis chaque page.
+  const metiers = serviceSlugs.map((slug) => ({
+    href: serviceHref(slug),
+    label: serviceLabels[slug],
+  }));
+
+  // Landings de vente : ce ne sont pas des métiers, elles ont leur propre
+  // colonne. Le pied de page reste leur point d'entrée permanent.
+  const sites = [
     { href: routes.landingWordpress, label: "Site WordPress" },
     { href: routes.landingShopify, label: "Site Shopify" },
     { href: routes.landingSurMesure, label: "Site sur mesure" },
@@ -230,8 +232,8 @@ export function SiteFooter() {
     { href: routes.guidePrixSite, label: "Combien coûte un site" },
     { href: routes.guideAgenceFreelance, label: "Agence ou freelance" },
     { href: routes.guideTendances2027, label: "Tendances web 2027" },
-    { href: routes.guidePrixIdentite, label: "Prix d'une identité visuelle" },
-    { href: routes.guidePrixCharte, label: "Prix d'une charte graphique" },
+    // Les deux guides de prix restent dans /guides : la colonne s'arrête à six
+    // entrées pour ne pas dominer les autres.
   ];
 
   const outils = [
@@ -284,6 +286,15 @@ export function SiteFooter() {
         <nav className="sf__col" aria-label="Métiers">
           <p className="sf__lbl">Métiers</p>
           {metiers.map((l) => (
+            <a key={l.href} href={l.href}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
+
+        <nav className="sf__col" aria-label="Sites">
+          <p className="sf__lbl">Sites</p>
+          {sites.map((l) => (
             <a key={l.href} href={l.href}>
               {l.label}
             </a>
