@@ -1,45 +1,65 @@
 export type Locale = "fr" | "en";
 
-export type Serie = { titre: string; lieu: string };
+export type Categorie = { nom: string; compte: number };
 
-export const series: Record<Locale, Serie[]> = {
+export const categories: Record<Locale, Categorie[]> = {
   fr: [
-    { titre: "Portrait", lieu: "Lisbonne · 35 mm · f/2" },
-    { titre: "Architecture", lieu: "Berlin · 24 mm · f/8" },
-    { titre: "Paysage", lieu: "Bretagne · 50 mm · f/11" },
-    { titre: "Nuit", lieu: "Paris · f/1.8 · 1/60" },
-    { titre: "Matières", lieu: "Studio · 90 mm · f/8" },
-    { titre: "Villes", lieu: "Séoul · 28 mm · f/5.6" },
+    { nom: "Portrait", compte: 14 },
+    { nom: "Paysage", compte: 22 },
+    { nom: "Produit", compte: 18 },
+    { nom: "Nuit", compte: 12 },
+    { nom: "Architecture", compte: 16 },
   ],
   en: [
-    { titre: "Portrait", lieu: "Lisbon · 35 mm · f/2" },
-    { titre: "Architecture", lieu: "Berlin · 24 mm · f/8" },
-    { titre: "Landscape", lieu: "Brittany · 50 mm · f/11" },
-    { titre: "Night", lieu: "Paris · f/1.8 · 1/60" },
-    { titre: "Materials", lieu: "Studio · 90 mm · f/8" },
-    { titre: "Cities", lieu: "Seoul · 28 mm · f/5.6" },
+    { nom: "Portrait", compte: 14 },
+    { nom: "Landscape", compte: 22 },
+    { nom: "Product", compte: 18 },
+    { nom: "Night", compte: 12 },
+    { nom: "Architecture", compte: 16 },
   ],
 };
 
 export const copy = {
   fr: {
-    scroll: "Défiler pour traverser",
-    contact: "Contact",
-    series: "Séries",
+    nav: { series: "Séries", about: "À propos", contact: "Contact" },
+    headline: ["Vingt-quatre images.", "Aucune au même endroit."],
+    rubriques: ["Portrait", "Paysage", "Produit", "Nuit"],
+    scroll: "Défiler pour entrer",
+    indexTitle: "Séries",
+    indexRange: "2024 — 2026",
+    indexNote: "Les séries ouvrent en ligne prochainement.",
+    images: (n: number) => `${n} images`,
+    aboutTitle: "À propos",
+    about:
+      "Depuis 2013, Sujee Design construit des images pour des marques, des lieux et des gens. Portrait, paysage, produit, nuit. Basé à Paris, disponible ailleurs.",
+    contactTitle: "Contact",
     availability: "Commandes ouvertes",
     year: "2027",
     write: "Écrire un mot",
-    langLabel: "FR",
+    email: "contact@sujeedesign.com",
+    place: "Paris 11e",
+    rights: "Tous droits réservés",
     alt: "Photographie de Sujee Design",
   },
   en: {
-    scroll: "Scroll to cross",
-    contact: "Contact",
-    series: "Series",
+    nav: { series: "Series", about: "About", contact: "Contact" },
+    headline: ["Twenty-four images.", "No two in the same place."],
+    rubriques: ["Portrait", "Landscape", "Product", "Night"],
+    scroll: "Scroll to enter",
+    indexTitle: "Series",
+    indexRange: "2024 — 2026",
+    indexNote: "Series open online soon.",
+    images: (n: number) => `${n} images`,
+    aboutTitle: "About",
+    about:
+      "Since 2013, Sujee Design has been building images for brands, places and people. Portrait, landscape, product, night. Based in Paris, available anywhere.",
+    contactTitle: "Contact",
     availability: "Commissions open",
     year: "2027",
     write: "Say hello",
-    langLabel: "EN",
+    email: "contact@sujeedesign.com",
+    place: "Paris 11e",
+    rights: "All rights reserved",
     alt: "Photography by Sujee Design",
   },
 } as const;
