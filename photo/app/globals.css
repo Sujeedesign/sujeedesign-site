@@ -370,9 +370,17 @@ a {
   }
 
   .nav {
-    gap: 14px;
+    gap: 10px;
     font-size: 9px;
     letter-spacing: 0.12em;
+  }
+
+  .nav a {
+    padding: 10px 5px; /* cible tactile confortable */
+  }
+
+  .lang button {
+    padding: 10px 3px;
   }
 
   .nav a:nth-child(2) {
