@@ -7,7 +7,7 @@ const COUNT = 16;
 const URLS = Array.from({ length: COUNT }, (_, i) => `/photos/t${i + 1}.jpg`);
 const FOV = 54;
 const LAYERS = 5;
-const STEP = 44; // écart entre deux nappes : plus d'air sur l'axe Z
+const STEP = 32; // écart entre deux nappes : du volume sans trous noirs
 const START_D = 22; // recul initial : assez loin pour que rien ne soit deja ouvert
 // la caméra s'arrête aussi loin de la dernière nappe qu'elle n'en part :
 // le dernier tableau est cadré comme le premier, pas collé à l'objectif
@@ -306,7 +306,7 @@ export default function Wall({ onReady, onLevel }: Props) {
         // les colonnes extérieures hors du cadre et trouait le fond.
         // la trame déborde du cadre : les colonnes extérieures sont hors champ,
         // donc l'écran est couvert jusqu'aux bords au lieu d'un bloc central
-        const cov = 1.6;
+        const cov = 1.62;
         const cellW = (vw * cov) / cols;
         const cellH = (vh * cov) / rows;
         // la trame n'est pas une grille : chaque tirage a sa taille (0.62 a 1.42
@@ -332,7 +332,7 @@ export default function Wall({ onReady, onLevel }: Props) {
             // seraient déjà en train de s'ouvrir au premier écran
             const jitter =
               l === 0
-                ? -rnd(key, 8) * STEP * 0.45
+                ? -(0.2 + rnd(key, 8) * 0.8) * STEP * 0.45
                 : (rnd(key, 8) - 0.5) * STEP * 0.4;
             const z = layerZ + jitter + ((rows - 1) / 2 - r) * cellH * 0.35;
 
@@ -510,7 +510,7 @@ export default function Wall({ onReady, onLevel }: Props) {
         const dL = Math.max(0.4, camZ - (layerGroups[li].userData.layerZ as number));
         // grossissement léger à l'approche (0.7) : la nappe grandit un peu mais
         // ne remplit jamais l'écran
-        const s = Math.min(3.4, Math.max(0.3, Math.pow(dL / REF_D, 0.7)));
+        const s = Math.min(2.6, Math.max(0.3, Math.pow(dL / REF_D, 0.62)));
         layerGroups[li].scale.setScalar(s);
         ls.push(s);
       }
