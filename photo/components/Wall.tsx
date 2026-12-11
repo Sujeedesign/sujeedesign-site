@@ -7,9 +7,11 @@ const COUNT = 16;
 const URLS = Array.from({ length: COUNT }, (_, i) => `/photos/t${i + 1}.jpg`);
 const FOV = 54;
 const LAYERS = 5;
-const STEP = 34; // écart entre deux nappes : plus d'air sur l'axe Z
+const STEP = 44; // écart entre deux nappes : plus d'air sur l'axe Z
 const START_D = 22; // recul initial : assez loin pour que rien ne soit deja ouvert
-const END_D = 10;
+// la caméra s'arrête aussi loin de la dernière nappe qu'elle n'en part :
+// le dernier tableau est cadré comme le premier, pas collé à l'objectif
+const END_D = 22;
 
 /** Flou gaussien en disque (16 taps, spirale de Vogel) : un vrai défocus d'objectif. */
 const BLUR_CHUNK = /* glsl */ `
@@ -70,6 +72,7 @@ type Tile = {
   mat: THREE.MeshLambertMaterial;
   z: number;
   layerZ: number;
+  h2: number;
   baseX: number;
   baseY: number;
   baseRotY: number;
@@ -287,9 +290,10 @@ export default function Wall({ onReady, onLevel }: Props) {
 
       for (let l = 0; l < LAYERS; l++) {
         const layerZ = -l * STEP;
-        // une nappe lointaine est physiquement plus large : elle reste visible
-        // dans le champ, donc dans les écarts de la nappe de devant
-        const cov = 1.15 * (1 + 0.5 * l);
+        // toutes les nappes partagent le même cadrage : la taille à l'écran ne
+        // dépend que de la distance (f). Un cov qui grandissait avec l envoyait
+        // les colonnes extérieures hors du cadre et trouait le fond.
+        const cov = 1.15;
         const cellW = (vw * cov) / cols;
         const cellH = (vh * cov) / rows;
         // la trame n'est pas une grille : chaque tirage a sa taille (0.62 a 1.42
@@ -331,7 +335,7 @@ export default function Wall({ onReady, onLevel }: Props) {
             );
 
             // taille propre à chaque tirage : la trame respire, rien n'est aligné
-            const scale = 0.55 + rnd(key, 13) * 0.72;
+            const scale = 0.68 + rnd(key, 13) * 0.55;
             const tileW = cellW * scale;
             const tileH = tileW / 1.5; // 3:2 strict, la hauteur découle de la largeur
             const w2 = tileW * f;
@@ -395,6 +399,7 @@ export default function Wall({ onReady, onLevel }: Props) {
               mat,
               z,
               layerZ,
+              h2,
               baseX: x + (side * w2) / 2,
               baseY: y,
               baseRotY,
@@ -443,6 +448,7 @@ export default function Wall({ onReady, onLevel }: Props) {
     let level = -1;
 
     const smooth = (v: number) => v * v * (3 - 2 * v); // ease-in-out doux
+    const TAN_HALF_FOV = Math.tan((FOV / 2) * (Math.PI / 180));
     const zEnd = -(LAYERS - 1) * STEP + END_D;
 
     const loop = () => {
@@ -502,6 +508,20 @@ export default function Wall({ onReady, onLevel }: Props) {
         if (ease > openMax) openMax = ease;
         tile.pivot.position.x = tile.baseX + ease * 1.3 * tile.side;
         tile.pivot.position.z = tile.z + ease * 1.1;
+
+        // ---- garde-fou de taille à l'écran ----
+        // une image ne dépasse jamais 50 % de la hauteur de l'écran (sinon elle
+        // écrase tout quand la caméra arrive) et ne descend jamais sous 16 %
+        // (sinon le fond se troue). L'échelle est corrigée à chaque frame, donc
+        // ça marche à toutes les distances, quel que soit l'espacement des nappes.
+        if (d > 0.5) {
+          const visibleH = 2 * d * TAN_HALF_FOV;
+          const frac = tile.h2 / visibleH;
+          if (frac > 0.5) tile.mesh.scale.setScalar(0.5 / frac);
+          else if (frac < 0.16)
+            tile.mesh.scale.setScalar(Math.min(2.2, 0.16 / frac));
+          else tile.mesh.scale.setScalar(1);
+        }
 
         // pas de fondu à l'approche : le tirage reste pleinement opaque
         const intro = reduce ? 1 : clamp01((t - 0.1) / 0.9);
