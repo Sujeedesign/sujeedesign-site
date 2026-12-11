@@ -20,13 +20,20 @@ export default function Stage() {
   const reduce = useReducedMotion();
 
   const progress = useRef(0);
-  const bar = useRef<HTMLDivElement>(null);
+  const firstCaption = useRef(true);
   const [portrait, setPortrait] = useState(false);
 
   useEffect(() => {
     setLocale(detectLocale());
     setPortrait(window.innerWidth / window.innerHeight < 0.85);
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      firstCaption.current = false;
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   useEffect(() => {
@@ -66,7 +73,7 @@ export default function Stage() {
       target = Math.min(1, Math.max(0, y / zone));
       current += (target - current) * (1 - Math.exp(-dt * 9));
       progress.current = current;
-      if (bar.current) bar.current.style.transform = `scaleX(${current.toFixed(4)})`;
+      document.documentElement.style.setProperty("--progress", current.toFixed(4));
 
       const scrolled = y > 40;
       if (scrolled !== wasScrolled) {
@@ -143,7 +150,9 @@ export default function Stage() {
         <AnimatePresence mode="wait">
           <motion.div
             key={index + locale}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14 }}
+            initial={
+              firstCaption.current ? false : reduce ? { opacity: 0 } : { opacity: 0, y: 14 }
+            }
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
             transition={{ duration: reduce ? 0.15 : 0.6, ease: EASE }}
@@ -175,7 +184,7 @@ export default function Stage() {
       </AnimatePresence>
 
       <div className="rail" aria-hidden="true">
-        <div className="rail-bar" ref={bar} />
+        <div className="rail-bar" />
       </div>
 
       <div className="track" aria-hidden="true" />

@@ -285,7 +285,7 @@ a {
 .rail-bar {
   height: 100%;
   background: var(--ivoire);
-  transform: scaleX(0);
+  transform: scaleX(var(--progress, 0));
   transform-origin: left;
   will-change: transform;
 }
