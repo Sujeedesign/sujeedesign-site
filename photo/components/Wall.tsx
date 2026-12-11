@@ -364,8 +364,8 @@ export default function Wall({ onReady, onLevel }: Props) {
             // chaque tirage est légèrement pivoté sur lui-même : aucun n'est
             // présenté parfaitement à plat face à la caméra, c'est ce qui donnait
             // l'impression de "photos en pleine face"
-            const baseRotY = (rnd(key, 10) - 0.5) * 0.46;
-            const baseRotZ = (rnd(key, 12) - 0.5) * 0.16;
+            const baseRotY = (rnd(key, 10) - 0.5) * 1.1;
+            const baseRotZ = (rnd(key, 12) - 0.5) * 0.34;
 
             // charnière sur le bord intérieur : le tirage s'ouvre comme une porte
             const side = x >= 0 ? 1 : -1;
@@ -373,7 +373,7 @@ export default function Wall({ onReady, onLevel }: Props) {
             pivot.position.set(x - (side * w2) / 2, y, z);
             mesh.position.set((side * w2) / 2, 0, 0);
             mesh.rotation.y = baseRotY;
-            mesh.rotation.x = (rnd(key, 11) - 0.5) * 0.2;
+            mesh.rotation.x = (rnd(key, 11) - 0.5) * 0.34;
             mesh.rotation.z = baseRotZ;
             pivot.add(mesh);
 
