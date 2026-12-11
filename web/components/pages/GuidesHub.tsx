@@ -164,39 +164,64 @@ function Wide({ entree }: { entree: Veille }) {
   );
 }
 
-type Outil = { href: string; title: string; text: string };
+type Outil = {
+  href: string;
+  num: string;
+  title: string;
+  text: string;
+  cover: string;
+  alt: string;
+};
 
 /** Les outils gratuits, tous hébergés sur /ressources. */
 const OUTILS: Outil[] = [
   {
     href: routes.calculateurBudgetIdentite,
+    num: "01",
     title: "Calculateur de budget identité",
     text: "Le prix d'une identité selon votre périmètre, sans laisser d'e-mail.",
+    cover: "outil-budget",
+    alt: "Couverture de l'outil : trois lignes de tarifs d'identité, identité complète mise en avant.",
   },
   {
     href: routes.generateurBriefIdentite,
+    num: "02",
     title: "Générateur de brief",
     text: "Le questionnaire à remplir avant de consulter un designer.",
+    cover: "outil-brief",
+    alt: "Couverture de l'outil : liste de questions à cocher, les deux premières cochées.",
   },
   {
     href: routes.modeleCahierDesCharges,
+    num: "03",
     title: "Modèle de cahier des charges",
     text: "Le document à envoyer pour obtenir des devis comparables.",
+    cover: "outil-cahier",
+    alt: "Couverture de l'outil : deux colonnes périmètre et livrables d'un cahier des charges.",
   },
   {
     href: routes.testerSonLogo,
+    num: "04",
     title: "Test de lisibilité du logo",
     text: "Ce que votre logo devient à 48 px, en favicon et en tampon.",
+    cover: "outil-logo",
+    alt: "Couverture de l'outil : un même disque vu à 240, 96, 48 et 16 pixels.",
   },
   {
     href: routes.testContraste,
+    num: "05",
     title: "Test de contraste",
     text: "Vérifier qu'un texte reste lisible sur sa couleur de fond.",
+    cover: "outil-contraste",
+    alt: "Couverture de l'outil : quatre cases de contraste avec leur ratio WCAG.",
   },
   {
     href: routes.promptsKeyArtGta,
+    num: "06",
     title: "Prompts key art",
     text: "Une méthode de direction d'image assistée par IA, testée en projet.",
+    cover: "outil-keyart",
+    alt: "Couverture de l'outil : bloc de prompt et trois cadres d'image.",
   },
 ];
 
@@ -243,7 +268,7 @@ export function GuidesHub() {
               de <span style={{ color: "var(--accent)" }}>signer</span>
             </h1>
             <p className="intro">
-              Quatorze guides écrits à partir de projets réels : ce que coûtent un logo, une
+              Quinze guides écrits à partir de projets réels : ce que coûtent un logo, une
               identité, une charte ou un site, comment choisir entre une agence et un
               indépendant, à qui confier le dessin du logo, et ce qui va vraiment changer dans
               le web et le logo d&apos;ici 2027. Pas de promesse, des chiffres et du temps de
@@ -256,7 +281,7 @@ export function GuidesHub() {
               et veut comprendre ce qu&apos;il achète avant de demander un devis.
             </p>
             <p className={styles.meta}>
-              <span>14 guides</span>
+              <span>15 guides</span>
               <span>6 outils</span>
               <span>Gratuit</span>
               <span>Sans inscription</span>
@@ -321,18 +346,23 @@ export function GuidesHub() {
                 prise en main des trois assistants et un glossaire de quarante termes.
               </p>
             </div>
-            <ul className={vtc.outils}>
-              {SERIE_IA.map((item) => (
-                <li key={item.href} className={vtc.outil}>
-                  <Link href={item.href}>
-                    <span className={vtc.outilTitre}>
-                      {item.titre} <span aria-hidden="true">↗</span>
-                    </span>
-                    <span className={vtc.outilTexte}>{item.resume}</span>
-                  </Link>
-                </li>
+            <div className={styles.grid}>
+              {SERIE_IA.map((item, i) => (
+                <Carte
+                  key={item.href}
+                  entree={{
+                    href: item.href,
+                    num: String(i + 1).padStart(2, "0"),
+                    kind: "Guide IA",
+                    title: item.titre,
+                    text: item.resume,
+                    more: "Lire le guide",
+                    cover: item.cover,
+                    alt: item.alt,
+                  }}
+                />
               ))}
-            </ul>
+            </div>
           </div>
 
           <div className={styles.bloc}>
@@ -343,18 +373,23 @@ export function GuidesHub() {
                 d&apos;adresse e-mail, aucun ne mène à un formulaire.
               </p>
             </div>
-            <ul className={vtc.outils}>
+            <div className={styles.grid}>
               {OUTILS.map((outil) => (
-                <li key={outil.href} className={vtc.outil}>
-                  <Link href={outil.href}>
-                    <span className={vtc.outilTitre}>
-                      {outil.title} <span aria-hidden="true">↗</span>
-                    </span>
-                    <span className={vtc.outilTexte}>{outil.text}</span>
-                  </Link>
-                </li>
+                <Carte
+                  key={outil.href}
+                  entree={{
+                    href: outil.href,
+                    num: outil.num,
+                    kind: "Outil gratuit",
+                    title: outil.title,
+                    text: outil.text,
+                    more: "Ouvrir l'outil",
+                    cover: outil.cover,
+                    alt: outil.alt,
+                  }}
+                />
               ))}
-            </ul>
+            </div>
           </div>
 
           <div className={vtc.vtc}>

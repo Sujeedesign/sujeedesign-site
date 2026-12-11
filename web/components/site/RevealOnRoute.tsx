@@ -72,5 +72,30 @@ export function RevealOnRoute() {
     };
   }, [pathname]);
 
+  /**
+   * Le rail des réseaux est fixe à gauche : dès que le pied de page noir
+   * arrive dans la fenêtre, il flotte par-dessus et casse l'alignement. On
+   * masque le rail tant que le footer est visible, via une classe sur <html>.
+   */
+  useEffect(() => {
+    const footer = document.querySelector<HTMLElement>("footer.sf");
+    if (!footer || !("IntersectionObserver" in window)) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          document.documentElement.classList.toggle("is-footer", entry.isIntersecting);
+        }
+      },
+      { threshold: 0 },
+    );
+
+    io.observe(footer);
+    return () => {
+      io.disconnect();
+      document.documentElement.classList.remove("is-footer");
+    };
+  }, [pathname]);
+
   return null;
 }

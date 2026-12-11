@@ -195,9 +195,10 @@ export function ReadRail() {
  * Pied de page.
  *
  * Version unique pour tout le site : mêmes colonnes, mêmes liens partout.
- * Cinq colonnes sur grand écran (studio, métiers, guides, outils), un bandeau
- * VTC, puis la ligne légale et les réseaux. Empilé en deux colonnes sous
- * 1024 px, en une sous 560 px.
+ * Marque + quatre colonnes de liens séparées par des filets verticaux, puis la
+ * ligne légale et les réseaux. Le guide VTC n'a plus de bandeau dédié : il
+ * reste accessible en lien de service dans la ligne légale. Quatre colonnes
+ * égales sous 1180 px, deux sous 1024 px.
  */
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -308,17 +309,6 @@ export function SiteFooter() {
         </nav>
       </div>
 
-      <div className="wrap">
-        <a className="sf__vtc" href={routes.vtc}>
-          <span className="sf__vtc-kick">Nouveau · chauffeurs VTC</span>
-          <span className="sf__vtc-title">Réussir l’examen VTC 2027, sans centre de formation</span>
-          <span className="sf__vtc-more">
-            Guide, fiches gratuites et site clé en main
-            <span aria-hidden="true"> →</span>
-          </span>
-        </a>
-      </div>
-
       <div className="wrap sf__base">
         <p>© {year} Sujee Design · Sujeepan Sabesan · Cergy · Paris</p>
         <div className="sf__social">
@@ -330,6 +320,9 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="sf__legal">
+          <a className="sf__vtcLink" href={routes.vtc}>
+            Guide VTC 2027 <span aria-hidden="true">↗</span>
+          </a>
           <a href={routes.mentionsLegales}>Mentions légales</a>
           <a href="#top">Haut de page ↑</a>
         </div>

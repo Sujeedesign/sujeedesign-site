@@ -458,6 +458,14 @@ body.has-dark-hero .nav:not(.scrolled) .nav-drop__btn[aria-current]{
   transition: color .25s var(--ease);
 }
 .social-rail a:hover, .social-rail a:focus-visible{ color: var(--accent); }
+
+/* Le footer passe sous le rail fixe : on efface le rail tant qu'il est visible
+   (classe posée par RevealOnRoute via IntersectionObserver). */
+html.is-footer .social-rail{
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s var(--ease), visibility .25s var(--ease);
+}
 .foot-social a:hover{ color: #fff; border-bottom-color: currentColor; }
 
 @media (max-width:1100px){
@@ -643,11 +651,14 @@ footer.sf{
   font-size: 13.5px;
 }
 
+/* Colonnes de liens : traits verticaux de hauteur égale. Sans eux, quatre
+   listes de longueurs différentes donnaient une ligne de base en dents de
+   scie. Le trait range les colonnes au lieu de les couper court. */
 .sf__grid{
   display: grid;
-  grid-template-columns: 1.5fr .82fr 1fr 1.02fr 1.02fr;
-  gap: clamp(22px, 3vw, 46px);
-  align-items: start;
+  grid-template-columns: 1.45fr repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 34px);
+  align-items: stretch;
 }
 
 .sf__brand{ max-width: 30ch; }
@@ -723,19 +734,29 @@ footer.sf .sf__reach a{
 }
 footer.sf .sf__reach a:hover{ color: var(--accent); }
 
-.sf__col{ display: flex; flex-direction: column; align-items: flex-start; }
+.sf__col{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, .09);
+}
 .sf__lbl{
-  margin: 0 0 10px;
+  width: 100%;
+  margin: 0 0 8px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
   font-family: var(--mono);
   font-size: 9.5px;
   font-weight: 400;
-  letter-spacing: .16em;
-  /* 9,5 px sur fond #0A0A09 : .55 donne 6,2:1, au-dessus du seuil AA (4,5:1). */
-  color: rgba(255, 255, 255, .55);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  /* 9,5 px sur fond #0A0A09 : .62 donne 7,4:1, au-dessus du seuil AA (4,5:1). */
+  color: rgba(255, 255, 255, .62);
 }
 footer.sf .sf__col > a{
   display: inline-block;
-  padding: 4px 0;
+  padding: 3px 0;
   color: #C6C6C4;
   font-size: 13px;
   line-height: 1.45;
@@ -796,8 +817,8 @@ footer.sf .sf__vtc:hover .sf__vtc-more{ color: var(--accent); }
   align-items: center;
   justify-content: space-between;
   gap: 12px 22px;
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: clamp(24px, 3vw, 34px);
+  padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, .12);
   font-size: 11.5px;
   color: #A5A5A3;
@@ -811,6 +832,21 @@ footer.sf .sf__legal a{
   transition: color .2s var(--ease);
 }
 footer.sf .sf__legal a:hover{ color: #F3F3F1; }
+
+/* Le guide VTC reste accessible depuis toutes les pages, mais en lien de
+   service dans la ligne légale : le bandeau orange plein largeur écrasait
+   le reste du pied de page. */
+footer.sf .sf__vtcLink{
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #8A8A88;
+  text-decoration: none;
+  border: 0;
+  transition: color .2s var(--ease);
+}
+footer.sf .sf__vtcLink:hover,
+footer.sf .sf__vtcLink:focus-visible{ color: #FF6A3D; }
 
 .sf__social{
   display: flex;
@@ -847,15 +883,13 @@ footer.sf .sf__social a:hover span,
 footer.sf .sf__social a:focus-visible span{ color: #0A0A09; }
 
 @media (max-width: 1180px){
-  .sf__grid{ grid-template-columns: 1.3fr .9fr 1fr 1fr; }
-  .sf__grid > .sf__col:last-child{ grid-column: 2 / -1; }
+  .sf__grid{ grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 24px; }
+  .sf__brand{ grid-column: 1 / -1; max-width: 46ch; }
 }
 
 @media (max-width: 1024px){
   .sf__grid{ grid-template-columns: 1fr 1fr; gap: 28px 32px; }
   .sf__brand{ grid-column: 1 / -1; max-width: 46ch; }
-  .sf__grid > .sf__col:last-child{ grid-column: auto; }
-  footer.sf .sf__vtc{ grid-template-columns: 1fr; gap: 4px; }
   /* le bandeau cookies est déjà centré en bas dès 641 px : on libère sa hauteur
      (108 à 129 px + 24 px de marge) pour qu'il ne masque jamais la ligne légale */
   body:has(#cookie-banner) footer.sf{ padding-bottom: 168px; }
@@ -868,9 +902,9 @@ footer.sf .sf__social a:focus-visible span{ color: #0A0A09; }
   footer.sf .sf__col > a{ padding: 11px 0; font-size: 13.5px; }
   footer.sf .sf__social a{ min-height: 40px; justify-content: center; }
   .sf__social{ display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-  .sf__base{ flex-direction: column; align-items: flex-start; gap: 10px; }
+  footer.sf .sf__base{ flex-direction: column; align-items: flex-start; gap: 10px; }
   .sf__base{ font-size: 10.5px; }
-  .sf__vtc-title{ font-size: 13.5px; }
+  .sf__col{ padding-left: 0; border-left: 0; }
   /* le bandeau cookies occupe le bas de l'écran : on libère la place */
   body:has(#cookie-banner) footer.sf{ padding-bottom: 226px; }
 }
