@@ -159,7 +159,7 @@ a {
 .hero {
   position: relative;
   /* la travée de scroll qui fait avancer la caméra dans les nappes */
-  height: calc(100svh * 7);
+  height: calc(100svh * 8);
   background: var(--noir);
 }
 

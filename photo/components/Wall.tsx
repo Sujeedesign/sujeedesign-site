@@ -7,7 +7,7 @@ const COUNT = 16;
 const URLS = Array.from({ length: COUNT }, (_, i) => `/photos/t${i + 1}.jpg`);
 const FOV = 54;
 const LAYERS = 5;
-const STEP = 26; // écart entre deux nappes : plus d'air sur l'axe Z
+const STEP = 34; // écart entre deux nappes : plus d'air sur l'axe Z
 const START_D = 22; // recul initial : assez loin pour que rien ne soit deja ouvert
 const END_D = 10;
 
@@ -69,6 +69,7 @@ type Tile = {
   mesh: THREE.Mesh;
   mat: THREE.MeshLambertMaterial;
   z: number;
+  layerZ: number;
   baseX: number;
   baseY: number;
   baseRotY: number;
@@ -325,8 +326,8 @@ export default function Wall({ onReady, onLevel }: Props) {
             // juste, mais une compensation pleine fait des tuiles lointaines de 6x la
             // taille écran et multiplie l'overdraw par 20
             const f = Math.min(
-              1.5,
-              Math.max(0.72, Math.pow((START_D - z) / START_D, 0.28)),
+              1.25,
+              Math.max(0.72, Math.pow((START_D - z) / START_D, 0.2)),
             );
 
             // taille propre à chaque tirage : la trame respire, rien n'est aligné
@@ -393,6 +394,7 @@ export default function Wall({ onReady, onLevel }: Props) {
               mesh,
               mat,
               z,
+              layerZ,
               baseX: x + (side * w2) / 2,
               baseY: y,
               baseRotY,
@@ -480,6 +482,8 @@ export default function Wall({ onReady, onLevel }: Props) {
         side.position.set(34, 4, camZ + 2);
       }
 
+      // le plan de mise au point voyage avec la caméra, 14 unités devant elle
+      const focusZ = camZ - 14;
       let openMax = 0;
       for (let i = 0; i < tiles.length; i++) {
         const tile = tiles[i];
@@ -488,7 +492,7 @@ export default function Wall({ onReady, onLevel }: Props) {
         // ---- ouverture : la tuile pivote pour laisser passer la caméra ----
         // la nappe commence à s'ouvrir de loin : on voit les tirages pivoter
         // sur le côté bien avant que l'objectif ne les touche
-        const open = clamp01((20 - d) / 11); // le tirage s'ouvre bien avant de devenir enorme
+        const open = clamp01((22 - d) / 10); // de profil a 12 unites, avant de devenir enorme
         const ease = Number.isFinite(FORCE_OPEN)
           ? FORCE_OPEN
           : open * open * (3 - 2 * open);
@@ -504,11 +508,14 @@ export default function Wall({ onReady, onLevel }: Props) {
         tile.mat.opacity = tile.mat.map ? intro : 0;
         tile.mesh.visible = tile.mat.opacity > 0.004;
 
-        // ---- profondeur de champ : net au premier plan, flou vers le fond ----
-        // mise au point sur la nappe que la caméra aborde : tout ce qui est derrière se défait
-        const defocus = clamp01((d - 12) / 26);
+        // ---- profondeur de champ PAR NAPPE (layer blur) ----
+        // la mise au point est posée 14 unités devant la caméra, sur la nappe
+        // qu'elle aborde. Une nappe entière partage le même flou : c'est un effet
+        // de plan, pas un flou par image qui rendait tout mou.
+        const rel = Math.abs(tile.layerZ - focusZ) / 52;
+        const defocus = Math.min(1, rel);
         tile.blur.value =
-          FORCE_BLUR >= 0 ? FORCE_BLUR : defocus * defocus * 0.075;
+          FORCE_BLUR >= 0 ? FORCE_BLUR : defocus * defocus * 0.055;
 
         // perspective aérienne : les nappes du fond perdent de la lumière
         // chute de lumière franche : une nappe à 60 unités est presque éteinte
