@@ -223,6 +223,14 @@ const OUTILS: Outil[] = [
     cover: "outil-keyart",
     alt: "Couverture de l'outil : bloc de prompt et trois cadres d'image.",
   },
+  {
+    href: routes.calculateurBudgetSite,
+    num: "07",
+    title: "Calculateur de budget site",
+    text: "Le prix d'un site vitrine, d'une boutique ou d'une refonte, options comprises.",
+    cover: "outil-budget-site",
+    alt: "Couverture de l'outil : trois lignes de tarifs de site, du site vitrine à la boutique.",
+  },
 ];
 
 function Carte({ entree }: { entree: Entree }) {
@@ -282,7 +290,7 @@ export function GuidesHub() {
             </p>
             <p className={styles.meta}>
               <span>15 guides</span>
-              <span>6 outils</span>
+              <span>7 outils</span>
               <span>Gratuit</span>
               <span>Sans inscription</span>
             </p>
@@ -369,7 +377,7 @@ export function GuidesHub() {
             <div className={styles.blocHead}>
               <h2 className={styles.blocTitle}>Les outils gratuits</h2>
               <p className={styles.blocText}>
-                Six outils pour avancer seul : chiffrer, cadrer, tester. Aucun ne demande
+                Sept outils pour avancer seul : chiffrer, cadrer, tester. Aucun ne demande
                 d&apos;adresse e-mail, aucun ne mène à un formulaire.
               </p>
             </div>

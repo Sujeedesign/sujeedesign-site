@@ -41,6 +41,7 @@ export const PAGE_UPDATED = {
   [routes.mentionsLegales]: "2026-11-02",
   [routes.ressources]: "2026-11-03",
   [routes.calculateurBudgetIdentite]: "2026-11-29",
+  [routes.calculateurBudgetSite]: "2026-12-11",
   [routes.guidePrixLogo]: "2026-12-07",
   [routes.guidePrixSite]: "2026-12-07",
   [routes.guideAgenceFreelance]: "2026-12-07",

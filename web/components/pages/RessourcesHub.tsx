@@ -52,8 +52,19 @@ const BUDGET: Entree[] = [
     alt: "Planche de construction d'un logo annotée sur un bureau de studio, avec nuancier, tablette graphique et carnet de croquis.",
   },
   {
-    href: routes.guidePrixLogo,
+    href: routes.calculateurBudgetSite,
     num: "02",
+    kind: "Calculateur",
+    title: "Budget d'un site web",
+    text:
+      "Cinq points de départ, six options, une fourchette pour un site vitrine, une boutique ou une refonte.",
+    more: "Estimer un budget",
+    cover: "site-internet",
+    alt: "Ordinateur portable ouvert sur la page d'accueil d'un site, sur un bureau clair.",
+  },
+  {
+    href: routes.guidePrixLogo,
+    num: "03",
     kind: "Guide",
     title: "Combien coûte un logo en 2026 ?",
     text:
@@ -208,7 +219,7 @@ export function RessourcesHub() {
               de signer.
             </p>
             <p className={styles.meta}>
-              <span>9 pages</span>
+              <span>10 pages</span>
               <span>Gratuit</span>
               <span>Sans inscription ni e-mail</span>
             </p>

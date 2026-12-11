@@ -24,6 +24,7 @@ export default function Page() {
           webPageNode(PATH, pageMeta.title, pageMeta.description),
           itemListNode(PATH, "Outils et guides de prix du studio", [
             { name: "Calculateur de budget identité visuelle", path: routes.calculateurBudgetIdentite },
+            { name: "Calculateur de budget site web", path: routes.calculateurBudgetSite },
             { name: "Combien coûte un logo en 2026 ?", path: routes.guidePrixLogo },
             { name: "Combien coûte un site internet en 2026 ?", path: routes.guidePrixSite },
             { name: "Tester son logo", path: routes.testerSonLogo },

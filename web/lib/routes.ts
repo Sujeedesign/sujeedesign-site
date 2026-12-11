@@ -27,6 +27,8 @@ export const routes = {
   guides: "/guides",
   /** Calculateur de budget identité. */
   calculateurBudgetIdentite: "/ressources/calculateur-budget-identite",
+  /** Calculateur de budget site web (P25). */
+  calculateurBudgetSite: "/ressources/calculateur-budget-site-web",
   /** Guide de prix du logo. */
   guidePrixLogo: "/guides/prix-logo",
   /** Guide de prix d'un site internet. */

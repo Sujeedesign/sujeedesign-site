@@ -83,6 +83,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}${routes.calculateurBudgetSite}`,
+      lastModified: pageUpdated(routes.calculateurBudgetSite),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}${routes.guidePrixLogo}`,
       lastModified: pageUpdated(routes.guidePrixLogo),
       changeFrequency: "monthly",

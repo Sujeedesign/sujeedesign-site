@@ -43,6 +43,7 @@ Sujee Design est le studio de Sujeepan Sabesan, directeur artistique et designer
 
 ## Ressources
 
+- [Calculateur de budget site web](https://sujeedesign.com/ressources/calculateur-budget-site-web) : estimation d'un budget de site vitrine, de boutique en ligne ou de refonte, options comprises, à partir des forfaits du studio.
 - [Calculateur de budget identité](https://sujeedesign.com/ressources/calculateur-budget-identite) : estimation en 30 secondes d'un budget de logo ou d'identité visuelle, du logo simple au branding complet.
 - [Générateur de brief identité](https://sujeedesign.com/ressources/generateur-brief-identite) : brief créatif en dix questions (positionnement, cible, ton, contraintes), imprimable en PDF.
 - [Tester son logo et générer un favicon](https://sujeedesign.com/ressources/tester-son-logo) : logo testé aux petites tailles, favicon .ico et PNG de 16 à 512 px, apple-touch et manifest, dans un zip.
