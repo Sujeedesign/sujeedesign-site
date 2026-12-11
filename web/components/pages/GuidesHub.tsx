@@ -7,7 +7,7 @@ import vtc from "./GuidesHub.module.css";
 export const pageMeta = {
   title: "Tous les guides : prix, choix, tendances",
   description:
-    "Les neuf guides du studio : prix d'un logo, d'un site, d'une identité, d'une charte, agence ou freelance, origine du logo, choix d'une IA, tendances web et logo 2027.",
+    "Tous les guides du studio : prix d'un logo, d'un site, d'une identité ou d'une charte, agence ou freelance, comparatifs IA, tendances 2027 et guide VTC.",
 };
 
 type Entree = {
