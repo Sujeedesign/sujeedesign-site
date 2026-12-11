@@ -7,8 +7,8 @@ const COUNT = 16;
 const URLS = Array.from({ length: COUNT }, (_, i) => `/photos/t${i + 1}.jpg`);
 const FOV = 54;
 const LAYERS = 5;
-const STEP = 17; // écart moyen entre deux nappes (chaque tirage est ensuite décalé)
-const START_D = 12; // recul initial : la première nappe remplit l'écran
+const STEP = 26; // écart entre deux nappes : plus d'air sur l'axe Z
+const START_D = 22; // recul initial : assez loin pour que rien ne soit deja ouvert
 const END_D = 10;
 
 /** Flou gaussien en disque (16 taps, spirale de Vogel) : un vrai défocus d'objectif. */
@@ -314,8 +314,8 @@ export default function Wall({ onReady, onLevel }: Props) {
             // seraient déjà en train de s'ouvrir au premier écran
             const jitter =
               l === 0
-                ? -rnd(key, 8) * STEP * 0.85
-                : (rnd(key, 8) - 0.5) * STEP * 0.9;
+                ? -rnd(key, 8) * STEP * 0.45
+                : (rnd(key, 8) - 0.5) * STEP * 0.4;
             const z = layerZ + jitter + ((rows - 1) / 2 - r) * cellH * 0.35;
 
             // physique : un tirage deux fois plus loin doit être deux fois plus grand
@@ -325,8 +325,8 @@ export default function Wall({ onReady, onLevel }: Props) {
             // juste, mais une compensation pleine fait des tuiles lointaines de 6x la
             // taille écran et multiplie l'overdraw par 20
             const f = Math.min(
-              2.6,
-              Math.max(0.7, Math.pow((START_D - z) / START_D, 0.55)),
+              1.5,
+              Math.max(0.72, Math.pow((START_D - z) / START_D, 0.28)),
             );
 
             // taille propre à chaque tirage : la trame respire, rien n'est aligné
@@ -368,10 +368,13 @@ export default function Wall({ onReady, onLevel }: Props) {
             const baseRotZ = (rnd(key, 12) - 0.5) * 0.34;
 
             // charnière sur le bord intérieur : le tirage s'ouvre comme une porte
+            // charnière sur le bord extérieur : le panneau s'écarte du centre,
+            // la caméra passe dans le couloir resté vide et ne traverse jamais
+            // une photo, même quand le tirage est devenu grand.
             const side = x >= 0 ? 1 : -1;
             const pivot = new THREE.Group();
-            pivot.position.set(x - (side * w2) / 2, y, z);
-            mesh.position.set((side * w2) / 2, 0, 0);
+            pivot.position.set(x + (side * w2) / 2, y, z);
+            mesh.position.set((-side * w2) / 2, 0, 0);
             mesh.rotation.y = baseRotY;
             mesh.rotation.x = (rnd(key, 11) - 0.5) * 0.34;
             mesh.rotation.z = baseRotZ;
@@ -390,7 +393,7 @@ export default function Wall({ onReady, onLevel }: Props) {
               mesh,
               mat,
               z,
-              baseX: x - (side * w2) / 2,
+              baseX: x + (side * w2) / 2,
               baseY: y,
               baseRotY,
               baseRotZ,
@@ -485,15 +488,15 @@ export default function Wall({ onReady, onLevel }: Props) {
         // ---- ouverture : la tuile pivote pour laisser passer la caméra ----
         // la nappe commence à s'ouvrir de loin : on voit les tirages pivoter
         // sur le côté bien avant que l'objectif ne les touche
-        const open = clamp01((12.5 - d) / 10); // 0 loin, 1 quand la caméra arrive
+        const open = clamp01((20 - d) / 11); // le tirage s'ouvre bien avant de devenir enorme
         const ease = Number.isFinite(FORCE_OPEN)
           ? FORCE_OPEN
           : open * open * (3 - 2 * open);
         // vraie charnière : le tirage pivote autour de son bord intérieur et
         // s'efface parce qu'il devient de profil, pas parce qu'on baisse son opacité
-        tile.pivot.rotation.y = -ease * 1.58 * tile.side;
+        tile.pivot.rotation.y = ease * 1.58 * tile.side;
         if (ease > openMax) openMax = ease;
-        tile.pivot.position.x = tile.baseX + ease * 0.5 * tile.side;
+        tile.pivot.position.x = tile.baseX + ease * 1.3 * tile.side;
         tile.pivot.position.z = tile.z + ease * 1.1;
 
         // pas de fondu à l'approche : le tirage reste pleinement opaque
