@@ -27,10 +27,11 @@ export default function Experience({ progress, onIndex, onReady, portrait }: Sce
     const mount = host.current;
     if (!mount) return;
 
+    const DEBUG = typeof window !== "undefined" && window.location.search.includes("debug");
     const ratio = portrait ? 9 / 16 : 16 / 9;
     const paths = Array.from(
       { length: COUNT },
-      (_, i) => `/photos/${portrait ? "portrait" : "cov"}${i + 1}.jpg`,
+      (_, i) => `/photos/${portrait ? "portrait-" : "cov"}${i + 1}.jpg`,
     );
 
     let renderer: THREE.WebGLRenderer;
@@ -158,6 +159,20 @@ export default function Experience({ progress, onIndex, onReady, portrait }: Sce
       }
 
       frames += 1;
+      if (DEBUG) {
+        (window as unknown as Record<string, unknown>).__d = {
+          frames,
+          calls: renderer.info.render.calls,
+          scale: +scale.toFixed(2),
+          maps: materials.filter((m) => !!m.map).length,
+          vis: meshes.filter((m) => m.visible).length,
+          op: +materials[0].opacity.toFixed(2),
+          w: renderer.domElement.width,
+          h: renderer.domElement.height,
+          ar: +aspect.toFixed(2),
+          ratio: +ratio.toFixed(2),
+        };
+      }
       if (process.env.NODE_ENV !== "production") {
         (window as unknown as Record<string, unknown>).__dbg = {
           scale: +scale.toFixed(3),
