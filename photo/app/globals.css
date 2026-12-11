@@ -158,8 +158,15 @@ a {
 
 .hero {
   position: relative;
+  /* la travée de scroll qui fait avancer la caméra dans les nappes */
+  height: calc(100svh * 5);
+  background: var(--noir);
+}
+
+.hero__pin {
+  position: sticky;
+  top: 0;
   height: 100svh;
-  min-height: 560px;
   overflow: hidden;
   isolation: isolate;
 }
@@ -176,8 +183,8 @@ a {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(120% 84% at 50% 42%, transparent 32%, rgba(8, 8, 10, 0.5) 76%, #08080a 100%),
-    linear-gradient(180deg, rgba(8, 8, 10, 0.86) 0%, rgba(8, 8, 10, 0.34) 9%, transparent 26%, transparent 60%, #08080a 100%);
+    radial-gradient(140% 100% at 50% 46%, transparent 42%, rgba(8, 8, 10, 0.3) 78%, rgba(8, 8, 10, 0.94) 118%),
+    linear-gradient(180deg, rgba(8, 8, 10, 0.82) 0%, rgba(8, 8, 10, 0.3) 9%, transparent 24%, transparent 58%, rgba(8, 8, 10, 0.96) 100%);
 }
 
 .hero__in {
@@ -243,6 +250,40 @@ a {
   width: 1px;
   height: clamp(28px, 5vh, 46px);
   background: linear-gradient(var(--gris), transparent);
+}
+
+/* niveau de profondeur atteint */
+.hero__level {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(58px, 8vh, 84px);
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--gris);
+  pointer-events: none;
+}
+
+.hero__level i {
+  position: relative;
+  display: block;
+  width: 42px;
+  height: 1px;
+  background: rgba(242, 240, 234, 0.22);
+  overflow: hidden;
+}
+
+.hero__level i b {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--ivoire);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 /* ---------- index des séries ---------- */
@@ -389,6 +430,13 @@ a {
 
   .hero__in {
     bottom: 96px;
+  }
+
+  .hero__level {
+    left: auto;
+    right: var(--pad);
+    transform: none;
+    bottom: 40px;
   }
 
   .headline {

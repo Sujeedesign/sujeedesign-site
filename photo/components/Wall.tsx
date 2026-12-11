@@ -6,8 +6,12 @@ import * as THREE from "three";
 const COUNT = 24;
 const URLS = Array.from({ length: COUNT }, (_, i) => `/photos/w${i + 1}.jpg`);
 const FOV = 54;
+const LAYERS = 5;
+const STEP = 13;
+const START_D = 12; // recul initial : la première nappe remplit l'écran
+const END_D = 10;
 
-type Props = { onReady?: () => void };
+type Props = { onReady?: () => void; onLevel?: (n: number) => void };
 
 /** Bruit déterministe : la paroi ne doit pas changer d'aspect à chaque remontage. */
 function rnd(i: number, s = 1): number {
@@ -15,10 +19,14 @@ function rnd(i: number, s = 1): number {
   return x - Math.floor(x);
 }
 
-export default function Wall({ onReady }: Props) {
+const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+export default function Wall({ onReady, onLevel }: Props) {
   const host = useRef<HTMLDivElement | null>(null);
-  const cb = useRef<Props["onReady"]>(onReady);
-  cb.current = onReady;
+  const readyCb = useRef<Props["onReady"]>(onReady);
+  const levelCb = useRef<Props["onLevel"]>(onLevel);
+  readyCb.current = onReady;
+  levelCb.current = onLevel;
 
   useEffect(() => {
     const el = host.current;
@@ -46,15 +54,16 @@ export default function Wall({ onReady }: Props) {
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x08080a);
-    scene.fog = new THREE.Fog(0x08080a, 14, 40);
+    // brume mesurée depuis la caméra : c'est elle qui installe la profondeur
+    scene.fog = new THREE.Fog(0x08080a, 22, 112);
 
     const camera = new THREE.PerspectiveCamera(
       FOV,
       el.clientWidth / el.clientHeight,
       0.1,
-      200,
+      240,
     );
-    camera.position.set(0.35, 0.2, 9);
+    camera.position.set(0, 0, START_D);
     camera.lookAt(0, 0, 0);
 
     const group = new THREE.Group();
@@ -62,18 +71,26 @@ export default function Wall({ onReady }: Props) {
 
     /* ---------- textures ---------- */
     const loader = new THREE.TextureLoader();
-    const textures: (THREE.Texture | null)[] = new Array(COUNT).fill(null);
+    const sources: (THREE.Texture | null)[] = new Array(COUNT).fill(null);
     let disposed = false;
     let arrived = 0;
 
-    type Tile = {
-      mesh: THREE.Mesh;
-      mat: THREE.MeshBasicMaterial;
-      base: THREE.Vector3;
-      delay: number;
-      depth: number;
-    };
+    type Tile = { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; z: number };
     let tiles: Tile[] = [];
+    let built = false;
+
+    // une seule texture par image, partagée : les UV sont cuits dans la géométrie
+    const applyTextures = () => {
+      tiles.forEach((t) => {
+        if (t.mat.map) return;
+        const slot = t.mesh.userData.slot as number;
+        const src = sources[slot % COUNT];
+        if (!src) return;
+        src.colorSpace = THREE.SRGBColorSpace;
+        t.mat.map = src;
+        t.mat.needsUpdate = true;
+      });
+    };
 
     URLS.forEach((url, i) => {
       loader.load(
@@ -83,42 +100,29 @@ export default function Wall({ onReady }: Props) {
             tex.dispose();
             return;
           }
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-          tex.repeat.set(0.82, 0.82);
-          tex.offset.set(rnd(i, 3) * 0.18, rnd(i, 5) * 0.18);
-          textures[i] = tex;
-
-          // la planche peut déjà exister si la texture arrive après la construction
-          const tile = tiles.find((t) => t.mesh.userData.slot === i);
-          if (tile) {
-            tile.mat.map = tex;
-            tile.mat.needsUpdate = true;
-          }
-
+          sources[i] = tex;
           arrived += 1;
-          if (arrived === 1) cb.current?.();
+          if (built) applyTextures();
+          if (arrived === 1) readyCb.current?.();
         },
         undefined,
         () => {
           arrived += 1;
-          if (arrived === 1) cb.current?.();
+          if (arrived === 1) readyCb.current?.();
         },
       );
     });
 
-    /* ---------- construction de la paroi ---------- */
-    const GAPY = 2.32;
+    /* ---------- nappes ---------- */
     let cols = 0;
     let rows = 0;
-    let camZ = 9;
 
     const build = () => {
       const w = el.clientWidth || window.innerWidth;
       const h = el.clientHeight || window.innerHeight;
       const aspect = w / h;
-      const narrow = aspect < 0.85;
-      const nextCols = narrow ? 4 : 6;
+      const narrow = aspect < 0.9;
+      const nextCols = narrow ? 3 : 4;
       if (nextCols === cols) return;
 
       tiles.forEach((t) => {
@@ -128,68 +132,73 @@ export default function Wall({ onReady }: Props) {
       });
       tiles = [];
       cols = nextCols;
-      rows = COUNT / cols;
+      rows = narrow ? 4 : 3;
 
-      const GAPX = narrow ? 1.88 : 1.92;
+      // une nappe doit couvrir l'écran au moment où la caméra l'aborde :
+      // la distance de référence est celle du départ (le cadrage initial)
+      const refD = START_D / 1.24;
+      const vh = 2 * refD * Math.tan((FOV / 2) * (Math.PI / 180));
+      const vw = vh * aspect;
+      const cellW = (vw * 1.24) / cols;
+      const cellH = (vh * 1.24) / rows;
+      const tileW = cellW * 1.07;
+      const tileH = cellH * 1.07;
 
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const i = r * cols + c;
-          const geo = new THREE.PlaneGeometry(1.7, 2.15);
-          const mat = new THREE.MeshBasicMaterial({
-            map: textures[i] ?? null,
-            transparent: true,
-            opacity: 0,
-            side: THREE.DoubleSide,
-            depthWrite: false,
-          });
-          const mesh = new THREE.Mesh(geo, mat);
-          mesh.userData.slot = i;
+      for (let l = 0; l < LAYERS; l++) {
+        const layerZ = -l * STEP;
+        const dense = l === 0 || l === LAYERS - 1; // départ plein, fond bouché
 
-          const x = (c - (cols - 1) / 2) * GAPX;
-          const y = ((rows - 1) / 2 - r) * GAPY;
-          const z =
-            -Math.pow(Math.abs(c - (cols - 1) / 2), 1.7) * 0.92 + (r % 2 ? 0.35 : 0);
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const cell = r * cols + c;
+            const key = l * 100 + cell;
+            // des trous seulement dans les coins : on voit les nappes suivantes
+            const coin =
+              (r === 0 || r === rows - 1) && (c === 0 || c === cols - 1);
+            if (!dense && coin && rnd(key, 2) < 0.55) continue;
 
-          mesh.position.set(x, y, z);
-          mesh.rotation.y = -(c - (cols - 1) / 2) * 0.235;
-          mesh.rotation.x = (r - (rows - 1) / 2) * 0.035;
-          mesh.rotation.z = (rnd(i, 7) - 0.5) * 0.03;
-          mesh.scale.setScalar(0.86 + rnd(i, 11) * 0.3);
+            const geo = new THREE.PlaneGeometry(tileW, tileH);
 
-          group.add(mesh);
-          tiles.push({
-            mesh,
-            mat,
-            base: new THREE.Vector3(x, y, z),
-            delay: i * 0.028,
-            depth: Math.abs(z),
-          });
+            // recadrage "cover" de l'image dans la tuile, cuit dans les UV
+            const imgAspect = 900 / 1125;
+            const tileAspect = tileW / tileH;
+            const rx = tileAspect > imgAspect ? 1 : tileAspect / imgAspect;
+            const ry = tileAspect > imgAspect ? imgAspect / tileAspect : 1;
+            const ox = (1 - rx) / 2 + (rnd(key, 1) - 0.5) * (1 - rx) * 0.55;
+            const oy = (1 - ry) / 2 + (rnd(key, 5) - 0.5) * (1 - ry) * 0.55;
+            const uv = geo.attributes.uv as THREE.BufferAttribute;
+            for (let v = 0; v < uv.count; v++) {
+              uv.setXY(v, uv.getX(v) * rx + ox, uv.getY(v) * ry + oy);
+            }
+            uv.needsUpdate = true;
+
+            const mat = new THREE.MeshBasicMaterial({
+              map: null,
+              transparent: true,
+              opacity: 0,
+              side: THREE.DoubleSide,
+              depthWrite: false,
+            });
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.userData.slot = Math.floor(rnd(key, 9) * COUNT);
+
+            const x = (c - (cols - 1) / 2) * cellW + (rnd(key, 4) - 0.5) * cellW * 0.1;
+            const y = ((rows - 1) / 2 - r) * cellH + (rnd(key, 6) - 0.5) * cellH * 0.1;
+            const z = layerZ + (rnd(key, 8) - 0.5) * 1.4;
+
+            mesh.position.set(x, y, z);
+            mesh.rotation.y = (rnd(key, 10) - 0.5) * 0.06;
+            mesh.rotation.x = (rnd(key, 11) - 0.5) * 0.04;
+            mesh.rotation.z = (rnd(key, 12) - 0.5) * 0.025;
+
+            group.add(mesh);
+            tiles.push({ mesh, mat, z });
+          }
         }
       }
 
-      // cadrage : tout tient sur desktop, la paroi déborde un peu sur mobile
-      const tan = Math.tan((FOV / 2) * (Math.PI / 180));
-      const zW = (cols * GAPX * 1.06) / 2 / (tan * aspect);
-      const zH = (rows * GAPY * 1.06) / 2 / tan;
-      camZ = narrow ? Math.min(zW, zH) * 0.92 : Math.max(zW, zH) * 0.94;
-      camera.position.set(0.35, 0.2, camZ);
-      camera.lookAt(0, 0, 0);
-    };
-
-    const frame = () => {
-      const w = el.clientWidth || window.innerWidth;
-      const h = el.clientHeight || window.innerHeight;
-      if (!cols) return;
-      const aspect = w / h;
-      const tan = Math.tan((FOV / 2) * (Math.PI / 180));
-      const GAPX = aspect < 0.85 ? 1.88 : 1.92;
-      const zW = (cols * GAPX * 1.06) / 2 / (tan * aspect);
-      const zH = (rows * GAPY * 1.06) / 2 / tan;
-      camZ =
-        aspect < 0.85 ? Math.min(zW, zH) * 0.92 : Math.max(zW, zH) * 0.94;
-      camera.position.set(0.35, 0.2, camZ);
-      camera.lookAt(0, 0, 0);
+      built = true;
+      applyTextures();
     };
 
     build();
@@ -212,7 +221,6 @@ export default function Wall({ onReady }: Props) {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       build(); // no-op si le nombre de colonnes ne change pas
-      frame();
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -223,6 +231,10 @@ export default function Wall({ onReady }: Props) {
     let last = 0;
     let frames = 0;
     let raf = 0;
+    let level = -1;
+
+    const smooth = (v: number) => v * v * (3 - 2 * v); // ease-in-out doux
+    const zEnd = -(LAYERS - 1) * STEP + END_D;
 
     const loop = () => {
       raf = requestAnimationFrame(loop);
@@ -235,26 +247,42 @@ export default function Wall({ onReady }: Props) {
       mx += (tx - mx) * (reduce ? 0 : k);
       my += (ty - my) * (reduce ? 0 : k);
 
-      const sy = window.scrollY;
-      group.rotation.y = (reduce ? 0 : Math.sin(t * 0.11) * 0.2) + mx * 0.26;
-      group.rotation.x = (reduce ? 0 : Math.sin(t * 0.09) * 0.035) - my * 0.14;
-      group.position.y = (reduce ? 0 : Math.sin(t * 0.2) * 0.08) - sy * 0.0016;
-      camera.position.z = camZ - Math.min(sy * 0.0025, 2.2);
+      // progression dans la travée du hero
+      const hero = el.closest(".hero") as HTMLElement | null;
+      const span = Math.max(
+        1,
+        (hero?.offsetHeight ?? window.innerHeight) - window.innerHeight,
+      );
+      const p = clamp01(window.scrollY / span);
+
+      // la caméra avance dans l'espace : c'est tout le principe
+      const camZ = START_D + (zEnd - START_D) * smooth(p);
+
+      camera.position.set(mx * 1.3, -my * 0.9, camZ);
+      camera.lookAt(mx * 0.7, -my * 0.5, camZ - 12);
+      group.rotation.z = (reduce ? 0 : Math.sin(t * 0.13) * 0.006) + mx * 0.012;
 
       for (let i = 0; i < tiles.length; i++) {
         const tile = tiles[i];
-        const k2 = reduce
-          ? 1
-          : Math.min(1, Math.max(0, (t - 0.15 - tile.delay) / 1.1));
-        const e = 1 - Math.pow(1 - k2, 3);
-        tile.mat.opacity = tile.mat.map
-          ? e * Math.max(0.34, 0.98 - tile.depth * 0.055)
-          : 0;
-        tile.mesh.position.y = tile.base.y - (1 - e) * 0.9;
-        tile.mesh.position.z = tile.base.z + (1 - e) * 2.2;
+        const d = camZ - tile.z; // distance devant la caméra
+        const near = clamp01((d - 0.7) / 2.1); // on traverse sans rester bloqué dessus
+        const far = clamp01((STEP * 2.5 - d) / (STEP * 0.9)); // la brume avale le fond
+        const intro = reduce ? 1 : clamp01((t - 0.1) / 0.9);
+        const o = Math.min(near, far) * intro;
+        tile.mat.opacity = tile.mat.map ? o : 0;
+        tile.mesh.visible = tile.mat.opacity > 0.004;
       }
 
       renderer.render(scene, camera);
+
+      const nextLevel = Math.max(
+        0,
+        Math.min(LAYERS - 1, Math.round((START_D - camZ) / STEP)),
+      );
+      if (nextLevel !== level) {
+        level = nextLevel;
+        levelCb.current?.(level);
+      }
 
       if (DEBUG) {
         (window as unknown as Record<string, unknown>).__d = {
@@ -264,7 +292,10 @@ export default function Wall({ onReady }: Props) {
           tiles: tiles.length,
           cols,
           rows,
-          z: +camZ.toFixed(2),
+          p: +p.toFixed(3),
+          camZ: +camZ.toFixed(2),
+          level,
+          vis: tiles.filter((x) => x.mesh.visible).length,
           w: renderer.domElement.width,
           h: renderer.domElement.height,
         };
@@ -282,7 +313,7 @@ export default function Wall({ onReady }: Props) {
         t.mesh.geometry.dispose();
         t.mat.dispose();
       });
-      textures.forEach((t) => t?.dispose());
+      sources.forEach((t) => t?.dispose());
       renderer.dispose();
       if (renderer.domElement.parentNode === el) el.removeChild(renderer.domElement);
     };

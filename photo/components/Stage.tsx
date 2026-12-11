@@ -8,10 +8,12 @@ import { categories, copy, detectLocale, type Locale } from "@/lib/i18n";
 const Wall = dynamic(() => import("./Wall"), { ssr: false });
 
 const EASE = [0.76, 0, 0.24, 1] as const;
+const LEVELS = 5;
 
 export default function Stage() {
   const [locale, setLocale] = useState<Locale>("fr");
   const [mounted, setMounted] = useState(false);
+  const [level, setLevel] = useState(0);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -80,25 +82,35 @@ export default function Stage() {
       </header>
 
       <section className="hero" id="top">
-        {mounted && <Wall />}
-        <div className="hero__veil" aria-hidden="true" />
+        <div className="hero__pin">
+          {mounted && <Wall onLevel={setLevel} />}
+          <div className="hero__veil" aria-hidden="true" />
 
-        <div className="hero__in">
-          <motion.h1 className="headline" {...fadeIn(0.15)}>
-            <span>{t.headline[0]}</span>
-            <em>{t.headline[1]}</em>
-          </motion.h1>
-          <motion.ul className="rubriques" {...fadeIn(0.35)}>
-            {t.rubriques.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </motion.ul>
+          <div className="hero__in">
+            <motion.h1 className="headline" {...fadeIn(0.15)}>
+              <span>{t.headline[0]}</span>
+              <em>{t.headline[1]}</em>
+            </motion.h1>
+            <motion.ul className="rubriques" {...fadeIn(0.35)}>
+              {t.rubriques.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </motion.ul>
+          </div>
+
+          <div className="hero__level mono" aria-hidden="true">
+            <span>{String(level + 1).padStart(2, "0")}</span>
+            <i>
+              <b style={{ transform: `scaleX(${(level + 1) / LEVELS})` }} />
+            </i>
+            <span>{String(LEVELS).padStart(2, "0")}</span>
+          </div>
+
+          <motion.div className="hero__scroll" {...fadeIn(0.5)}>
+            <span>{t.scroll}</span>
+            <i aria-hidden="true" />
+          </motion.div>
         </div>
-
-        <motion.div className="hero__scroll" {...fadeIn(0.5)}>
-          <span>{t.scroll}</span>
-          <i aria-hidden="true" />
-        </motion.div>
       </section>
 
       <section className="index" id="series">
