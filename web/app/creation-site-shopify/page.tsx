@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { LandingOffer } from "@/components/pages/LandingOffer";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
-import { ContactCtaTracking } from "@/components/site/ContactCtaTracking";
 import { FloatingCta } from "@/components/site/FloatingCta";
 import { landingShopify as data } from "@/lib/content/landings";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -51,7 +50,6 @@ export default function Page() {
       <main id="main">
         <LandingOffer data={data} />
       </main>
-      <ContactCtaTracking page={PATH} />
 
       <FloatingCta
         sujet={data.cta.subject}

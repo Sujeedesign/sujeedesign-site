@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { BodyClass, bodyClassScript, htmlClassScript } from "@/components/site/body-class";
 import { Analytics } from "@/components/site/analytics";
+import { TrackCtas } from "@/components/site/TrackCtas";
 import { SiteScripts } from "@/components/site/scripts";
 import { EditorGate } from "@/components/editor/editor-gate";
 import { RevealOnRoute } from "@/components/site/RevealOnRoute";
@@ -106,6 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <EditorGate />
         <RevealOnRoute />
         <SiteScripts />
+        <TrackCtas />
         <Analytics />
       </body>
     </html>

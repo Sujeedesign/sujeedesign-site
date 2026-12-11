@@ -10,7 +10,7 @@ vi.mock("next/link", () => ({
 }));
 
 import { IdentiteBriefGenerator } from "@/components/IdentiteBriefGenerator";
-import { ContactCtaTracking } from "@/components/site/ContactCtaTracking";
+import { TrackCtas } from "@/components/site/TrackCtas";
 import { CONSENT_KEY, flushEvents, trackEvent } from "@/lib/analytics";
 
 type GtagWindow = Window & {
@@ -67,7 +67,7 @@ describe("mesure GA4 : file d'attente avant le chargement de gtag", () => {
   });
 });
 
-describe("cta_devis_clique sur les landings prix", () => {
+describe("intentions de contact, sur toutes les pages", () => {
   beforeEach(() => {
     delete (window as GtagWindow).__sdQueue;
     window.localStorage.clear();
@@ -78,7 +78,7 @@ describe("cta_devis_clique sur les landings prix", () => {
     const gtag = poserGtag();
     render(
       <>
-        <ContactCtaTracking page="/creation-site-wordpress" />
+        <TrackCtas />
         <a href="/contact?projet=site" onClick={(event) => event.preventDefault()}>
           Parler de mon projet
         </a>
@@ -91,13 +91,39 @@ describe("cta_devis_clique sur les landings prix", () => {
     fireEvent.click(screen.getByText("Parler de mon projet"));
     expect(gtag).toHaveBeenCalledTimes(1);
     expect(gtag).toHaveBeenCalledWith("event", "cta_devis_clique", {
-      page: "/creation-site-wordpress",
+      page: window.location.pathname,
       cible: "/contact?projet=site",
     });
 
     // Un lien interne ordinaire ne compte pas comme conversion.
     fireEvent.click(screen.getByText("Guide des prix"));
     expect(gtag).toHaveBeenCalledTimes(1);
+  });
+
+  it("distingue le mail et le téléphone, et ignore contact depuis /contact", () => {
+    const gtag = poserGtag();
+    render(
+      <>
+        <TrackCtas />
+        <a href="mailto:hello@sujeedesign.com" onClick={(event) => event.preventDefault()}>
+          Écrire
+        </a>
+        <a href="tel:+33651517463" onClick={(event) => event.preventDefault()}>
+          Appeler
+        </a>
+      </>,
+    );
+
+    fireEvent.click(screen.getByText("Écrire"));
+    expect(gtag).toHaveBeenCalledWith("event", "contact_mail_clique", {
+      page: window.location.pathname,
+    });
+
+    fireEvent.click(screen.getByText("Appeler"));
+    expect(gtag).toHaveBeenCalledTimes(2);
+    expect(gtag).toHaveBeenLastCalledWith("event", "contact_tel_clique", {
+      page: window.location.pathname,
+    });
   });
 });
 
