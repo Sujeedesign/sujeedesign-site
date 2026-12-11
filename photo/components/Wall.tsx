@@ -73,6 +73,7 @@ type Tile = {
   z: number;
   layerZ: number;
   h2: number;
+  layerScale: number;
   baseX: number;
   baseY: number;
   baseRotY: number;
@@ -194,6 +195,7 @@ export default function Wall({ onReady, onLevel }: Props) {
     let arrived = 0;
 
     let tiles: Tile[] = [];
+    let layerGroups: THREE.Group[] = [];
     let built = false;
 
     // une seule texture par image, partagée : les UV sont cuits dans la géométrie
@@ -274,10 +276,11 @@ export default function Wall({ onReady, onLevel }: Props) {
       if (nextCols === cols) return;
 
       tiles.forEach((t) => {
-        group.remove(t.pivot);
         t.mesh.geometry.dispose();
         t.mat.dispose();
       });
+      layerGroups.forEach((lg) => group.remove(lg));
+      layerGroups = [];
       tiles = [];
       cols = nextCols;
       rows = isNarrow ? 4 : 3;
@@ -290,10 +293,20 @@ export default function Wall({ onReady, onLevel }: Props) {
 
       for (let l = 0; l < LAYERS; l++) {
         const layerZ = -l * STEP;
+        // chaque nappe est un groupe mis à l'échelle en direct : le cadrage reste
+        // le même à toutes les distances, donc l'écran est toujours couvert d'un
+        // bord à l'autre au lieu de voir les plans du fond se tasser au centre.
+        const lg = new THREE.Group();
+        lg.position.set(0, 0, layerZ);
+        lg.userData.layerZ = layerZ;
+        group.add(lg);
+        layerGroups.push(lg);
         // toutes les nappes partagent le même cadrage : la taille à l'écran ne
         // dépend que de la distance (f). Un cov qui grandissait avec l envoyait
         // les colonnes extérieures hors du cadre et trouait le fond.
-        const cov = 1.15;
+        // la trame déborde du cadre : les colonnes extérieures sont hors champ,
+        // donc l'écran est couvert jusqu'aux bords au lieu d'un bloc central
+        const cov = 1.6;
         const cellW = (vw * cov) / cols;
         const cellH = (vh * cov) / rows;
         // la trame n'est pas une grille : chaque tirage a sa taille (0.62 a 1.42
@@ -323,23 +336,19 @@ export default function Wall({ onReady, onLevel }: Props) {
                 : (rnd(key, 8) - 0.5) * STEP * 0.4;
             const z = layerZ + jitter + ((rows - 1) / 2 - r) * cellH * 0.35;
 
-            // physique : un tirage deux fois plus loin doit être deux fois plus grand
-            // pour occuper la même surface à l'écran. C'est ce qui garde l'écran couvert
-            // tout en laissant chaque image à sa vraie distance.
-            // la compensation de distance est partielle (exposant 0.55) : physiquement
-            // juste, mais une compensation pleine fait des tuiles lointaines de 6x la
-            // taille écran et multiplie l'overdraw par 20
-            const f = Math.min(
-              1.25,
-              Math.max(0.72, Math.pow((START_D - z) / START_D, 0.2)),
-            );
+            // compensation PLEINE de la distance : chaque nappe est agrandie dans
+            // la même proportion que son éloignement, donc elle occupe la totalité
+            // du cadre à l'écran. Sans ça les plans du fond se tassaient au centre
+            // dans un timbre-poste noir. Le garde-fou de taille (plus bas) empêche
+            // ensuite une image de dépasser la moitié de l'écran à l'approche.
+
 
             // taille propre à chaque tirage : la trame respire, rien n'est aligné
-            const scale = 0.68 + rnd(key, 13) * 0.55;
+            const scale = 0.84 + rnd(key, 13) * 0.52;
             const tileW = cellW * scale;
             const tileH = tileW / 1.5; // 3:2 strict, la hauteur découle de la largeur
-            const w2 = tileW * f;
-            const h2 = tileH * f;
+            const w2 = tileW;
+            const h2 = tileH;
             const geo = new THREE.PlaneGeometry(w2, h2);
 
             // recadrage "cover" de l'image dans la tuile, cuit dans les UV
@@ -360,11 +369,11 @@ export default function Wall({ onReady, onLevel }: Props) {
             mesh.userData.slot = Math.floor(rnd(key, 9) * COUNT);
 
             const x =
-              ((c - (cols - 1) / 2 + shiftX) * cellW +
-                (rnd(key, 4) - 0.5) * cellW * 0.38) * f;
+              (c - (cols - 1) / 2 + shiftX) * cellW +
+              (rnd(key, 4) - 0.5) * cellW * 0.38;
             const y =
-              (((rows - 1) / 2 - r + shiftY) * cellH +
-                (rnd(key, 6) - 0.5) * cellH * 0.34) * f;
+              ((rows - 1) / 2 - r + shiftY) * cellH +
+              (rnd(key, 6) - 0.5) * cellH * 0.34;
 
             // chaque tirage est légèrement pivoté sur lui-même : aucun n'est
             // présenté parfaitement à plat face à la caméra, c'est ce qui donnait
@@ -378,7 +387,8 @@ export default function Wall({ onReady, onLevel }: Props) {
             // une photo, même quand le tirage est devenu grand.
             const side = x >= 0 ? 1 : -1;
             const pivot = new THREE.Group();
-            pivot.position.set(x + (side * w2) / 2, y, z);
+            // z local : le groupe de la nappe porte déjà son layerZ
+            pivot.position.set(x + (side * w2) / 2, y, z - layerZ);
             mesh.position.set((-side * w2) / 2, 0, 0);
             mesh.rotation.y = baseRotY;
             mesh.rotation.x = (rnd(key, 11) - 0.5) * 0.34;
@@ -392,7 +402,7 @@ export default function Wall({ onReady, onLevel }: Props) {
             sha.renderOrder = -1;
             mesh.add(sha);
 
-            group.add(pivot);
+            lg.add(pivot);
             tiles.push({
               pivot,
               mesh,
@@ -400,6 +410,7 @@ export default function Wall({ onReady, onLevel }: Props) {
               z,
               layerZ,
               h2,
+              layerScale: 1,
               baseX: x + (side * w2) / 2,
               baseY: y,
               baseRotY,
@@ -490,6 +501,19 @@ export default function Wall({ onReady, onLevel }: Props) {
 
       // le plan de mise au point voyage avec la caméra, 14 unités devant elle
       const focusZ = camZ - 14;
+      // le cadrage de chaque nappe est recalculé à sa distance réelle : elle garde
+      // la même emprise à l'écran, donc les colonnes extérieures restent dans le
+      // cadre. C'est ce qui supprime le tas d'images au centre.
+      const REF_D = START_D / 1.15;
+      const ls: number[] = [];
+      for (let li = 0; li < layerGroups.length; li++) {
+        const dL = Math.max(0.4, camZ - (layerGroups[li].userData.layerZ as number));
+        // grossissement léger à l'approche (0.7) : la nappe grandit un peu mais
+        // ne remplit jamais l'écran
+        const s = Math.min(3.4, Math.max(0.3, Math.pow(dL / REF_D, 0.7)));
+        layerGroups[li].scale.setScalar(s);
+        ls.push(s);
+      }
       let openMax = 0;
       for (let i = 0; i < tiles.length; i++) {
         const tile = tiles[i];
@@ -507,7 +531,7 @@ export default function Wall({ onReady, onLevel }: Props) {
         tile.pivot.rotation.y = ease * 1.58 * tile.side;
         if (ease > openMax) openMax = ease;
         tile.pivot.position.x = tile.baseX + ease * 1.3 * tile.side;
-        tile.pivot.position.z = tile.z + ease * 1.1;
+        tile.pivot.position.z = tile.z - tile.layerZ + ease * 1.1;
 
         // ---- garde-fou de taille à l'écran ----
         // une image ne dépasse jamais 50 % de la hauteur de l'écran (sinon elle
@@ -516,7 +540,8 @@ export default function Wall({ onReady, onLevel }: Props) {
         // ça marche à toutes les distances, quel que soit l'espacement des nappes.
         if (d > 0.5) {
           const visibleH = 2 * d * TAN_HALF_FOV;
-          const frac = tile.h2 / visibleH;
+          tile.layerScale = ls[Math.round(-tile.layerZ / STEP)] ?? 1;
+          const frac = (tile.h2 * tile.layerScale) / visibleH;
           if (frac > 0.5) tile.mesh.scale.setScalar(0.5 / frac);
           else if (frac < 0.16)
             tile.mesh.scale.setScalar(Math.min(2.2, 0.16 / frac));
