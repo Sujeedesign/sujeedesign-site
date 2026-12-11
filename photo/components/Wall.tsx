@@ -3,13 +3,15 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-const COUNT = 24;
-const URLS = Array.from({ length: COUNT }, (_, i) => `/photos/w${i + 1}.jpg`);
+const COUNT = 16;
+const URLS = Array.from({ length: COUNT }, (_, i) => `/photos/t${i + 1}.jpg`);
 const FOV = 54;
-const LAYERS = 5;
+const LAYERS = 4;
 const STEP = 17; // écart moyen entre deux nappes (chaque tirage est ensuite décalé)
 const START_D = 12; // recul initial : la première nappe remplit l'écran
-const END_D = 10;
+// la caméra s arrête 21,5 unités avant la dernière nappe : on termine sur un mur
+// de photos encore fermées, pas sur du noir
+const END_D = 12;
 
 /** Flou gaussien en disque (16 taps, spirale de Vogel) : un vrai défocus d'objectif. */
 const BLUR_CHUNK = /* glsl */ `
@@ -266,7 +268,7 @@ export default function Wall({ onReady, onLevel }: Props) {
       const h = el.clientHeight || window.innerHeight;
       const aspect = w / h;
       const isNarrow = aspect < 0.9;
-      const nextCols = isNarrow ? 4 : 6;
+      const nextCols = isNarrow ? 2 : 3;
       if (nextCols === cols) return;
 
       tiles.forEach((t) => {
@@ -276,7 +278,7 @@ export default function Wall({ onReady, onLevel }: Props) {
       });
       tiles = [];
       cols = nextCols;
-      rows = isNarrow ? 5 : 4;
+      rows = isNarrow ? 5 : 3;
 
       // une nappe doit couvrir l'écran au moment où la caméra l'aborde :
       // la distance de référence est celle du départ (le cadrage initial)
@@ -288,12 +290,15 @@ export default function Wall({ onReady, onLevel }: Props) {
         const layerZ = -l * STEP;
         // une nappe lointaine est physiquement plus large : elle reste visible
         // dans le champ, donc dans les écarts de la nappe de devant
-        const cov = 1.15 * (1 + 0.5 * l);
+        // la nappe du fond n'est plus énorme : f compense déjà la distance
+        const cov = 1; // toutes les nappes ont la même taille réelle : la perspective suffit
         const cellW = (vw * cov) / cols;
         const cellH = (vh * cov) / rows;
-        // 0.86 : les tuiles ne se touchent plus, l'écart laisse voir la nappe du fond
-        const tileW = cellW * 0.86;
-        const tileH = cellH * 0.86;
+        // format unique : paysage 3:2 exactement. La hauteur se déduit de la largeur,
+        // la tuile ne remplit donc plus la cellule : on respire entre les rangées.
+        const baseW = cellW * 0.9;
+        const focusCol = Math.round((cols - 1) / 2);
+        const focusRow = Math.round((rows - 1) / 2);
         const dense = l === 0 || l === LAYERS - 1; // départ plein, fond bouché
 
         for (let r = 0; r < rows; r++) {
@@ -307,14 +312,17 @@ export default function Wall({ onReady, onLevel }: Props) {
             // décalage d'une demi-cellule d'une nappe à l'autre : les écarts de la nappe
             // de devant ne s'alignent plus sur ceux de la nappe de derrière, donc on la voit
             const shiftX = l % 2 === 0 ? 0 : 0.5;
-            const shiftY = l % 3 === 0 ? 0 : 0.34;
+            const shiftY = l % 2 === 0 ? 0 : 0.5;
             // chaque tirage a sa propre profondeur : plus de « mur » plan.
             // la première nappe ne part que vers l'arrière, sinon des tirages
             // seraient déjà en train de s'ouvrir au premier écran
+            // la première nappe ne part que vers l'arrière (sinon des tirages
+            // s'ouvrent déjà au premier écran), la dernière non plus (sinon le
+            // dernier tableau serait troué quand la caméra s'arrête devant)
             const jitter =
-              l === 0
-                ? -rnd(key, 8) * STEP * 0.85
-                : (rnd(key, 8) - 0.5) * STEP * 0.9;
+              l === 0 || l === LAYERS - 1
+                ? -rnd(key, 8) * 2.4
+                : (rnd(key, 8) - 0.5) * 3.2;
             const z = layerZ + jitter + ((rows - 1) / 2 - r) * cellH * 0.35;
 
             // physique : un tirage deux fois plus loin doit être deux fois plus grand
@@ -323,17 +331,28 @@ export default function Wall({ onReady, onLevel }: Props) {
             // la compensation de distance est partielle (exposant 0.55) : physiquement
             // juste, mais une compensation pleine fait des tuiles lointaines de 6x la
             // taille écran et multiplie l'overdraw par 20
-            const f = Math.min(
-              2.6,
-              Math.max(0.7, Math.pow((START_D - z) / START_D, 0.55)),
-            );
+            // AUCUNE compensation : les tirages ont tous la même taille réelle et
+            // reculent avec la perspective. C'est la physique honnête : une nappe
+            // lointaine paraît plus petite, et quand la caméra arrive dessus elle
+            // reprend exactement la place de la précédente. Compenser la distance
+            // faisait des tirages de 30 unités qui remplissaient l'écran : on avait
+            // l'impression d'être dans la photo.
+            // compensation par NAPPE (et non par tirage) : chaque plan occupe
+            // exactement le cadre quand la caméra l'aborde. Le bruit de profondeur
+            // reste petit, sinon un tirage grossit plus que sa cellule et remplit
+            // l'écran : on a l'impression d'entrer DANS la photo.
+            const f = Math.min(6.5, Math.max(0.8, (START_D - layerZ) / START_D));
 
+            // une image d'accroche par nappe, plus grande : l'œil a un point de chute
+            const isFocus = c === focusCol && r === focusRow;
+            const tileW = baseW * (isFocus ? 1.22 : 0.94);
+            const tileH = tileW / 1.5;
             const w2 = tileW * f;
             const h2 = tileH * f;
             const geo = new THREE.PlaneGeometry(w2, h2);
 
             // recadrage "cover" de l'image dans la tuile, cuit dans les UV
-            const imgAspect = 900 / 1125;
+            const imgAspect = 1.5; // les sources sont désormais en 3:2 exact
             const tileAspect = w2 / h2;
             const rx = tileAspect > imgAspect ? 1 : tileAspect / imgAspect;
             const ry = tileAspect > imgAspect ? imgAspect / tileAspect : 1;
@@ -349,21 +368,26 @@ export default function Wall({ onReady, onLevel }: Props) {
             const mesh = new THREE.Mesh(geo, mat);
             mesh.userData.slot = Math.floor(rnd(key, 9) * COUNT);
 
+            // la grille reste une grille : seule la taille du tirage dépend de sa
+            // distance. Multiplier aussi x et y par f écartait les tirages lointains
+            // hors du cadre et laissait la moitié droite de l'écran vide.
             const x =
-              ((c - (cols - 1) / 2 + shiftX) * cellW +
-                (rnd(key, 4) - 0.5) * cellW * 0.14) * f;
+              (c - (cols - 1) / 2 + shiftX) * cellW +
+              (rnd(key, 4) - 0.5) * cellW * 0.1;
             const y =
-              (((rows - 1) / 2 - r + shiftY) * cellH +
-                (rnd(key, 6) - 0.5) * cellH * 0.14) * f;
+              ((rows - 1) / 2 - r + shiftY) * cellH +
+              (rnd(key, 6) - 0.5) * cellH * 0.1;
 
             const baseRotY = (rnd(key, 10) - 0.5) * 0.06;
             const baseRotZ = (rnd(key, 12) - 0.5) * 0.025;
 
-            // charnière sur le bord intérieur : le tirage s'ouvre comme une porte
+            // charnière sur le bord EXTÉRIEUR : le panneau s'ouvre vers l'extérieur,
+            // sa partie libre s'écarte du centre. La caméra ne traverse jamais une photo,
+            // elle passe dans le couloir laissé vide au milieu.
             const side = x >= 0 ? 1 : -1;
             const pivot = new THREE.Group();
-            pivot.position.set(x - (side * w2) / 2, y, z);
-            mesh.position.set((side * w2) / 2, 0, 0);
+            pivot.position.set(x + (side * w2) / 2, y, z);
+            mesh.position.set((-side * w2) / 2, 0, 0);
             mesh.rotation.y = baseRotY;
             mesh.rotation.x = (rnd(key, 11) - 0.5) * 0.04;
             mesh.rotation.z = baseRotZ;
@@ -382,7 +406,7 @@ export default function Wall({ onReady, onLevel }: Props) {
               mesh,
               mat,
               z,
-              baseX: x - (side * w2) / 2,
+              baseX: x + (side * w2) / 2,
               baseY: y,
               baseRotY,
               baseRotZ,
@@ -481,12 +505,13 @@ export default function Wall({ onReady, onLevel }: Props) {
         const ease = Number.isFinite(FORCE_OPEN)
           ? FORCE_OPEN
           : open * open * (3 - 2 * open);
-        // vraie charnière : le tirage pivote autour de son bord intérieur et
-        // s'efface parce qu'il devient de profil, pas parce qu'on baisse son opacité
-        tile.pivot.rotation.y = -ease * 1.58 * tile.side;
+        // vraie charnière extérieure : le tirage pivote vers l'extérieur et s'efface
+        // parce qu'il devient de profil, pas parce qu'on baisse son opacité.
+        // sa partie libre s'écarte du centre : le couloir de la caméra reste vide.
+        tile.pivot.rotation.y = ease * 1.58 * tile.side;
         if (ease > openMax) openMax = ease;
-        tile.pivot.position.x = tile.baseX + ease * 0.5 * tile.side;
-        tile.pivot.position.z = tile.z + ease * 1.1;
+        tile.pivot.position.x = tile.baseX + ease * 1.15 * tile.side;
+        tile.pivot.position.z = tile.z + ease * 0.6;
 
         // pas de fondu à l'approche : le tirage reste pleinement opaque
         const intro = reduce ? 1 : clamp01((t - 0.1) / 0.9);
@@ -510,7 +535,7 @@ export default function Wall({ onReady, onLevel }: Props) {
 
       const nextLevel = Math.max(
         0,
-        Math.min(LAYERS - 1, Math.round((START_D - camZ) / STEP)),
+        Math.min(LAYERS - 1, Math.round(p * (LAYERS - 1))),
       );
       if (nextLevel !== level) {
         level = nextLevel;
@@ -531,6 +556,10 @@ export default function Wall({ onReady, onLevel }: Props) {
           vis: tiles.filter((x) => x.mesh.visible).length,
           blurMax: +Math.max(...tiles.map((x) => x.blur.value)).toFixed(4),
           openMax: +openMax.toFixed(2),
+          near: tiles
+            .map((x) => ({ d: +(camZ - x.z).toFixed(1), op: +x.mat.opacity.toFixed(2) }))
+            .sort((a, b) => a.d - b.d)
+            .slice(0, 4),
           w: renderer.domElement.width,
           h: renderer.domElement.height,
         };

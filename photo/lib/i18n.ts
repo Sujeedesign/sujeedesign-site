@@ -22,7 +22,7 @@ export const categories: Record<Locale, Categorie[]> = {
 export const copy = {
   fr: {
     nav: { series: "Séries", about: "À propos", contact: "Contact" },
-    headline: ["Vingt-quatre images.", "Aucune au même endroit."],
+    headline: ["Seize images.", "Aucune au même endroit."],
     rubriques: ["Portrait", "Paysage", "Produit", "Nuit"],
     scroll: "Défiler pour entrer",
     indexTitle: "Séries",
@@ -43,7 +43,7 @@ export const copy = {
   },
   en: {
     nav: { series: "Series", about: "About", contact: "Contact" },
-    headline: ["Twenty-four images.", "No two in the same place."],
+    headline: ["Sixteen images.", "No two in the same place."],
     rubriques: ["Portrait", "Landscape", "Product", "Night"],
     scroll: "Scroll to enter",
     indexTitle: "Series",
