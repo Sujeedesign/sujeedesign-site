@@ -743,7 +743,9 @@ export function GuideTendances2027() {
                   <Link href={routes.landingShopify}>boutique Shopify</Link> à
                   4 000 €. Ces repères viennent de notre{" "}
                   <Link href={routes.guidePrixSite}>guide des prix d&apos;un site</Link>, pas
-                  d&apos;une moyenne d&apos;agence. Pour voir comment ces postes se
+                  d&apos;une moyenne d&apos;agence, et le{" "}
+                  <Link href={routes.calculateurBudgetSite}>calculateur de budget site</Link>{" "}
+                  en donne le total selon vos options. Pour voir comment ces postes se
                   traduisent en prestation :{" "}
                   <Link href={serviceHref("site-ecommerce")}>
                     création de site web et e-commerce

@@ -68,10 +68,10 @@ export const faqItems = [
 ];
 
 const SOMMAIRE = [
-  { href: "#paliers", label: "Les quatre paliers" },
+  { href: "#paliers", label: "Combien coûte un site vitrine" },
   { href: "#prix", label: "Ce qui fait monter le prix" },
   { href: "#recurrent", label: "Les coûts récurrents" },
-  { href: "#marche", label: "Les prix moyens du marché" },
+  { href: "#marche", label: "Les prix du marché" },
   { href: "#nos-prix", label: "Nos prix" },
   { href: "#temps", label: "Le temps de travail" },
   { href: "#devis", label: "Ce qu'un devis doit contenir" },
@@ -276,6 +276,11 @@ export function GuidePrixSite() {
               observés sur le marché français en novembre 2026, les coûts récurrents que
               personne n&apos;annonce, et les prix pratiqués ici.
             </p>
+            <p className="intro">
+              Pour situer votre cas en trente secondes, le{" "}
+              <Link href={routes.calculateurBudgetSite}>calculateur de budget site</Link> additionne
+              un palier et des options, borne à borne, sans laisser d&apos;e-mail.
+            </p>
           </div>
         </div>
       </header>
@@ -310,7 +315,7 @@ export function GuidePrixSite() {
                   alt="Ordinateur portable ouvert sur la page d'accueil d'un site, sur un bureau clair."
                   caption="Un site se juge sur mobile, sur ce qu'il permet de faire, et sur ce qu'il coûte chaque mois une fois en ligne."
                 />
-                <h2 id="paliers">Les quatre paliers</h2>
+                <h2 id="paliers">Combien coûte un site vitrine : les quatre paliers</h2>
                 <p>
                   Le prix d&apos;un site ne monte pas avec le nombre de pages, il monte avec
                   ce qu&apos;on demande au site. Un site de vingt pages remplies à partir d&apos;un
@@ -392,7 +397,7 @@ export function GuidePrixSite() {
                   constructeurs en ligne : elles incluent l&apos;outil, pas le travail.
                 </p>
 
-                <h2 id="marche">Les prix moyens du marché</h2>
+                <h2 id="marche">Prix d&apos;un site internet : les repères du marché</h2>
                 <p>
                   Repères moyens constatés en novembre 2026, hors taxes, tous prestataires
                   confondus. Les prix affichés et les budgets réellement signés ne racontent pas
@@ -436,7 +441,9 @@ export function GuidePrixSite() {
                 <p>
                   Tarifs du studio, hors taxes, en novembre 2026. Ce sont des prix de départ :
                   le devis les précise selon le nombre de modèles de pages et les
-                  fonctionnalités demandées.
+                  fonctionnalités demandées. Le{" "}
+                  <Link href={routes.calculateurBudgetSite}>calculateur de budget site</Link>{" "}
+                  montre directement le total d&apos;une offre et de ses options.
                 </p>
                 <div className={styles.tableWrap}>
                   <table className={styles.table}>
@@ -545,7 +552,9 @@ export function GuidePrixSite() {
                   <Link href={routes.guideAgenceFreelance}>agence ou freelance</Link> aide à
                   choisir à qui confier le projet. Le{" "}
                   <Link href={routes.calculateurBudgetIdentite}>calculateur de budget</Link>{" "}
-                  chiffre de son côté une identité complète, souvent le préalable à un site.
+                  chiffre de son côté une identité complète, souvent le préalable à un site, et le{" "}
+                  <Link href={routes.calculateurBudgetSite}>calculateur de budget site</Link>{" "}
+                  donne la fourchette d&apos;un site, d&apos;une boutique ou d&apos;une refonte.
                 </p>
 
                 <Faq items={faqItems} />
