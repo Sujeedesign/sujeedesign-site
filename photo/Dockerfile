@@ -1,15 +1,15 @@
 # Image de production du site photographie.
-# Le contexte de build est la racine du dépôt : Coolify pointe /photo.
+# Contexte de build = dossier /photo (base_directory Coolify).
 FROM node:22-alpine AS deps
 WORKDIR /app
-COPY photo/package.json photo/package-lock.json ./
+COPY package.json package-lock.json ./
 RUN npm ci
 
 FROM node:22-alpine AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
-COPY photo/ ./
+COPY . ./
 RUN npm run build
 
 FROM node:22-alpine AS runner
