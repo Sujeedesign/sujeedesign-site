@@ -93,7 +93,7 @@ export default function Experience({ progress, onIndex, onReady, portrait }: Sce
           material.map = tex;
           material.needsUpdate = true;
           loaded += 1;
-          if (loaded === COUNT) onReady();
+          if (loaded === 1) onReady();
         },
         undefined,
         () => {
@@ -144,7 +144,8 @@ export default function Experience({ progress, onIndex, onReady, portrait }: Sce
         mesh.position.y = -pointer.y * 0.04 * (1 + Math.abs(offset) * 0.2);
         mesh.rotation.z = offset * 0.012;
         mesh.scale.setScalar(scale);
-        materials[i].opacity = w * w * Math.min(1, t * 0.9 + 0.15);
+        // Une texture absente rendrait un plan blanc : on garde l'opacité à zéro.
+        materials[i].opacity = materials[i].map ? w * w * Math.min(1, t * 0.9 + 0.15) : 0;
         mesh.visible = w > 0.004;
       }
 
