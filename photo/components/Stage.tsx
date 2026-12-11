@@ -35,6 +35,8 @@ export default function Stage() {
     if (saved === "fr" || saved === "en") setLocale(saved);
   }, [mounted]);
 
+  const handleReady = useCallback(() => setReady(true), []);
+
   const changeLocale = useCallback((next: Locale) => {
     setLocale(next);
     window.localStorage.setItem("photo-locale", next);
@@ -48,33 +50,44 @@ export default function Stage() {
     let target = 0;
     let current = 0;
 
-    const compute = () => {
-      const zone = Math.max(1, 4 * window.innerHeight);
-      const value = Math.min(1, Math.max(0, window.scrollY / zone));
-      target = value;
-      setScrolled(window.scrollY > 40);
-      setEndReached(window.scrollY > zone + window.innerHeight * 0.55);
-    };
+    let wasScrolled = false;
+    let wasEnd = false;
+    let prev = performance.now();
 
-    const loop = () => {
-      current += (target - current) * 0.12;
+    // La position est relue à chaque frame : indépendant des évènements de scroll.
+    const loop = (now: number) => {
+      const dt = Math.min(0.12, Math.max(0.001, (now - prev) / 1000));
+      prev = now;
+
+      const zone = Math.max(1, 4 * window.innerHeight);
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const y = window.scrollY;
+
+      target = Math.min(1, Math.max(0, y / zone));
+      current += (target - current) * (1 - Math.exp(-dt * 9));
       progress.current = current;
       if (bar.current) bar.current.style.transform = `scaleX(${current.toFixed(4)})`;
+
+      const scrolled = y > 40;
+      if (scrolled !== wasScrolled) {
+        wasScrolled = scrolled;
+        setScrolled(scrolled);
+      }
+      const end = y > maxScroll - window.innerHeight * 0.7;
+      if (end !== wasEnd) {
+        wasEnd = end;
+        setEndReached(end);
+      }
+
       raf = requestAnimationFrame(loop);
     };
 
-    const onResize = () => {
-      setPortrait(window.innerWidth / window.innerHeight < 0.85);
-      compute();
-    };
+    const onResize = () => setPortrait(window.innerWidth / window.innerHeight < 0.85);
 
-    compute();
     raf = requestAnimationFrame(loop);
-    window.addEventListener("scroll", compute, { passive: true });
     window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", compute);
       window.removeEventListener("resize", onResize);
     };
   }, [mounted]);
@@ -85,7 +98,7 @@ export default function Stage() {
 
   return (
     <>
-      {mounted && <Experience progress={progress} onIndex={setIndex} onReady={() => setReady(true)} portrait={portrait} />}
+      {mounted && <Experience progress={progress} onIndex={setIndex} onReady={handleReady} portrait={portrait} />}
 
       <div className="scrim scrim-top" aria-hidden="true" />
       <div className="scrim scrim-bottom" aria-hidden="true" />
@@ -127,11 +140,6 @@ export default function Stage() {
 
       {/* Légende courante */}
       <div className="caption">
-        <div className="counter">
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <i />
-          <span className="dim">{String(COUNT).padStart(2, "0")}</span>
-        </div>
         <AnimatePresence mode="wait">
           <motion.div
             key={index + locale}
@@ -140,6 +148,11 @@ export default function Stage() {
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
             transition={{ duration: reduce ? 0.15 : 0.6, ease: EASE }}
           >
+            <div className="counter">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <i />
+              <span className="dim">{String(COUNT).padStart(2, "0")}</span>
+            </div>
             <h1 className="title">{serie.titre}</h1>
             <p className="meta">{serie.lieu}</p>
           </motion.div>
