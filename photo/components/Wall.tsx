@@ -52,8 +52,21 @@ const BLUR_CHUNK = /* glsl */ `
     float rim = mix( 0.78, 1.0, smoothstep( 0.0, 0.055, edge ) );
     float shade = vertical * rim;
 
+    // ---- silhouette floue ----
+    // le flou ne touchait que le contenu du tirage : le bord du plan restait
+    // une arête au cutter. Un défocus réel étale aussi le contour. On estompe
+    // donc l'alpha sur la même largeur que la dispersion du flou, ce qui fond
+    // le tirage dans le noir au lieu de le découper net.
+    float feather = uBlur * 1.6;
+    float silhouette = feather > 0.0005
+      ? smoothstep( 0.0, feather, edge )
+      : 1.0;
+
     gTileColor = vec4( sampledDiffuseColor.rgb * shade, 1.0 );
-    diffuseColor *= vec4( sampledDiffuseColor.rgb * shade, sampledDiffuseColor.a );
+    diffuseColor *= vec4(
+      sampledDiffuseColor.rgb * shade,
+      sampledDiffuseColor.a * silhouette
+    );
   #endif
 `;
 
