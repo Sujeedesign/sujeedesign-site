@@ -8,7 +8,7 @@ import { categories, copy, detectLocale, type Locale } from "@/lib/i18n";
 const Wall = dynamic(() => import("./Wall"), { ssr: false });
 
 const EASE = [0.76, 0, 0.24, 1] as const;
-const LEVELS = 4;
+const LEVELS = 5;
 
 export default function Stage() {
   const [locale, setLocale] = useState<Locale>("fr");
