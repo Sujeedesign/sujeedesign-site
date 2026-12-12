@@ -57,8 +57,11 @@ export default function Shoot({ locale }: { locale: Locale }) {
       if (!v.duration && (v.error || v.networkState === 3)) setMissing(true);
     }, 1500);
 
+    // si la page s'ouvre déjà sur la section (ancre, rechargement au milieu),
+    // la tête de lecture doit partir de la bonne image, pas de zéro
+    let cur = scrollYProgress.get() * Math.max(0, (v.duration || 0) - 0.05);
+
     let raf = 0;
-    let cur = 0;
     let inView = false;
     let last = performance.now();
 
