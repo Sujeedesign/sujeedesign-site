@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { categories, copy, detectLocale, type Locale } from "@/lib/i18n";
+import Shoot from "./Shoot";
 
 const Wall = dynamic(() => import("./Wall"), { ssr: false });
 
@@ -86,6 +87,9 @@ export default function Stage() {
           {mounted && <Wall onLevel={setLevel} />}
           <div className="hero__veil" aria-hidden="true" />
 
+          {/* sortie du mur : la paroi s'éteint dans le noir avant la vidéo */}
+          <div className="hero__outro" aria-hidden="true" />
+
           <div className="hero__in">
             <motion.h1 className="headline" {...fadeIn(0.15)}>
               <span>{t.headline[0]}</span>
@@ -106,12 +110,16 @@ export default function Stage() {
             <span>{String(LEVELS).padStart(2, "0")}</span>
           </div>
 
-          <motion.div className="hero__scroll" {...fadeIn(0.5)}>
-            <span>{t.scroll}</span>
-            <i aria-hidden="true" />
-          </motion.div>
+          <div className="hero__cue">
+            <motion.div className="hero__scroll" {...fadeIn(0.5)}>
+              <span>{t.scroll}</span>
+              <i aria-hidden="true" />
+            </motion.div>
+          </div>
         </div>
       </section>
+
+      <Shoot locale={locale} />
 
       <section className="index" id="series">
         <div className="index__head">

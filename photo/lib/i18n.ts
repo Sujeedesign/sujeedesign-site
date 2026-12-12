@@ -40,6 +40,13 @@ export const copy = {
     place: "Paris 11e",
     rights: "Tous droits réservés",
     alt: "Photographie de Sujee Design",
+    shoot: {
+      kicker: "Prise de vue",
+      title: ["Viser.", "Cadrer.", "Déclencher."],
+      sub: "Chaque image commence par un regard. Portrait, paysage, produit, nuit.",
+      cta: "Travaillons ensemble",
+      hint: "Défiler pour déclencher",
+    },
   },
   en: {
     nav: { series: "Series", about: "About", contact: "Contact" },
@@ -61,6 +68,13 @@ export const copy = {
     place: "Paris 11e",
     rights: "All rights reserved",
     alt: "Photography by Sujee Design",
+    shoot: {
+      kicker: "Taking the shot",
+      title: ["Aim.", "Frame.", "Release."],
+      sub: "Every image begins with a look. Portrait, landscape, product, night.",
+      cta: "Let us work together",
+      hint: "Scroll to shoot",
+    },
   },
 } as const;
 

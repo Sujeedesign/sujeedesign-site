@@ -7,11 +7,19 @@ const COUNT = 16;
 const URLS = Array.from({ length: COUNT }, (_, i) => `/photos/t${i + 1}.jpg`);
 const FOV = 54;
 const LAYERS = 5;
-const STEP = 32; // écart entre deux nappes : du volume sans trous noirs
-const START_D = 22; // recul initial : assez loin pour que rien ne soit deja ouvert
+// écart entre deux nappes : c'est l'air sur l'axe Z. 32 tassait encore les plans
+// les uns sur les autres ; 46 laisse le temps de voir une nappe s'ouvrir, de
+// traverser le vide, puis d'aborder la suivante.
+const STEP = 46;
+const START_D = 31; // recul initial : assez loin pour que rien ne soit deja ouvert
 // la caméra s'arrête aussi loin de la dernière nappe qu'elle n'en part :
 // le dernier tableau est cadré comme le premier, pas collé à l'objectif
-const END_D = 22;
+const END_D = 31;
+// fenêtre d'ouverture d'un tirage, en unités de profondeur : il commence à
+// pivoter à 28 unités de l'objectif et n'est de profil qu'à 11. Plus la fenêtre
+// est large, plus la disparition est lente à l'écran.
+const OPEN_FROM = 28;
+const OPEN_FULL = 11;
 
 /** Flou gaussien en disque (16 taps, spirale de Vogel) : un vrai défocus d'objectif. */
 const BLUR_CHUNK = /* glsl */ `
@@ -112,6 +120,8 @@ export default function Wall({ onReady, onLevel }: Props) {
         antialias: true,
         alpha: false,
         powerPreference: "high-performance",
+        // seulement pour les mesures de couverture en dev (?px)
+        preserveDrawingBuffer: window.location.search.includes("px"),
       });
     } catch {
       return; // pas de WebGL : on garde le hero noir, les sections restent lisibles
@@ -272,6 +282,8 @@ export default function Wall({ onReady, onLevel }: Props) {
       const h = el.clientHeight || window.innerHeight;
       const aspect = w / h;
       const isNarrow = aspect < 0.9;
+      // sur mobile la trame est plus dense : 10 tirages par nappe au lieu de 8,
+      // sinon le cadre est troué de grandes zones noires entre les images
       const nextCols = isNarrow ? 2 : 4;
       if (nextCols === cols) return;
 
@@ -283,7 +295,7 @@ export default function Wall({ onReady, onLevel }: Props) {
       layerGroups = [];
       tiles = [];
       cols = nextCols;
-      rows = isNarrow ? 4 : 3;
+      rows = isNarrow ? 5 : 3;
 
       // une nappe doit couvrir l'écran au moment où la caméra l'aborde :
       // la distance de référence est celle du départ (le cadrage initial)
@@ -306,7 +318,7 @@ export default function Wall({ onReady, onLevel }: Props) {
         // les colonnes extérieures hors du cadre et trouait le fond.
         // la trame déborde du cadre : les colonnes extérieures sont hors champ,
         // donc l'écran est couvert jusqu'aux bords au lieu d'un bloc central
-        const cov = 1.62;
+        const cov = isNarrow ? 1.86 : 1.62;
         const cellW = (vw * cov) / cols;
         const cellH = (vh * cov) / rows;
         // la trame n'est pas une grille : chaque tirage a sa taille (0.62 a 1.42
@@ -457,6 +469,8 @@ export default function Wall({ onReady, onLevel }: Props) {
     let frames = 0;
     let raf = 0;
     let level = -1;
+    let lastOutro = -1;
+    let lastHud = -1;
 
     const smooth = (v: number) => v * v * (3 - 2 * v); // ease-in-out doux
     const TAN_HALF_FOV = Math.tan((FOV / 2) * (Math.PI / 180));
@@ -522,7 +536,9 @@ export default function Wall({ onReady, onLevel }: Props) {
         // ---- ouverture : la tuile pivote pour laisser passer la caméra ----
         // la nappe commence à s'ouvrir de loin : on voit les tirages pivoter
         // sur le côté bien avant que l'objectif ne les touche
-        const open = clamp01((22 - d) / 10); // de profil a 12 unites, avant de devenir enorme
+        // ouverture étalée sur OPEN_FROM - OPEN_FULL unités : le tirage se met de
+        // profil bien avant que l'objectif ne l'atteigne, donc il ne "pop" plus
+        const open = clamp01((OPEN_FROM - d) / (OPEN_FROM - OPEN_FULL));
         const ease = Number.isFinite(FORCE_OPEN)
           ? FORCE_OPEN
           : open * open * (3 - 2 * open);
@@ -544,7 +560,7 @@ export default function Wall({ onReady, onLevel }: Props) {
           const frac = (tile.h2 * tile.layerScale) / visibleH;
           if (frac > 0.5) tile.mesh.scale.setScalar(0.5 / frac);
           else if (frac < 0.16)
-            tile.mesh.scale.setScalar(Math.min(2.2, 0.16 / frac));
+            tile.mesh.scale.setScalar(Math.min(2.8, 0.16 / frac));
           else tile.mesh.scale.setScalar(1);
         }
 
@@ -575,6 +591,20 @@ export default function Wall({ onReady, onLevel }: Props) {
         0,
         Math.min(LAYERS - 1, Math.round((START_D - camZ) / STEP)),
       );
+      // sortie du mur : les derniers 10 % de la travée éteignent la paroi pour
+      // que la coupe vers la vidéo se fasse dans le noir, pas sur une photo
+      const heroEl = (el.closest(".hero") as HTMLElement | null) ?? el;
+      // le titre du hero s'efface dès qu'on entre dans la paroi : la traversée
+      // doit rester une image, pas un titre collé dessus pendant onze écrans
+      const hud = 1 - clamp01((p - 0.05) / 0.14);
+      const outro = clamp01((p - 0.88) / 0.11);
+      if (Math.abs(outro - lastOutro) > 0.004 || Math.abs(hud - lastHud) > 0.004) {
+        lastOutro = outro;
+        lastHud = hud;
+        heroEl.style.setProperty("--outro", outro.toFixed(3));
+        heroEl.style.setProperty("--hud", hud.toFixed(3));
+      }
+
       if (nextLevel !== level) {
         level = nextLevel;
         levelCb.current?.(level);
