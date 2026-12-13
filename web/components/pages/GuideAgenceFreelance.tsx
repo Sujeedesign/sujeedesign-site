@@ -75,6 +75,7 @@ const SOMMAIRE = [
   { href: "#grille", label: "La grille de décision" },
   { href: "#cas", label: "Trois projets réels" },
   { href: "#budget", label: "Ce que ça coûte" },
+  { href: "#delai", label: "Le délai selon le format" },
   { href: "#questions", label: "Les questions à poser" },
   { href: "#faq", label: "Questions fréquentes" },
 ];
@@ -502,6 +503,23 @@ export function GuideAgenceFreelance() {
                   prestataires. Un projet réduit mené par une seule personne laisse des fichiers
                   propres et une marque utilisable. Le même projet découpé entre trois
                   intervenants qui ne se parlent pas laisse trois morceaux à recoller.
+                </p>
+
+                <h2 id="delai">Ce que le format change sur le délai</h2>
+                <p>
+                  Le délai se joue à deux endroits : avant le devis, et pendant la production.
+                  Avant, comptez trois à dix jours pour une proposition sérieuse dans les deux
+                  camps. Pendant, c&apos;est le nombre de personnes à synchroniser qui fait la
+                  différence. À ma grille, une identité de marque demande environ quatre jours de
+                  travail, un site vitrine avec identité une dizaine, une boutique Shopify avec
+                  shooting neuf. Ce sont des jours de production, pas des jours calendaires : un
+                  projet mené seul attend parfois le créneau suivant, là où une agence annonce une
+                  à trois semaines de mise en route pour briefer ses équipes.
+                </p>
+                <p>
+                  La question utile n&apos;est donc pas « qui va le plus vite » mais « quelle date
+                  est tenue si quelqu&apos;un tombe malade ». Demandez un calendrier écrit, avec
+                  les validations de votre côté : la moitié des retards vient de là.
                 </p>
 
                 <h2 id="questions">Les questions à poser avant de signer</h2>
