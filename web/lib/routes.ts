@@ -38,7 +38,7 @@ export const routes = {
   /** Guide de prix de la charte graphique (P10). */
   guidePrixCharte: "/guides/prix-charte-graphique",
   /** Guide : agence ou freelance, comment choisir. */
-  guideAgenceFreelance: "/guides/agence-ou-freelance",
+  guideAgenceFreelance: "/guides/agence-ou-graphiste-freelance",
   /** Guide D2 : logo, plateforme, freelance ou studio. */
   guideLogoOptions: "/guides/logo-studio-freelance-plateforme",
   /** Guide des tendances web design 2027. */

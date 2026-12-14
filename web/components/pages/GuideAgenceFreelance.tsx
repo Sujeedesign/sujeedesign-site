@@ -9,7 +9,12 @@ import {
 } from "./GuideIllu";
 
 /**
- * Page /guides/agence-ou-freelance (D1).
+ * Page /guides/agence-ou-graphiste-freelance (D1).
+ *
+ * L'ancienne adresse /guides/agence-ou-freelance n'a jamais été crawlée par
+ * Google, ni indexée, malgré neuf demandes d'indexation manuelles du 5 au
+ * 14 décembre 2026. Même remède que pour /services : nouvelle adresse et
+ * redirection 301, plutôt que d'attendre un crawl qui n'arrive pas.
  *
  * Guide de décision : à qui confier un projet de marque. Même grammaire que les
  * guides de prix (bloc « En bref », sommaire, tableaux, FAQ). Aucun chiffre de

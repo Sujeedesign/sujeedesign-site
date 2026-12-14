@@ -81,6 +81,15 @@ const nextConfig: NextConfig = {
       // /services malgré une dizaine de demandes manuelles. Les fiches
       // /services/<slug>, elles, restent en place et ne sont pas concernées.
       { source: "/services", destination: "/prestations", statusCode: 301 },
+      // Guide « agence ou freelance » renommé : Google n'a jamais crawlé
+      // /guides/agence-ou-freelance (état « Détectée, non indexée », aucune
+      // récupération du 12 nov. au 14 déc. 2026) malgré neuf demandes
+      // d'indexation. Nouvelle adresse, et l'ancienne redirige en 301.
+      {
+        source: "/guides/agence-ou-freelance",
+        destination: "/guides/agence-ou-graphiste-freelance",
+        statusCode: 301,
+      },
       // Préversion /v5 : chaque page rejoint son équivalent à la racine.
       { source: "/v5", destination: "/", statusCode: 301 },
       { source: "/v5/index.html", destination: "/", statusCode: 301 },
