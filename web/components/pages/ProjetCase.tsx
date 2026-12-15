@@ -21,6 +21,24 @@ export function ProjetCase({ project, projects }: { project: Project; projects: 
   const related = relatedProjects(project, 2, projects);
   const videos = projectVideos[project.slug] ?? [];
   const films = videos[0]?.section;
+  // Une fiche qui a un film le montre avant sa galerie : la vidéo ouvre la
+  // présentation, les visuels l'éclairent ensuite.
+  const gallery = project.images.length ? (
+    <div className="pj-gallery">
+      {project.images.map((image, index) => (
+        <figure className="pj-fig" key={image.src}>
+          <img
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading={index === 0 ? "eager" : "lazy"}
+            decoding="async"
+          />
+        </figure>
+      ))}
+    </div>
+  ) : null;
   const meta = [
     { label: "Client", value: project.client },
     { label: "Année", value: project.year },
@@ -47,20 +65,7 @@ export function ProjetCase({ project, projects }: { project: Project; projects: 
               </div>
             ))}
           </dl>
-          <div className="pj-gallery">
-            {project.images.map((image, index) => (
-              <figure className="pj-fig" key={image.src}>
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                />
-              </figure>
-            ))}
-          </div>
+          {videos.length ? null : gallery}
         </div>
       </header>
 
@@ -103,6 +108,12 @@ export function ProjetCase({ project, projects }: { project: Project; projects: 
               </div>
             </div>
           </div>
+        </section>
+      ) : null}
+
+      {videos.length && gallery ? (
+        <section className="section pj-galerie" aria-label={`Visuels du projet ${project.name}`}>
+          <div className="wrap">{gallery}</div>
         </section>
       ) : null}
 

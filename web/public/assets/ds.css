@@ -392,6 +392,10 @@ body.has-dark-hero .nav:not(.scrolled) .nav-drop__btn[aria-current]{
 .pj-fig + .pj-fig{ margin-top: 0; }
 .pj-fig img{ border-radius: 0; }
 
+/* Galerie placée après le film : le film ouvre la fiche, la galerie suit. */
+.pj-galerie{ padding-top: 0; }
+.pj-galerie .pj-gallery{ margin-top: 0; }
+
 /* ============================================================
    Page projet : lecteur des films MP4
    ============================================================ */
