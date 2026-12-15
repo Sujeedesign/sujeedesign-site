@@ -723,7 +723,10 @@ def _propositions_cartes(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             {
                 "slug": slug,
                 "nom": nom,
-                "url": f"/propositions/{slug}/",
+                # le back office vit sur admin.sujeedesign.com ; les propositions
+                # sont servies par la vitrine Next (sujeedesign.com/propositions).
+                # Un chemin relatif tombait donc en 404 côté admin.
+                "url": f"{settings_module.public_base_url()}/propositions/{slug}/",
                 "vues": int(row.get("vues") or 0),
                 "visiteurs": int(row.get("visiteurs") or 0),
                 "derniere": _paris_datetime(row.get("derniere") or ""),

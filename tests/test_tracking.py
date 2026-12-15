@@ -74,7 +74,9 @@ def test_le_tableau_de_bord_affiche_les_propositions(client: TestClient) -> None
     page = client.get("/admin")
     assert page.status_code == 200
     assert "Propositions clients" in page.text
-    assert "/propositions/n2e/" in page.text
+    # le lien doit viser la vitrine, pas admin.sujeedesign.com (404 sur /propositions)
+    assert "https://sujeedesign.com/propositions/n2e/" in page.text
+    assert 'href="/propositions/n2e/"' not in page.text
     assert "1 vue" in page.text
 
 
