@@ -13,7 +13,7 @@ import {
 } from "@/lib/structured-data";
 
 const PATH = routes.guideQuelleIA;
-const DATE = "2026-12-15";
+const DATE = "2026-12-08";
 
 export const metadata: Metadata = pageMetadata(pageMeta, PATH);
 
