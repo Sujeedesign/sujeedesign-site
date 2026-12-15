@@ -26,6 +26,24 @@
         ],
         "createdAt": "2026-11-27T07:18:08.800Z",
         "reason": "L171 = .hpack::before, bande haute 7px du packshot hero (maquette de packaging degradee), pas un filet lateral de carte. Element de la DA v5 de Sujee, finding anterieur a la session (attribution unknown) remonte parce que seule la feuille a ete touchee aujourd'hui."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "web/public/assets/site.css"
+        ],
+        "createdAt": "2026-12-15T02:42:19.983Z",
+        "reason": "L2819 = .ig__play::after, triangle de lecture CSS (border-left 12px var(--bone) sur un pseudo-element 0x0 dans un bouton rond). Ce n'est pas un filet lateral de carte, finding anterieur a la session."
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "web/public/assets/site.css"
+        ],
+        "createdAt": "2026-12-15T02:42:19.995Z",
+        "reason": "L2820-2821 = .ig__play::after, bordures transparentes du triangle de lecture CSS. Aucun accent ni coin arrondi sur cet element (le parent est un bouton rond). Finding anterieur a la session."
       }
     ]
   }
