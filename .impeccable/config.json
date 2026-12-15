@@ -7,7 +7,7 @@
         "rule": "overused-font",
         "value": "space grotesk",
         "createdAt": "2026-11-23T08:29:54.182Z",
-        "reason": "Paire typographique de marque documentee en tete de site.css depuis la v5 : Bricolage Grotesque en display, Space Grotesk en texte. Finding anterieur a la session (attribution unknown), choix de DA de Sujee, pas un defaut generatif."
+        "reason": "Typographie du systeme de marque Sujee Design documentee dans web/public/assets/site.css : Bricolage Grotesque en display, Space Grotesk en texte, Space Mono en mono. Choix anterieur a cette session (ligne 654 = footer existant), pas une police introduite par le changement Harmozo."
       },
       {
         "rule": "side-tab",
