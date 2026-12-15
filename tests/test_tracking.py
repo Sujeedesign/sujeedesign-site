@@ -114,9 +114,20 @@ def test_limiteur_refuse_au_dela_de_120_appels_par_heure(client: TestClient) -> 
 
 def test_une_proposition_demandee_au_back_office_renvoie_vers_la_vitrine(client: TestClient) -> None:
     """Un favori admin.sujeedesign.com/propositions/n2e/ ne doit plus finir en 404."""
-    reponse = client.get("/propositions/n2e/?utm_source=mail", follow_redirects=False)
+    # sur le domaine admin, le middleware réécrit tout en /admin/... : on vérifie
+    # que la proposition échappe à cette réécriture
+    reponse = client.get(
+        "/propositions/n2e/?utm_source=mail",
+        headers={"host": "admin.sujeedesign.com"},
+        follow_redirects=False,
+    )
     assert reponse.status_code == 308
     assert reponse.headers["location"] == "https://sujeedesign.com/propositions/n2e/?utm_source=mail"
+
+    # la liste nue reste celle du back office (redirection vers /propositions)
+    liste = client.get("/propositions/", headers={"host": "admin.sujeedesign.com"}, follow_redirects=False)
+    assert liste.status_code == 307
+    assert liste.headers["location"].endswith("/propositions")
 
 
 def test_page_propositions_exige_une_session(client: TestClient) -> None:

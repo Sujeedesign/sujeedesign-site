@@ -120,7 +120,12 @@ class AdminRootRewrite:
                     })
                     await send({"type": "http.response.body", "body": b""})
                     return
-                if not path.startswith(self.PASSTHROUGH):
+                # `/propositions/<slug>/` désigne une page de la vitrine : on laisse
+                # le routeur faire le renvoi vers sujeedesign.com. Seule la liste
+                # nue `/propositions` reste au back office.
+                if path.startswith("/propositions/") and len(path) > len("/propositions/"):
+                    pass
+                elif not path.startswith(self.PASSTHROUGH):
                     scope = dict(scope)
                     scope["path"] = "/admin" if path in ("", "/") else "/admin" + path
                     scope["raw_path"] = scope["path"].encode()
