@@ -1,5 +1,6 @@
 import type { HomeContent } from "@/lib/content/schema";
 import { coverOf, getProject, type Project } from "@/content/projects";
+import { miniFor } from "@/content/project-minis";
 import { CoverPicture } from "@/components/CoverPicture";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { heroFilm } from "@/content/hero-video";
@@ -306,7 +307,7 @@ export function Cases({ doc, projects }: { doc: HomeContent; projects: Project[]
                 ) : null}
               <div className="case__top">
                 <span className="case__idx" data-field={`cases.items.${index}.index`}>
-                  {item.index}
+                  {(item.index ?? "").split("/")[0]?.trim()}
                 </span>
                 <span
                   className="case__meta"
@@ -330,15 +331,19 @@ export function Cases({ doc, projects }: { doc: HomeContent; projects: Project[]
                   >
                     {item.title}
                   </h2>
-                  <ul
-                    className="case__sub"
-                    data-field={`cases.items.${index}.tags`}
-                    data-multiline="1"
-                  >
-                    {item.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
+                  {project ? (
+                    <p className="case__desc">{miniFor(project)}</p>
+                  ) : (
+                    <ul
+                      className="case__sub"
+                      data-field={`cases.items.${index}.tags`}
+                      data-multiline="1"
+                    >
+                      {item.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
                 <span className="case__cta">
                   Voir l’étude de cas <span aria-hidden="true">↗</span>

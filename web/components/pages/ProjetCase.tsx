@@ -3,6 +3,7 @@ import { projectVideos } from "@/content/videos";
 import { CoverPicture } from "@/components/CoverPicture";
 import { nextProjectIn } from "@/lib/content/catalogue";
 import { linkedServices, relatedProjects } from "@/lib/project-links";
+import { miniFor } from "@/content/project-minis";
 import { realisationPath, routes } from "@/lib/routes";
 
 /** Métadonnées d'une étude de cas, dérivées de sa fiche. */
@@ -188,22 +189,16 @@ export function ProjetCase({ project, projects }: { project: Project; projects: 
                     ) : null}
                     <div className="case__top">
                       <span className="case__idx">
-                        {entry.index} / {entry.disciplines.join(" · ")}
+                        {entry.index}
+                        {entry.city ? ` · ${entry.city}` : ""}
                       </span>
-                      <span className="case__meta">
-                        {entry.client}
-                        {entry.year ? ` ${entry.year}` : ""}
-                      </span>
+                      <span className="case__meta">{entry.year ?? ""}</span>
                     </div>
                     <div className="case__body" />
                     <div className="case__foot">
                       <div className="case__text">
                         <h3 className="case__title">{entry.name}</h3>
-                        <ul className="case__sub">
-                          {entry.disciplines.map((d) => (
-                            <li key={d}>{d}</li>
-                          ))}
-                        </ul>
+                        <p className="case__desc">{miniFor(entry)}</p>
                       </div>
                       <span className="case__cta">
                         Voir l’étude de cas <span aria-hidden="true">↗</span>

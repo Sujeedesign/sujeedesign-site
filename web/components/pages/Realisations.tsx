@@ -9,6 +9,7 @@
  * sur sa fiche et dans le plan du site.
  */
 import type { Project } from "@/content/projects";
+import { miniFor } from "@/content/project-minis";
 import { CoverPicture } from "@/components/CoverPicture";
 import { pageHero, type PageDoc } from "@/content/pages";
 import { realisationPath, routes } from "@/lib/routes";
@@ -105,23 +106,19 @@ export function Realisations({ doc, projects }: { doc?: PageDoc; projects: Proje
                   loading={i < 2 ? "eager" : "lazy"}
                   sizes="100vw"
                 />
-                {/* haut : type de projet à gauche, client et année à droite */}
+                {/* haut : numéro et ville à gauche, année à droite */}
                 <div className="rl-p__top">
-                  <p className="rl-p__type">{project.disciplines.join(" · ")}</p>
-                  <p className="rl-p__client">
-                    {project.client}
-                    {project.year ? ` ${project.year}` : ""}
+                  <p className="rl-p__type">
+                    {project.index}
+                    {project.city ? ` · ${project.city}` : ""}
                   </p>
+                  <p className="rl-p__client">{project.year ?? ""}</p>
                 </div>
-                {/* bas : titre et mots clés à gauche, étude de cas à droite */}
+                {/* bas : titre et mini description à gauche, étude de cas à droite */}
                 <div className="rl-p__foot">
                   <div className="rl-p__text">
                     <h2 className="rl-p__name">{project.name}</h2>
-                    <ul className="rl-p__tags">
-                      {project.tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
+                    <p className="rl-p__desc">{miniFor(project)}</p>
                   </div>
                   <span className="rl-p__link">
                     Voir l’étude de cas <span aria-hidden="true">↗</span>
