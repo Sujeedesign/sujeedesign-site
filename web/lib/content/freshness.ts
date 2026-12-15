@@ -49,7 +49,7 @@ export const PAGE_UPDATED = {
   [routes.modeleCahierDesCharges]: "2026-11-11",
   [routes.guideTendances2027]: "2026-12-07",
   [routes.guideTendancesLogo2027]: "2026-12-07",
-  [routes.guideQuelleIA]: "2026-12-15",
+  [routes.guideQuelleIA]: "2026-12-08",
   [routes.guideCommentFonctionneIA]: "2026-12-08",
   [routes.guideAgentIA]: "2026-12-08",
   [routes.guideIAPourEntreprise]: "2026-12-08",
