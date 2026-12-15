@@ -253,8 +253,28 @@ def test_pages_screen_lists_editable_pages(client: TestClient) -> None:
     for slug, label, path in admin.PAGES:
         assert html.escape(label) in response.text
         assert f"/admin/contenu?page={slug}" in response.text
-    # les présentations projet ne sont pas éditables en place
-    assert "/realisations/" not in response.text
+    # l'inventaire va plus loin que les pages éditables : toutes les pages du
+    # site sont listées avec leur lien public
+    for _groupe, _hint, items in admin.SITE_PAGES:
+        for path, label, slug in items:
+            assert path in response.text
+            attendu = admin.PAGE_LABELS.get(slug, label) if slug else label
+            # Jinja échappe l'apostrophe en `&#39;`, html.escape en `&#x27;`
+            assert html.escape(attendu).replace("&#x27;", "&#39;") in response.text
+    # chaque page éditable figure bien dans l'inventaire avec le même chemin
+    inventaire = {path: slug for _g, _h, items in admin.SITE_PAGES for path, _l, slug in items if slug}
+    for slug, _label, path in admin.PAGES:
+        assert inventaire.get(path) == slug
+
+
+def test_pages_en_lecture_seule_ont_un_lien_voir_mais_pas_de_modifier(client: TestClient) -> None:
+    login(client)
+    response = client.get("/admin/pages")
+    assert "lecture seule" in response.text
+    # une page figée est ouvrable en ligne, sans formulaire ni édition en place
+    assert f'href="https://sujeedesign.com/guides/prix-logo"' in response.text
+    assert "/admin/contenu?page=None" not in response.text
+    assert "/admin/editer?page=None" not in response.text
 
 
 def test_inner_page_can_be_edited_by_form(client: TestClient) -> None:

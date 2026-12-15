@@ -6,7 +6,8 @@
     <div class="title-wrap">
       <h1>Pages du site</h1>
       <p class="sub">
-        {{ pages | length }} pages éditables
+        {{ total }} pages en ligne · {{ editable_count }} modifiables ici
+        {% if read_only_count %}· {{ read_only_count }} en lecture seule{% endif %}
         {% if publication %}· dernière publication {{ publication.created_at | ago }}{% else %}· aucune publication depuis ce back office{% endif %}
       </p>
     </div>
@@ -19,31 +20,47 @@
     </div>
   </header>
 
-  <section class="card">
+  {% for group in groups %}
+  <section class="card page-group">
+    <header class="card-head">
+      <h2>{{ group.label }}</h2>
+      <span class="badge badge--off">{{ group.rows | length }}</span>
+      <span class="spacer"></span>
+      <p class="muted small">{{ group.hint }}</p>
+    </header>
     <ul class="list page-list">
-      {% for p in pages %}
+      {% for p in group.rows %}
         <li class="page-row">
           <div class="page-row-main">
             <div class="page-row-title">
               <h2>{{ p.label }}</h2>
-              {% if p.custom %}<span class="badge badge-en-cours">modifiée</span>{% endif %}
+              {% if p.kind == 'content' and p.custom %}<span class="badge badge-en-cours">modifiée</span>{% endif %}
+              {% if not p.editable %}<span class="badge badge--off" title="Le texte de cette page vit dans le code du site : pas encore modifiable depuis le back office.">lecture seule</span>{% endif %}
             </div>
             <span class="page-row-meta-muted">
               <span class="page-row-path">{{ p.path }}</span>
-              <span class="dot-sep">·</span>
-              <span>{{ p.field_count }} champs</span>
-              <span class="dot-sep">·</span>
-              <span>{% if p.updated_at %}enregistrée {{ p.updated_at | ago }}{% else %}contenu d'origine{% endif %}</span>
+              {% if p.kind == 'content' %}
+                <span class="dot-sep">·</span>
+                <span>{{ p.field_count }} champs</span>
+                <span class="dot-sep">·</span>
+                <span>{% if p.updated_at %}enregistrée {{ p.updated_at | ago }}{% else %}contenu d'origine{% endif %}</span>
+              {% endif %}
             </span>
           </div>
           <div class="page-actions">
-            <a class="btn btn-ghost btn-sm" href="{{ base }}/contenu?page={{ p.slug }}">Formulaire</a>
-            <a class="btn btn-line btn-sm" href="{{ base }}/editer?page={{ p.slug }}">Éditer en place →</a>
+            <a class="btn btn-ghost btn-sm" href="{{ p.view }}" target="_blank" rel="noopener">Voir ↗</a>
+            {% if p.kind == 'content' %}
+              <a class="btn btn-ghost btn-sm" href="{{ base }}/contenu?page={{ p.slug }}">Formulaire</a>
+              <a class="btn btn-line btn-sm" href="{{ base }}/editer?page={{ p.slug }}">Éditer en place →</a>
+            {% elif p.kind == 'projet' %}
+              <a class="btn btn-line btn-sm" href="{{ p.edit }}">Modifier →</a>
+            {% endif %}
           </div>
         </li>
       {% endfor %}
     </ul>
   </section>
+  {% endfor %}
 
   {% if not publish_ready %}
     <div class="alert">
@@ -54,7 +71,7 @@
   <p class="note">
     <span class="note-k">Comment ça marche</span>
     « Éditer en place » ouvre la vraie page, connecté : clique un texte, corrige, c'est enregistré.
-    Le formulaire reste là comme secours. Les présentations projet se gèrent depuis
-    <a href="{{ base }}/projets">Projets</a>.
+    « Formulaire » reste là comme secours. Les guides, outils et pages de vente sont servis par la vitrine
+    et listés ici pour être ouverts : leur contenu passe encore par le code du site, pas par le back office.
   </p>
 {% endblock %}

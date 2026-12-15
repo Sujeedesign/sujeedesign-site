@@ -66,6 +66,94 @@ PAGES: tuple[tuple[str, str, str], ...] = (
 PAGE_LABELS = {slug: label for slug, label, _ in PAGES}
 PAGE_PATHS = {slug: path for slug, _, path in PAGES}
 
+# Inventaire complet des pages en ligne, repris de `web/lib/routes.ts`.
+#
+# Un slug renseigné = page éditable en place (le formulaire et l'éditeur visuel
+# existent, cf. PAGES). `None` = page servie par la vitrine : elle est listée
+# ici pour être ouverte et vérifiée, mais son texte vit encore dans le code du
+# site et n'est donc pas modifiable depuis le back office.
+#
+# Les études de cas (/realisations/<slug>) ne sont pas listées ici : elles
+# viennent du catalogue (table `projets`) et sont ajoutées à l'inventaire au
+# moment du rendu.
+SITE_PAGES: tuple[tuple[str, str, tuple[tuple[str, str, str | None], ...]], ...] = (
+    (
+        "Pages principales",
+        "Éditables en place : texte, images et liens.",
+        (
+            ("/", "Accueil", "home"),
+            ("/prestations", "Prestations", "services"),
+            ("/realisations", "Réalisations", "realisations"),
+            ("/a-propos", "À propos", "a-propos"),
+            ("/agents-ia", "Agents IA", "agents-ia"),
+        ),
+    ),
+    (
+        "Fiches prestations",
+        "Une fiche par métier, éditable en place.",
+        (
+            ("/services/identite-de-marque", "Identité de marque", "identite-de-marque"),
+            ("/services/direction-artistique", "Direction artistique", "direction-artistique"),
+            ("/services/site-ecommerce", "Site et e-commerce", "site-ecommerce"),
+            ("/services/contenu-reseaux", "Contenu et réseaux", "contenu-reseaux"),
+        ),
+    ),
+    (
+        "Guides",
+        "Contenu éditorial de la vitrine : lecture seule ici pour l'instant.",
+        (
+            ("/guides", "Tous les guides", None),
+            ("/guides/prix-logo", "Prix d'un logo", None),
+            ("/guides/prix-site-internet", "Prix d'un site vitrine", None),
+            ("/guides/prix-identite-visuelle", "Prix d'une identité visuelle", None),
+            ("/guides/prix-charte-graphique", "Prix d'une charte graphique", None),
+            ("/guides/agence-ou-graphiste-freelance", "Agence ou graphiste freelance", None),
+            ("/guides/logo-studio-freelance-plateforme", "Logo : plateforme, freelance ou studio", None),
+            ("/guides/tendances-web-design-2027", "Tendances web design 2027", None),
+            ("/guides/tendances-logo-2027", "Tendances logo 2027", None),
+            ("/guides/quelle-ia-choisir", "Quelle IA choisir", None),
+            ("/guides/comment-fonctionne-une-ia", "Comment fonctionne une IA", None),
+            ("/guides/quest-ce-qu-un-agent-ia", "Une IA et un agent : la différence", None),
+            ("/guides/ia-pour-mon-entreprise", "IA pour mon entreprise", None),
+            ("/guides/utiliser-chatgpt-claude-gemini", "ChatGPT, Claude et Gemini", None),
+            ("/guides/glossaire-ia", "Glossaire IA", None),
+        ),
+    ),
+    (
+        "Outils et ressources",
+        "Outils interactifs et fiches pratiques : lecture seule ici.",
+        (
+            ("/ressources", "Toutes les ressources", None),
+            ("/ressources/calculateur-budget-identite", "Calculateur budget identité", None),
+            ("/ressources/calculateur-budget-site-web", "Calculateur budget site web", None),
+            ("/ressources/modele-cahier-des-charges-site", "Modèle de cahier des charges", None),
+            ("/ressources/generateur-brief-identite", "Générateur de brief identité", None),
+            ("/ressources/tester-son-logo", "Tester son logo", None),
+            ("/ressources/test-contraste-couleur", "Test de contraste", None),
+            ("/ressources/generateur-charte-graphique", "Générateur de charte graphique", None),
+            ("/ressources/prompts-key-art-gta", "Prompts key art GTA", None),
+        ),
+    ),
+    (
+        "Pages de vente",
+        "Landings : lecture seule ici.",
+        (
+            ("/creation-site-wordpress", "Création de site WordPress", None),
+            ("/creation-site-shopify", "Création de boutique Shopify", None),
+            ("/creation-site-sur-mesure", "Création de site sur mesure", None),
+            ("/reussir-examen-vtc", "Réussir l'examen VTC", None),
+        ),
+    ),
+    (
+        "Pages utiles",
+        "Contact et mentions légales.",
+        (
+            ("/contact", "Contact", None),
+            ("/mentions-legales", "Mentions légales", None),
+        ),
+    ),
+)
+
 
 def content_page(page: str | None) -> str:
     """Slug de page demandé, ramené sur une page connue (défaut : accueil)."""
@@ -414,29 +502,85 @@ def tableau_de_bord(request: Request, user: str = Depends(require_admin)) -> Res
 
 @router.get("/admin/pages", response_class=HTMLResponse)
 def pages(request: Request, user: str = Depends(require_admin)) -> Response:
-    """Liste des pages éditables, façon CRM : une carte par page."""
+    """Inventaire de toutes les pages en ligne : voir, et modifier si branché.
+
+    Une page éditable (slug dans PAGES) garde son formulaire et l'édition en
+    place ; les autres sont listées avec leur lien public pour être vérifiées.
+    Les études de cas viennent du catalogue projets.
+    """
     conn = get_conn(request)
     try:
-        rows = []
-        for slug, label, path in PAGES:
+        docs = {}
+        for slug in PAGE_LABELS:
             doc = content_store.load_doc(conn, slug)
-            rows.append(
-                {
-                    "slug": slug,
-                    "label": label,
-                    "path": path,
-                    "updated_at": doc["updated_at"],
-                    "custom": doc["custom"],
-                    "field_count": len(content_model.fields_for(slug)),
-                }
-            )
+            docs[slug] = {
+                "updated_at": doc["updated_at"],
+                "custom": doc["custom"],
+                "field_count": len(content_model.fields_for(slug)),
+            }
         publication = content_store.last_publication(conn)
+        projets = [
+            p
+            for p in catalogue.list_projets(conn)
+            if p.get("statut") == "publie" and p.get("slug")
+        ]
     finally:
         conn.close()
+
+    base_url = settings_module.public_base_url()
+    groups = []
+    total = 0
+    editable_count = 0
+    for label, hint, items in SITE_PAGES:
+        rows = []
+        for path, name, slug in items:
+            row = {
+                "label": PAGE_LABELS.get(slug, name) if slug else name,
+                "path": path,
+                "slug": slug,
+                "view": base_url + path,
+                "editable": slug is not None,
+                "kind": "content" if slug else "fige",
+            }
+            if slug:
+                row.update(docs[slug])
+                editable_count += 1
+            total += 1
+            rows.append(row)
+        groups.append({"label": label, "hint": hint, "rows": rows})
+
+    if projets:
+        rows = []
+        for projet in projets:
+            path = "/realisations/" + str(projet["slug"])
+            rows.append(
+                {
+                    "label": projet.get("nom") or projet["slug"],
+                    "path": path,
+                    "slug": None,
+                    "view": base_url + path,
+                    "editable": True,
+                    "kind": "projet",
+                    "edit": f"/admin/projets/{projet['id']}",
+                }
+            )
+        total += len(rows)
+        editable_count += len(rows)
+        groups.append(
+            {
+                "label": "Études de cas",
+                "hint": "Fiches projet : création et modification depuis le catalogue Projets.",
+                "rows": rows,
+            }
+        )
+
     return render(
         request,
         "pages.html",
-        pages=rows,
+        groups=groups,
+        total=total,
+        editable_count=editable_count,
+        read_only_count=total - editable_count,
         publication=publication,
         publish_ready=content_store.publish_ready(),
     )
