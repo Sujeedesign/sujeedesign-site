@@ -308,6 +308,7 @@ export function Cases({ doc, projects }: { doc: HomeContent; projects: Project[]
               <div className="case__top">
                 <span className="case__idx" data-field={`cases.items.${index}.index`}>
                   {(item.index ?? "").split("/")[0]?.trim()}
+                  {project?.disciplines[0] ? ` · ${project.disciplines[0]}` : ""}
                 </span>
                 <span
                   className="case__meta"

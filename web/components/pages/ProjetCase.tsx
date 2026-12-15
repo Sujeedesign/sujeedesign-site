@@ -190,9 +190,9 @@ export function ProjetCase({ project, projects }: { project: Project; projects: 
                     <div className="case__top">
                       <span className="case__idx">
                         {entry.index}
-                        {entry.city ? ` · ${entry.city}` : ""}
+                        {entry.disciplines[0] ? ` · ${entry.disciplines[0]}` : ""}
                       </span>
-                      <span className="case__meta">{entry.year ?? ""}</span>
+                      <span className="case__meta">{[entry.city, entry.year].filter(Boolean).join(" ")}</span>
                     </div>
                     <div className="case__body" />
                     <div className="case__foot">

@@ -110,9 +110,9 @@ export function Realisations({ doc, projects }: { doc?: PageDoc; projects: Proje
                 <div className="rl-p__top">
                   <p className="rl-p__type">
                     {project.index}
-                    {project.city ? ` · ${project.city}` : ""}
+                    {project.disciplines[0] ? ` · ${project.disciplines[0]}` : ""}
                   </p>
-                  <p className="rl-p__client">{project.year ?? ""}</p>
+                  <p className="rl-p__client">{[project.city, project.year].filter(Boolean).join(" ")}</p>
                 </div>
                 {/* bas : titre et mini description à gauche, étude de cas à droite */}
                 <div className="rl-p__foot">
