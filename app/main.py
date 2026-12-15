@@ -275,6 +275,19 @@ def create_app(db_file: Path | None = None) -> FastAPI:
     app.include_router(api_admin.router)
     app.include_router(editor_api.router)
     app.include_router(tracking.router)
+
+    @app.get("/propositions/{reste:path}")
+    def proposition_renvoi(reste: str, request: Request) -> RedirectResponse:
+        """Les propositions clients vivent sur la vitrine, pas sur le back office.
+
+        Un favori ou un lien pointant sur admin.sujeedesign.com/propositions/...
+        tombait en 404 JSON. On redirige vers la page réelle, paramètres compris.
+        """
+        cible = f"{settings_module.public_base_url()}/propositions/{reste}"
+        if request.url.query:
+            cible = f"{cible}?{request.url.query}"
+        return RedirectResponse(cible, status_code=308)
+
     return app
 
 
