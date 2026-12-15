@@ -66,11 +66,11 @@ describe("cluster IA", () => {
     }
   });
 
-  it("date chaque page au 9 décembre 2026", () => {
+  it("date chaque page au moins au 9 décembre 2026", () => {
     for (const page of PAGES) {
       // La valeur déclarée porte la date éditoriale ; pageUpdated la ramène au
       // dernier midi UTC passé, donc avant midi elle vaut encore la veille.
-      expect(PAGE_UPDATED[page.path], page.path).toBe("2026-12-08");
+      expect(PAGE_UPDATED[page.path] >= "2026-12-08", page.path).toBe(true);
       expect(pageUpdated(page.path).getTime(), page.path).toBeLessThanOrEqual(Date.now());
       expect(pageUpdated(page.path).toISOString().slice(0, 10) >= "2026-12-08", page.path).toBe(true);
     }

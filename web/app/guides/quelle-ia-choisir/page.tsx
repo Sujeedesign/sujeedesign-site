@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { QuelleIA, faqItems, pageMeta } from "@/components/pages/QuelleIA";
+import { QuelleIA, aeo, faqItems, pageMeta } from "@/components/pages/QuelleIA";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -13,7 +13,7 @@ import {
 } from "@/lib/structured-data";
 
 const PATH = routes.guideQuelleIA;
-const DATE = "2026-12-08";
+const DATE = "2026-12-15";
 
 export const metadata: Metadata = pageMetadata(pageMeta, PATH);
 
@@ -29,7 +29,8 @@ export default function Page() {
             pageMeta.description,
             DATE,
           ),
-          faqNode(PATH, faqItems),
+          // Le bloc « En bref » est visible en haut de page : il ouvre le FAQPage.
+          faqNode(PATH, [aeo, ...faqItems]),
           breadcrumbNode([
             { name: "Accueil", path: routes.home },
             { name: "Guides", path: routes.guides },

@@ -7,6 +7,7 @@ import {
   PROJECTS_UPDATED,
   SERVICE_UPDATED,
   contentUpdated,
+  pageUpdated,
   projectUpdated,
   projectsUpdated,
 } from "@/lib/content/freshness";
@@ -83,7 +84,9 @@ describe("signaux SEO du plan de site et du nom de site", () => {
 
     for (const path of Object.values(routes)) {
       expect(urls.has(path)).toBe(true);
-      expect(lastmodOf(path)).toBe(new Date(`${PAGE_UPDATED[path as keyof typeof PAGE_UPDATED]}${NOON_UTC}`).toISOString());
+      // Le plan de site clampe les dates au dernier midi UTC passé : la valeur
+      // publiée est donc celle de pageUpdated, jamais une date future.
+      expect(lastmodOf(path)).toBe(pageUpdated(path).toISOString());
     }
 
     for (const slug of serviceSlugs) {

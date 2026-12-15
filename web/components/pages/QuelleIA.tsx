@@ -10,9 +10,9 @@ import { routes } from "@/lib/routes";
 import styles from "./IaPage.module.css";
 
 export const pageMeta = {
-  title: "Quelle IA choisir : GPT, Claude, Gemini",
+  title: "Quelle IA choisir ? GPT, Claude, Gemini, Grok",
   description:
-    "Quelle IA pour quel usage : comparatif GPT, Claude, Gemini, Grok et Perplexity, prix réels, quatre profils de décision, sans classement.",
+    "Quelle IA pour quel usage : GPT, Claude, Gemini, Grok et Perplexity comparés, prix relevés en décembre 2026, quatre profils et un test d'une heure.",
 };
 
 export const aeo = {
