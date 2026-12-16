@@ -27,8 +27,17 @@ type IdleWindow = Window & {
 
 export function MotionBoot() {
   const pathname = usePathname();
+  // La couche Motion n'apporte quelque chose que là où le markup a des blocs
+  // qu'elle anime vraiment : hero de l'accueil, cartes de /realisations, fiche
+  // projet (photo et voile). Sur les fiches services et les guides, `site.js`
+  // révèle déjà les `.rv` en CSS : charger 26 Ko de JS au repos y coûtait du
+  // Script Evaluation pour rien. Les routes hors de cette liste n'importent donc
+  // jamais le chunk Motion.
+  const enabled =
+    pathname === "/" || pathname === "/realisations" || pathname.startsWith("/realisations/");
 
   useEffect(() => {
+    if (!enabled) return;
     let dispose: (() => void) | undefined;
     let idleHandle: number | undefined;
     let timerHandle: number | undefined;
@@ -73,7 +82,7 @@ export function MotionBoot() {
       dispose?.();
       dispose = undefined;
     };
-  }, [pathname]);
+  }, [pathname, enabled]);
 
   return null;
 }
