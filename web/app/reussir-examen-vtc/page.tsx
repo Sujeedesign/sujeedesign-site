@@ -597,54 +597,6 @@ export default function Page() {
           </div>
         </section>
 
-        {/* 4 bis. Simulation gratuite */}
-        <section className={styles.lightSection} id="simulation">
-          <div className="wrap">
-            <div className="sec-head">
-              <div className="sec-num">Simulation</div>
-              <div>
-                <h2>Simulation examen VTC : 5 questions pour te tester</h2>
-                <p>
-                  Un échantillon du format réel : QCM et QRC, avec les pièges qui coûtent des
-                  demi-points. Réponds avant d’ouvrir les réponses, puis chronomètre ton prochain
-                  examen blanc complet.
-                </p>
-              </div>
-              <div className="side">Sans inscription</div>
-            </div>
-
-            <div className={`${styles.faq} ${styles.simFaq}`}>
-              {SIMULATION.map((item) => (
-                <details key={item.q}>
-                  <summary>{item.q}</summary>
-                  <p className={styles.simAnswerText}>
-                    {item.options
-                      ? item.options.map((option, index) => (
-                          <span key={option}>
-                            {index > 0 ? <span className={styles.simSep}>{" · "}</span> : null}
-                            <span className={styles.simOption}>
-                              <span aria-hidden="true">{simLetters[index]}</span>. {option}
-                            </span>
-                          </span>
-                        ))
-                      : null}
-                    {item.options ? <span className={styles.simSep}>. </span> : null}
-                    <strong className={styles.simVerdict}>
-                      {item.options ? `Réponse ${item.correct}` : item.verdict}.
-                    </strong>{" "}
-                    {item.explanation}
-                  </p>
-                </details>
-              ))}
-            </div>
-
-            <p className={styles.bodyText}>
-              Ces 5 questions donnent le ton. L’examen blanc complet, 40 QCM et 5 QRC corrigés et
-              commentés, se trouve dans le guide, avec le plan de révision sur 45 jours.
-            </p>
-          </div>
-        </section>
-
         {/* 5. Le PDF gratuit */}
         <section className={styles.magnetSection} id="pdf-gratuit">
           <div className={styles.magnetGrain} aria-hidden="true" />
@@ -882,6 +834,38 @@ export default function Page() {
               <span>de commission sur ton site</span>
               <p>Le client réserve, tu encaisses tout.</p>
             </div>
+          </div>
+        </section>
+
+        {/* Simulation gratuite */}
+        <section className={styles.lightSection} id="simulation">
+          <div className="wrap">
+            <div className="sec-head">
+              <div className="sec-num">Simulation</div>
+              <div>
+                <h2>Simulation examen VTC : 5 questions pour te tester</h2>
+                <p>
+                  Un échantillon du format réel : QCM et QRC, avec les pièges qui coûtent des
+                  demi-points. Réponds avant d’ouvrir les réponses, puis chronomètre ton prochain
+                  examen blanc complet.
+                </p>
+              </div>
+              <div className="side">Sans inscription</div>
+            </div>
+
+            <div className={styles.faq}>
+              {SIMULATION.map((item) => (
+                <details key={item.q}>
+                  <summary>{item.q}</summary>
+                  <p>{simAnswerText(item)}</p>
+                </details>
+              ))}
+            </div>
+
+            <p className={styles.bodyText}>
+              Ces 5 questions donnent le ton. L’examen blanc complet, 40 QCM et 5 QRC corrigés et
+              commentés, se trouve dans le guide, avec le plan de révision sur 45 jours.
+            </p>
           </div>
         </section>
 

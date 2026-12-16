@@ -1215,7 +1215,6 @@
 /* ============ 8. FAQ ============ */
 
 .faq {
-  max-width: 920px;
   border-top: 1px solid var(--line);
 }
 
@@ -1269,40 +1268,6 @@
   font-size: 14px;
   line-height: 1.7;
   color: var(--muted-2);
-}
-
-.simSep {
-  display: none;
-}
-
-.simOption {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  margin: 0 6px 4px 0;
-  padding: 7px 10px;
-  border: 1px solid var(--line);
-  font-size: 13px;
-  line-height: 1.35;
-  color: var(--bone);
-}
-
-.simOption > span {
-  flex: none;
-  font-family: var(--mono);
-  font-size: 9.5px;
-  color: var(--accent);
-}
-
-.simVerdict {
-  display: block;
-  margin: 10px 0 4px;
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
 }
 
 /* ============ 9. CTA final ============ */
