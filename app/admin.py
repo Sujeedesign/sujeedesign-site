@@ -105,6 +105,7 @@ SITE_PAGES: tuple[tuple[str, str, tuple[tuple[str, str, str | None], ...]], ...]
             ("/guides", "Tous les guides", None),
             ("/guides/prix-logo", "Prix d'un logo", None),
             ("/guides/prix-site-internet", "Prix d'un site vitrine", None),
+            ("/guides/prix-refonte-site", "Prix d'une refonte de site", None),
             ("/guides/prix-identite-visuelle", "Prix d'une identité visuelle", None),
             ("/guides/prix-charte-graphique", "Prix d'une charte graphique", None),
             ("/guides/agence-ou-graphiste-freelance", "Agence ou graphiste freelance", None),

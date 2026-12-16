@@ -107,6 +107,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}${routes.guidePrixRefonte}`,
+      lastModified: pageUpdated(routes.guidePrixRefonte),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}${routes.guideAgenceFreelance}`,
       lastModified: pageUpdated(routes.guideAgenceFreelance),
       changeFrequency: "monthly",

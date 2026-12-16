@@ -358,6 +358,12 @@ export function GuidePrixSite() {
                     <strong>{facteur.titre}.</strong> {facteur.texte}
                   </p>
                 ))}
+                <p>
+                  Une refonte de site existant a ses propres paliers, sa migration et ses
+                  redirections : le guide{" "}
+                  <Link href={routes.guidePrixRefonte}>combien coûte une refonte de site</Link>{" "}
+                  détaille ce travail à part, avec la checklist de migration.
+                </p>
 
                 <h2 id="recurrent">Les coûts récurrents, la ligne oubliée</h2>
                 <p>

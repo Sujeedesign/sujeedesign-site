@@ -46,6 +46,17 @@ const DECIDER: Entree[] = [
     alt: "Ordinateur portable ouvert sur la page d'accueil d'un site, sur un bureau clair.",
   },
   {
+    href: routes.guidePrixRefonte,
+    num: "08",
+    kind: "Guide",
+    title: "Combien coûte une refonte de site ?",
+    text:
+      "Rafraîchissement, refonte partielle ou complète : les paliers, la migration, les redirections 301 et le détail d'un devis.",
+    more: "Lire le guide",
+    cover: "site-internet",
+    alt: "Ordinateur portable ouvert sur la page d'accueil d'un site, sur un bureau clair.",
+  },
+  {
     href: routes.guideAgenceFreelance,
     num: "03",
     kind: "Décision",
@@ -276,7 +287,7 @@ export function GuidesHub() {
               de <span style={{ color: "var(--accent)" }}>signer</span>
             </h1>
             <p className="intro">
-              Quinze guides écrits à partir de projets réels : ce que coûtent un logo, une
+              Seize guides écrits à partir de projets réels : ce que coûtent un logo, une
               identité, une charte ou un site, comment choisir entre une agence et un
               indépendant, à qui confier le dessin du logo, et ce qui va vraiment changer dans
               le web et le logo d&apos;ici 2027. Pas de promesse, des chiffres et du temps de
@@ -289,7 +300,7 @@ export function GuidesHub() {
               et veut comprendre ce qu&apos;il achète avant de demander un devis.
             </p>
             <p className={styles.meta}>
-              <span>15 guides</span>
+              <span>16 guides</span>
               <span>7 outils</span>
               <span>Gratuit</span>
               <span>Sans inscription</span>
@@ -316,7 +327,7 @@ export function GuidesHub() {
             <div className={styles.blocHead}>
               <h2 className={styles.blocTitle}>Situer le budget</h2>
               <p className={styles.blocText}>
-                Cinq guides de prix, deux grilles de lecture pour choisir (le prestataire, les
+                Six guides de prix, deux grilles de lecture pour choisir (le prestataire, les
                 outils IA), avec le temps de travail réel derrière chaque fourchette.
               </p>
             </div>

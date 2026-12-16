@@ -33,6 +33,8 @@ export const routes = {
   guidePrixLogo: "/guides/prix-logo",
   /** Guide de prix d'un site internet. */
   guidePrixSite: "/guides/prix-site-internet",
+  /** Guide de prix d'une refonte de site (P11). */
+  guidePrixRefonte: "/guides/prix-refonte-site",
   /** Guide de prix de l'identité visuelle (P9). */
   guidePrixIdentite: "/guides/prix-identite-visuelle",
   /** Guide de prix de la charte graphique (P10). */
