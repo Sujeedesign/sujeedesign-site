@@ -13,9 +13,13 @@ import { CoverFigure } from "./CoverFigure";
  * marché exprimés en moyennes, sans citer de prestataire.
  */
 export const pageMeta = {
-  title: "Combien coûte un site vitrine en 2026 ?",
+  // 16 déc. 2026 : requêtes réelles « prix site vitrine » (81 impressions), « site
+  // vitrine prix », « tarif site vitrine » en position 60-66 et zéro clic. Le titre
+  // menait sur « combien coûte » alors que personne ne tape cette formule : on met
+  // « Prix » en tête et « tarif » dans la description. « Combien coûte » reste au H1.
+  title: "Prix d'un site vitrine en 2026 : les 4 paliers",
   description:
-    "Prix d'un site vitrine en 2026 : fourchettes réelles, e-commerce, refonte et coûts récurrents. Ce qui fait varier la facture, poste par poste.",
+    "Prix d'un site vitrine en 2026 : les quatre paliers, ce qui fait monter le tarif, les coûts récurrents oubliés et les prix pratiqués.",
 };
 
 export const aeo = {
@@ -315,7 +319,7 @@ export function GuidePrixSite() {
                   alt="Ordinateur portable ouvert sur la page d'accueil d'un site, sur un bureau clair."
                   caption="Un site se juge sur mobile, sur ce qu'il permet de faire, et sur ce qu'il coûte chaque mois une fois en ligne."
                 />
-                <h2 id="paliers">Combien coûte un site vitrine : les quatre paliers</h2>
+                <h2 id="paliers">Prix d&apos;un site vitrine : les quatre paliers</h2>
                 <p>
                   Le prix d&apos;un site ne monte pas avec le nombre de pages, il monte avec
                   ce qu&apos;on demande au site. Un site de vingt pages remplies à partir d&apos;un
