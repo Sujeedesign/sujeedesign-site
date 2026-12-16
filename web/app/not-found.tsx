@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ReadRail, SiteFooter, SiteNav, SocialRail } from "@/components/site/Chrome";
+import { ReadRail, SiteFooter, SiteNav } from "@/components/site/Chrome";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <SocialRail />
       <SiteNav />
       <ReadRail />
       <main id="main">

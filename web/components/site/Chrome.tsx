@@ -35,25 +35,6 @@ const socials = [
   { href: "https://www.linkedin.com/in/sujeepan-sabesan/", label: "LinkedIn" },
 ];
 
-/** Rail social vertical, repris du v5. */
-export function SocialRail() {
-  return (
-    <aside className="social-rail" aria-label="Réseaux sociaux">
-      {socials.map((social) => (
-        <a
-          key={social.href}
-          href={social.href}
-          target="_blank"
-          rel="noopener"
-          aria-label={social.label}
-        >
-          <span>{social.label}</span>
-        </a>
-      ))}
-    </aside>
-  );
-}
-
 /**
  * Barre de navigation.
  *

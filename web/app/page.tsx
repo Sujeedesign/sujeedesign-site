@@ -1,7 +1,7 @@
 import { CallToAction, Cases, Hero, Method, Services, Studio } from "@/components/home/Home";
 import { InstagramSection } from "@/components/home/Instagram";
 import { JsonLd } from "@/components/site/JsonLd";
-import { ReadRail, SiteFooter, SiteNav, SocialRail } from "@/components/site/Chrome";
+import { ReadRail, SiteFooter, SiteNav } from "@/components/site/Chrome";
 import { site } from "@/content/site";
 import { getProjects } from "@/lib/content/catalogue";
 import { getHomeContent } from "@/lib/content/live";
@@ -25,7 +25,6 @@ export default async function HomePage() {
           <img fetchPriority="high"> de Hero suffit, Next hisse déjà son preload
           dans le <head>. En ajouter un second duplique la demande. */}
       <JsonLd data={pageGraph([webPageNode(routes.home, site.name, site.tagline)])} />
-      <SocialRail />
       <SiteNav />
       <ReadRail />
       <main id="main">
