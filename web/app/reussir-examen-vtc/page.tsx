@@ -47,7 +47,25 @@ export const metadata: Metadata = {
     title: SEO_TITLE,
     description: DESCRIPTION,
     url: `${SITE_URL}${PATH}`,
-    images: [{ url: "/assets/vtc/chauffeur-mercedes.webp", width: 1800, height: 1344 }],
+    images: [
+      {
+        url: "/assets/vtc/og-vtc-2027.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Réussir l’examen VTC 2027 : le guide complet et les 7 fiches mémo en PDF gratuit",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SEO_TITLE,
+    description: DESCRIPTION,
+    images: [
+      {
+        url: "/assets/vtc/og-vtc-2027.jpg",
+        alt: "Réussir l’examen VTC 2027 : le guide complet et les 7 fiches mémo en PDF gratuit",
+      },
+    ],
   },
 };
 
