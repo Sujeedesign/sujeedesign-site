@@ -158,28 +158,59 @@ const livrables = [
 ];
 
 /** Questions de la simulation gratuite, déclarées dans le FAQPage comme les autres. */
-const SIMULATION = [
+type SimQuestion = {
+  q: string;
+  options?: string[];
+  correct?: string;
+  verdict?: string;
+  explanation: string;
+};
+
+const SIMULATION: SimQuestion[] = [
   {
     q: "1. Quelle est la durée totale des sept épreuves écrites de l’examen VTC ?",
-    a: "A. 2 h 30 · B. 3 h 30 · C. 3 h 50 · D. 4 h 30. Réponse C : 3 h 50, pour un coefficient cumulé de 17. Chaque épreuve a sa durée propre, de 20 à 45 minutes ; l’épreuve G(V) est la plus courte.",
+    options: ["2 h 30", "3 h 30", "3 h 50", "4 h 30"],
+    correct: "C",
+    explanation:
+      "3 h 50, pour un coefficient cumulé de 17. Chaque épreuve a sa durée propre, de 20 à 45 minutes ; l’épreuve G(V) est la plus courte.",
   },
   {
     q: "2. Quel est le coefficient de la sécurité routière ?",
-    a: "A. 1 · B. 2 · C. 3 · D. 4. Réponse C : coefficient 3, comme le T3P et le développement commercial. L’épreuve dure 30 minutes et se compose de 20 QCM.",
+    options: ["1", "2", "3", "4"],
+    correct: "C",
+    explanation:
+      "coefficient 3, comme le T3P et le développement commercial. L’épreuve dure 30 minutes et se compose de 20 QCM.",
   },
   {
     q: "3. Quelle note plancher faut-il obtenir en anglais ?",
-    a: "A. 4/20 · B. 6/20 · C. 8/20 · D. 10/20. Réponse A : 4/20. C’est la seule épreuve écrite qui tolère une note inférieure à 6/20. Les autres épreuves éliminent sous 6/20, quel que soit le total.",
+    options: ["4/20", "6/20", "8/20", "10/20"],
+    correct: "A",
+    explanation:
+      "4/20. C’est la seule épreuve écrite qui tolère une note inférieure à 6/20. Les autres épreuves éliminent sous 6/20, quel que soit le total.",
   },
   {
     q: "4. Un candidat a 11 de moyenne pondérée mais 5/20 en sécurité routière. Est-il admis ?",
-    a: "Non. La moyenne pondérée est supérieure à 10/20, mais la note plancher de 6/20 n’est pas atteinte sur une épreuve : le candidat est éliminé. C’est pour cela qu’il faut lire ses notes par épreuve avant de calculer sa moyenne.",
+    verdict: "Non",
+    explanation:
+      "La moyenne pondérée est supérieure à 10/20, mais la note plancher de 6/20 n’est pas atteinte sur une épreuve : le candidat est éliminé. C’est pour cela qu’il faut lire ses notes par épreuve avant de calculer sa moyenne.",
   },
   {
     q: "5. L’épreuve pratique est notée 11/20, les écrits sont bons. Que se passe-t-il ?",
-    a: "L’admission n’est pas prononcée. La pratique exige 12/20 minimum. Une note de 11/20 ne se rattrape pas avec de bons écrits : c’est une épreuve d’admission à part entière, avec double commande et ajournement immédiat.",
+    verdict: "L’admission n’est pas prononcée",
+    explanation:
+      "La pratique exige 12/20 minimum. Une note de 11/20 ne se rattrape pas avec de bons écrits : c’est une épreuve d’admission à part entière, avec double commande et ajournement immédiat.",
   },
 ];
+
+const simLetters = ["A", "B", "C", "D"];
+
+function simAnswerText(item: SimQuestion) {
+  const options = item.options
+    ? `${item.options.map((option, index) => `${simLetters[index]}. ${option}`).join(" · ")}. `
+    : "";
+  const verdict = item.options ? `Réponse ${item.correct}` : item.verdict;
+  return `${options}${verdict}. ${item.explanation}`;
+}
 
 const faq = [
   {
@@ -283,7 +314,7 @@ export default function Page() {
           },
           faqNode(PATH, [
             { question: AEO.question, answer: AEO.answer },
-            ...SIMULATION.map((f) => ({ question: f.q, answer: f.a })),
+            ...SIMULATION.map((f) => ({ question: f.q, answer: simAnswerText(f) })),
             ...faq.map((f) => ({ question: f.q, answer: f.a })),
           ]),
           breadcrumbNode([
@@ -582,13 +613,27 @@ export default function Page() {
               <div className="side">Sans inscription</div>
             </div>
 
-            <div className={styles.faq}>
-              {SIMULATION.map((item, i) => (
-                <details key={item.q} open={i === 0}>
+            <div className={`${styles.faq} ${styles.simFaq}`}>
+              {SIMULATION.map((item) => (
+                <details key={item.q}>
                   <summary>{item.q}</summary>
-                  <div className="faqanswer">
-                    <p>{item.a}</p>
-                  </div>
+                  <p className={styles.simAnswerText}>
+                    {item.options
+                      ? item.options.map((option, index) => (
+                          <span key={option}>
+                            {index > 0 ? <span className={styles.simSep}>{" · "}</span> : null}
+                            <span className={styles.simOption}>
+                              <span aria-hidden="true">{simLetters[index]}</span>. {option}
+                            </span>
+                          </span>
+                        ))
+                      : null}
+                    {item.options ? <span className={styles.simSep}>. </span> : null}
+                    <strong className={styles.simVerdict}>
+                      {item.options ? `Réponse ${item.correct}` : item.verdict}.
+                    </strong>{" "}
+                    {item.explanation}
+                  </p>
                 </details>
               ))}
             </div>
@@ -658,7 +703,7 @@ export default function Page() {
               Une page par épreuve, avec les coefficients, les seuils, les QRC types et les pièges à
               relire la veille. C’est le bon point de départ quand tu veux comprendre la structure
               de l’examen avant d’acheter quoi que ce soit. Le{" "}
-              <a className={styles.textLink} href="#pdf-gratuit">
+              <a className={styles.inlineLink} href="#pdf-gratuit">
                 PDF gratuit est téléchargeable ici
               </a>{" "}
               et reste utilisable sans compte.
