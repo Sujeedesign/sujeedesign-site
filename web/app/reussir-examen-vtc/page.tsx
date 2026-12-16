@@ -24,7 +24,8 @@ const GUIDE_URL = "https://sujeedesign.gumroad.com/l/reussir-examen-vtc-2026";
 const MEMO_URL = "https://sujeedesign.gumroad.com/l/fiches-memo-examen-vtc-2026";
 
 const TITLE = `Examen VTC ${EDITION} : réussir en candidat libre`;
-const DESCRIPTION = `Les 7 épreuves, les 3 seuils et un plan de 45 jours pour réussir l’examen VTC ${EDITION} seul. 7 fiches mémo gratuites, guide complet à 19,90 €.`;
+const SEO_TITLE = `Réussir l’examen VTC ${EDITION} : guide PDF et fiches gratuites`;
+const DESCRIPTION = `Examen VTC ${EDITION} en candidat libre : 7 épreuves, 3 seuils, plan de 45 jours. Livre complet à 19,90 € et 7 fiches mémo PDF gratuites.`;
 
 /**
  * Réponse courte servie en haut de page (bloc « En bref ») et première entrée
@@ -38,12 +39,12 @@ const AEO = {
 };
 
 export const metadata: Metadata = {
-  title: { absolute: `${TITLE} | Guide et PDF` },
+  title: { absolute: SEO_TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
     type: "article",
-    title: TITLE,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     url: `${SITE_URL}${PATH}`,
     images: [{ url: "/assets/vtc/chauffeur-mercedes.webp", width: 1800, height: 1344 }],
@@ -156,6 +157,30 @@ const livrables = [
   },
 ];
 
+/** Questions de la simulation gratuite, déclarées dans le FAQPage comme les autres. */
+const SIMULATION = [
+  {
+    q: "1. Quelle est la durée totale des sept épreuves écrites de l’examen VTC ?",
+    a: "A. 2 h 30 · B. 3 h 30 · C. 3 h 50 · D. 4 h 30. Réponse C : 3 h 50, pour un coefficient cumulé de 17. Chaque épreuve a sa durée propre, de 20 à 45 minutes ; l’épreuve G(V) est la plus courte.",
+  },
+  {
+    q: "2. Quel est le coefficient de la sécurité routière ?",
+    a: "A. 1 · B. 2 · C. 3 · D. 4. Réponse C : coefficient 3, comme le T3P et le développement commercial. L’épreuve dure 30 minutes et se compose de 20 QCM.",
+  },
+  {
+    q: "3. Quelle note plancher faut-il obtenir en anglais ?",
+    a: "A. 4/20 · B. 6/20 · C. 8/20 · D. 10/20. Réponse A : 4/20. C’est la seule épreuve écrite qui tolère une note inférieure à 6/20. Les autres épreuves éliminent sous 6/20, quel que soit le total.",
+  },
+  {
+    q: "4. Un candidat a 11 de moyenne pondérée mais 5/20 en sécurité routière. Est-il admis ?",
+    a: "Non. La moyenne pondérée est supérieure à 10/20, mais la note plancher de 6/20 n’est pas atteinte sur une épreuve : le candidat est éliminé. C’est pour cela qu’il faut lire ses notes par épreuve avant de calculer sa moyenne.",
+  },
+  {
+    q: "5. L’épreuve pratique est notée 11/20, les écrits sont bons. Que se passe-t-il ?",
+    a: "L’admission n’est pas prononcée. La pratique exige 12/20 minimum. Une note de 11/20 ne se rattrape pas avec de bons écrits : c’est une épreuve d’admission à part entière, avec double commande et ajournement immédiat.",
+  },
+];
+
 const faq = [
   {
     q: "Peut-on passer l’examen VTC sans passer par un centre de formation ?",
@@ -186,6 +211,18 @@ const faq = [
     a: "Le paiement se fait sur Gumroad, par carte. Le PDF est disponible immédiatement après l’achat, sans compte à créer, et le lien de téléchargement reste accessible depuis la confirmation de commande. Comme pour tout contenu numérique, il n’y a pas de rétractation après téléchargement.",
   },
   {
+    q: "Qu’est-ce que la réglementation T3P à l’examen VTC ?",
+    a: "T3P signifie transport public particulier de personnes. C’est l’épreuve A, coefficient 3 : 45 minutes, 10 QCM et 5 QRC. Elle porte sur le cadre juridique de l’activité, les conditions d’accès à la profession, les obligations du chauffeur, le contrat de transport, la responsabilité, la tarification et la sécurité. C’est l’une des trois épreuves de coefficient 3 avec la sécurité routière et le développement commercial : une réponse QRC doit citer la règle, puis l’appliquer au cas posé.",
+  },
+  {
+    q: "Où trouver un livre VTC PDF gratuit ou un cours VTC gratuit ?",
+    a: "Les 7 fiches mémo de cette page sont un PDF gratuit, une fiche par épreuve, avec les coefficients, les seuils, les QRC types et les pièges à relire la veille. Elles donnent les repères, pas l’entraînement complet. Un cours VTC gratuit en ligne ou en PDF peut compléter les bases réglementaires ; le guide de 85 pages apporte la méthode, un examen blanc corrigé de 40 QCM et 5 QRC et le plan de 45 jours. Aucun texte n’impose une formation payante pour se présenter : l’inscription se fait auprès de la CMA de ta région.",
+  },
+  {
+    q: "Comment faire une simulation d’examen VTC ?",
+    a: "Commence par les 5 questions de la simulation gratuite de cette page, puis passe un examen blanc complet en conditions réelles : 3 h 50 pour les sept écrits, sans téléphone ni correction, et chronomètre pour chaque épreuve. Le guide contient un examen blanc de 40 QCM et 5 QRC corrigé et commenté. Un score de 10/20 de moyenne pondérée ne suffit pas si une épreuve passe sous le plancher de 6/20, ou 4/20 en anglais.",
+  },
+  {
     q: "Que comprend exactement l’offre à 39 € par mois ?",
     a: "Le nom de domaine offert la première année, un site de cinq pages avec formulaire de réservation, un flyer A5 et une carte de visite à la même direction visuelle, l’hébergement et la maintenance. Un seul interlocuteur, un seul calendrier. 490 € de mise en service une seule fois, puis 39 € par mois, engagement de douze mois.",
   },
@@ -200,8 +237,8 @@ const faq = [
 ];
 
 export default function Page() {
-  const faqExamen = faq.slice(0, 7);
-  const faqSite = faq.slice(7);
+  const faqExamen = faq.slice(0, 10);
+  const faqSite = faq.slice(10);
 
   return (
     <PageShell current={PATH}>
@@ -213,7 +250,7 @@ export default function Page() {
             TITLE,
             DESCRIPTION,
             "2026-11-12T09:00:00+01:00",
-            "2026-11-30T09:00:00+01:00",
+            "2026-12-16T09:00:00+01:00",
           ),
           {
             "@type": "Product",
@@ -246,6 +283,7 @@ export default function Page() {
           },
           faqNode(PATH, [
             { question: AEO.question, answer: AEO.answer },
+            ...SIMULATION.map((f) => ({ question: f.q, answer: f.a })),
             ...faq.map((f) => ({ question: f.q, answer: f.a })),
           ]),
           breadcrumbNode([
@@ -501,6 +539,17 @@ export default function Page() {
               ))}
             </div>
 
+            <h3 className={styles.subHead}>Réglementation T3P : ce que l’épreuve A attend</h3>
+            <p className={styles.bodyText}>
+              T3P signifie transport public particulier de personnes. L’épreuve A, coefficient 3,
+              dure 45 minutes et mêle 10 QCM et 5 QRC. Elle porte sur le cadre juridique de
+              l’activité, les conditions d’accès à la profession, les obligations du chauffeur, le
+              contrat de transport, la responsabilité, la tarification et la sécurité. Avec la
+              sécurité routière et le développement commercial, c’est l’un des trois coefficients
+              les plus lourds : une QRC n’attend pas une définition récitée, mais la règle citée
+              puis appliquée au cas posé.
+            </p>
+
             <h3 className={styles.subHead}>Le plan des 45 jours</h3>
             <p className={styles.bodyText}>
               Une heure trente par jour, six semaines, un objectif par semaine. Le plan est écrit
@@ -514,6 +563,40 @@ export default function Page() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* 4 bis. Simulation gratuite */}
+        <section className={styles.lightSection} id="simulation">
+          <div className="wrap">
+            <div className="sec-head">
+              <div className="sec-num">Simulation</div>
+              <div>
+                <h2>Simulation examen VTC : 5 questions pour te tester</h2>
+                <p>
+                  Un échantillon du format réel : QCM et QRC, avec les pièges qui coûtent des
+                  demi-points. Réponds avant d’ouvrir les réponses, puis chronomètre ton prochain
+                  examen blanc complet.
+                </p>
+              </div>
+              <div className="side">Sans inscription</div>
+            </div>
+
+            <div className={styles.faq}>
+              {SIMULATION.map((item, i) => (
+                <details key={item.q} open={i === 0}>
+                  <summary>{item.q}</summary>
+                  <div className="faqanswer">
+                    <p>{item.a}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+
+            <p className={styles.bodyText}>
+              Ces 5 questions donnent le ton. L’examen blanc complet, 40 QCM et 5 QRC corrigés et
+              commentés, se trouve dans le guide, avec le plan de révision sur 45 jours.
+            </p>
           </div>
         </section>
 
@@ -552,6 +635,54 @@ export default function Page() {
               </a>
               <p className={styles.magnetMicro}>0 € · lien immédiat · aucun abonnement</p>
             </div>
+          </div>
+        </section>
+
+        {/* 5 bis. Livre PDF gratuit ou cours */}
+        <section className={styles.lightSection} id="livre-gratuit">
+          <div className="wrap">
+            <div className="sec-head">
+              <div className="sec-num">Que choisir</div>
+              <div>
+                <h2>Livre VTC PDF gratuit ou cours VTC : ce que tu peux réviser seul</h2>
+                <p>
+                  Tu cherches un livre VTC PDF gratuit, un cours VTC gratuit en ligne ou un PDF à
+                  imprimer. Voici ce que couvre réellement chaque option, sans promesse de
+                  formation miracle.
+                </p>
+              </div>
+            </div>
+
+            <h3 className={styles.subHead}>Les 7 fiches mémo : un PDF VTC gratuit pour démarrer</h3>
+            <p className={styles.bodyText}>
+              Une page par épreuve, avec les coefficients, les seuils, les QRC types et les pièges à
+              relire la veille. C’est le bon point de départ quand tu veux comprendre la structure
+              de l’examen avant d’acheter quoi que ce soit. Le{" "}
+              <a className={styles.textLink} href="#pdf-gratuit">
+                PDF gratuit est téléchargeable ici
+              </a>{" "}
+              et reste utilisable sans compte.
+            </p>
+
+            <h3 className={styles.subHead}>Ce qu’un cours VTC gratuit ne remplace pas</h3>
+            <p className={styles.bodyText}>
+              Un cours gratuit ou un PDF de révision donne des notions. Il corrige rarement tes
+              réponses, ne chronomètre pas tes épreuves et ne te dit pas pourquoi une QRC perd un
+              demi-point. La préparation complète tient à trois choses : un programme relu contre
+              les textes en vigueur, des réponses attendues expliquées, et des examens blancs en
+              conditions réelles. Le guide de 85 pages reprend le programme des sept écrits,
+              l’épreuve pratique, un examen blanc corrigé et un plan de 45 jours, avec les fiches
+              mémo incluses.
+            </p>
+
+            <h3 className={styles.subHead}>Faut-il un centre de formation pour passer l’examen ?</h3>
+            <p className={styles.bodyText}>
+              Non. Aucun texte n’impose de suivre une formation payante pour se présenter aux
+              épreuves du titre professionnel VTC. Tu t’inscris auprès de la CMA de ta région, tu
+              paies les frais d’examen et tu passes les épreuves. Un cours VTC ou un guide te fait
+              gagner du temps sur l’organisation et les attendus ; il ne remplace pas ton travail de
+              révision, et il ne délivre aucun titre.
+            </p>
           </div>
         </section>
 
@@ -768,9 +899,16 @@ export default function Page() {
             <p className={styles.legalNote}>
               sujee design n’est ni un organisme de formation agréé, ni un centre d’examen, ni une
               administration. Le guide est un support de révision indépendant : il ne délivre aucun
-              titre. Les informations administratives renvoient aux pages officielles de la CMA et de
-              service-public.fr. La prestation site et supports est un service distinct, précédé d’un
-              devis. Photos : Pexels.
+              titre. Les informations administratives renvoient aux pages officielles de la{" "}
+              <a href="https://www.cma-france.fr/" target="_blank" rel="noopener">
+                CMA
+              </a>{" "}
+              et de{" "}
+              <a href="https://www.service-public.fr/" target="_blank" rel="noopener">
+                service-public.fr
+              </a>
+              . La prestation site et supports est un service distinct, précédé d’un devis. Photos :
+              Pexels. Page mise à jour le 16 décembre 2026.
             </p>
           </div>
         </section>
