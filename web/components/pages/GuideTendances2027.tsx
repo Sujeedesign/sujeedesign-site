@@ -12,9 +12,12 @@ export const pageMeta = {
   // garde le cluster « design graphique 2027 » et ne mélange plus les deux sujets.
   // Angle « 3 rentables » : sur ce SERP, neuf résultats annoncent des tendances,
   // aucun ne dit lesquelles servent une PME. C'est ce que la page démontre plus bas.
-  title: "Design graphique 2027 : 3 tendances rentables",
+  // Reformulé le 16 déc. 2026 sur les requêtes réelles (tendance graphique 2027,
+  // tendances graphiques 2027 : pos 9-11, 0 clic) : « Tendances graphiques 2027 »
+  // en tête plutôt que « Design graphique 2027 », pour coller à la requête tapée.
+  title: "Tendances graphiques 2027 : 3 choix rentables",
   description:
-    "Huit tendances design graphique 2027 repérées sur de vrais sites : typographie, couleur, motion, 3D, IA. Les trois qui servent une PME, et celles à ignorer.",
+    "Tendance graphique et web design 2027 vue depuis de vrais sites : typo, couleur, motion, 3D, IA. Les 3 à garder pour une PME, le reste à ignorer.",
 };
 
 /**
