@@ -20,7 +20,11 @@ import {
 
 const PATH = routes.calculateurBudgetSite;
 
-export const metadata: Metadata = pageMetadata(pageMeta, PATH, "/assets/img/og/site-internet.jpg");
+export const metadata: Metadata = pageMetadata(
+  pageMeta,
+  PATH,
+  "/assets/img/og/og-calculateur-budget-site-web.jpg",
+);
 
 export default function Page() {
   return (
