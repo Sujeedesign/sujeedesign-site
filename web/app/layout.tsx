@@ -32,10 +32,10 @@ export const metadata: Metadata = {
       "Identité, direction artistique, sites et outils IA. Un seul interlocuteur, de la première esquisse à la mise en ligne.",
     images: [
       {
-        url: "/assets/img/og/studio.jpg",
+        url: "/assets/img/og/og-accueil.jpg",
         width: 1200,
         height: 630,
-        alt: "Sujee Design, studio de design à Cergy et Paris",
+        alt: "Sujee Design — Votre marque, de A à Z",
       },
     ],
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sujee Design — Studio de design, Cergy et Paris",
     description: "Identité, direction artistique, sites et outils IA, entre Cergy et Paris.",
-    images: ["/assets/img/og/studio.jpg"],
+    images: ["/assets/img/og/og-accueil.jpg"],
   },
   icons: {
     icon: [
