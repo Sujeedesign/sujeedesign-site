@@ -17,7 +17,7 @@ export const pageMeta = {
   // la liste de marques par l'angle « comparatif par usage », qui est le contenu réel.
   title: "Quelle IA choisir ? Le comparatif par usage",
   description:
-    "Quelle IA pour quelle tâche : rédaction, Gmail, recherche sourcée, données sensibles. 6 outils comparés, prix de décembre 2026, 4 profils, un test d'une heure.",
+    "Quelle IA pour quelle tâche : rédaction, Gmail, recherche sourcée, données sensibles. 6 outils comparés, prix de décembre 2026, 4 profils, un test en 1 h.",
 };
 
 export const aeo = {
