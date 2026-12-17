@@ -66,7 +66,7 @@ const BUDGET: Entree[] = [
     href: routes.guidePrixLogo,
     num: "03",
     kind: "Guide",
-    title: "Combien coûte un logo en 2026 ?",
+    title: "Prix d'un logo professionnel en 2026",
     text:
       "Quatre paliers de prix, le temps de travail réel et ce qui manque dans un devis à 200 €.",
     more: "Lire le guide",

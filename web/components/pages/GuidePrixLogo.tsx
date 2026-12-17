@@ -5,9 +5,9 @@ import styles from "./GuidePrixLogo.module.css";
 import { CoverFigure } from "./CoverFigure";
 
 export const pageMeta = {
-  title: "Combien coûte un logo professionnel en 2026 ?",
+  title: "Prix d'un logo professionnel en 2026 : tarifs",
   description:
-    "Prix d'un logo professionnel en 2026 : fourchettes réelles de 40 à 6 000 €, ce que change chaque palier et l'écart avec une identité complète.",
+    "Combien coûte un logo professionnel en 2026 ? Prix et tarifs réels de 40 à 6 000 €, ce que change chaque palier et l'écart avec une identité complète.",
 };
 
 /**
@@ -16,12 +16,17 @@ export const pageMeta = {
  * introduire un nouveau ici sans le faire apparaître plus bas.
  */
 export const aeo = {
-  question: "Combien coûte un logo en 2026 ?",
+  question: "Combien coûte un logo professionnel en 2026 ?",
   answer:
     "Sur le marché français, un logo se paie entre 40 et 6 000 € selon ce qui est réellement livré. Un dessin acheté sur une place de marché reste sous 200 €, un logo d'indépendant se situe entre 300 et 800 €. Un logo dessiné, décliné et remis avec ses sources et une cession de droits tourne autour de 1 100 € en moyenne, et un travail de positionnement avec direction artistique autour de 2 000 €. Une identité complète se situe autour de 4 000 € chez un studio. Ici, un logo démarre à 800 € et l'identité complète coûte 2 200 €. Le repère le plus fiable reste le temps de conception : dix à vingt heures pour un logo, trente à cinquante-deux heures pour une identité.",
 };
 
 export const faqItems = [
+  {
+    question: "Quel est le tarif de création d'un logo professionnel en 2026 ?",
+    answer:
+      "Le tarif de création d'un logo professionnel va de 300 à 800 € chez un indépendant qui démarre, de 800 à 2 500 € pour un travail complet avec recherche, déclinaisons et cession de droits, et de 3 500 € et plus pour une identité visuelle. Ici, un logo avec trois pistes et deux séries de retouches démarre à 800 €.",
+  },
   {
     question: "Pourquoi un logo coûte-t-il plus cher qu'un dessin ?",
     answer:
@@ -60,13 +65,13 @@ export const faqItems = [
 ];
 
 const SOMMAIRE = [
-  { href: "#paliers", label: "Les quatre paliers" },
+  { href: "#paliers", label: "Les quatre paliers de prix" },
   { href: "#prix", label: "Ce qui fait monter le prix" },
   { href: "#temps", label: "Le temps de travail" },
   { href: "#devis-200", label: "Ce qui manque à 200 €" },
   { href: "#refait", label: "Le coût d'un logo refait" },
-  { href: "#marche", label: "Les prix du marché" },
-  { href: "#fourchettes", label: "Nos prix" },
+  { href: "#marche", label: "Les tarifs du marché" },
+  { href: "#fourchettes", label: "Nos tarifs" },
   { href: "#identite", label: "Logo ou identité visuelle" },
   { href: "#faq", label: "Questions" },
 ];
@@ -240,10 +245,10 @@ export function GuidePrixLogo() {
               un <span className={styles.accent}>logo</span> ?
             </h1>
             <p className="intro">
-              Un logo professionnel se vend entre 40 € et 6 000 €. Ce n&apos;est pas le même produit, ni le
-              même travail, ni le même usage. Voici les paliers observés sur le marché français
-              en novembre 2026, ce qu&apos;on y trouve, ce qui manque en bas de l&apos;échelle,
-              et les prix pratiqués ici.
+              Un logo professionnel se vend entre 40 € et 6 000 € selon ce qui est livré.
+              Ce n&apos;est pas le même produit, ni le même travail, ni le même usage. Voici les
+              paliers et les tarifs observés sur le marché français en novembre 2026, ce qu&apos;on y
+              trouve, ce qui manque en bas de l&apos;échelle, et les prix pratiqués ici.
             </p>
           </div>
         </div>
@@ -279,7 +284,7 @@ export function GuidePrixLogo() {
                   alt="Graphiste dessinant un logo sur une tablette, devant un écran de création vectorielle."
                   caption="Un logo se dessine et se teste avant d'être livré. C'est ce temps de recherche qui explique l'écart entre un devis à 200 € et un devis à 1 500 €."
                 />
-                <h2 id="paliers">Les quatre paliers</h2>
+                <h2 id="paliers">Les quatre paliers de prix</h2>
                 <p>
                   Le prix d&apos;un logo ne monte pas par goût du luxe, il monte parce que le
                   travail change de nature. À chaque palier, on n&apos;achète pas la même chose.
@@ -390,7 +395,7 @@ export function GuidePrixLogo() {
                   je garde cette marque ».
                 </p>
 
-                <h2 id="marche">Les prix moyens du marché</h2>
+                <h2 id="marche">Les tarifs moyens du marché</h2>
                 <p>
                   Avant nos tarifs, un repère simple : ce que coûte en moyenne chaque prestation
                   sur le marché français, en novembre 2026, hors taxes. Ce sont des moyennes
@@ -431,7 +436,7 @@ export function GuidePrixLogo() {
                   offres.
                 </p>
 
-                <h2 id="fourchettes">Nos prix</h2>
+                <h2 id="fourchettes">Nos tarifs</h2>
                 <p>
                   Voici les tarifs du studio, hors taxes, en novembre 2026. Ce sont des prix de
                   départ : le devis les précise selon le périmètre, et chaque niveau reprend le

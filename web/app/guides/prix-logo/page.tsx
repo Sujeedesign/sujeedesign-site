@@ -15,7 +15,7 @@ import {
 
 const PATH = routes.guidePrixLogo;
 
-export const metadata: Metadata = pageMetadata(pageMeta, PATH, "/assets/img/og/identite-de-marque.jpg");
+export const metadata: Metadata = pageMetadata(pageMeta, PATH, "/assets/img/og/og-prix-logo.jpg");
 
 export default function Page() {
   return (
@@ -28,7 +28,7 @@ export default function Page() {
             pageMeta.title,
             pageMeta.description,
             "2026-11-03T09:00:00+01:00",
-            "2026-12-07T09:00:00+01:00",
+            "2026-12-16T09:00:00+01:00",
           ),
           // La réponse « En bref » est visible en haut de page : elle entre en tête du FAQPage.
           faqNode(PATH, [aeo, ...faqItems]),

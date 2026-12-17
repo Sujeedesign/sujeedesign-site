@@ -25,7 +25,7 @@ export default function Page() {
           itemListNode(PATH, "Outils et guides de prix du studio", [
             { name: "Calculateur de budget identité visuelle", path: routes.calculateurBudgetIdentite },
             { name: "Calculateur de budget site web", path: routes.calculateurBudgetSite },
-            { name: "Combien coûte un logo en 2026 ?", path: routes.guidePrixLogo },
+            { name: "Prix d'un logo professionnel en 2026", path: routes.guidePrixLogo },
             { name: "Prix d'un site vitrine en 2026", path: routes.guidePrixSite },
             { name: "Tester son logo", path: routes.testerSonLogo },
             { name: "Générateur de brief identité", path: routes.generateurBriefIdentite },

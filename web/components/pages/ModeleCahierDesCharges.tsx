@@ -346,7 +346,7 @@ export function ModeleCahierDesCharges() {
                   les quatre paliers et les coûts récurrents, et la page{" "}
                   <Link href={serviceHref("site-ecommerce")}>sites et e-commerce</Link> montre
                   ce qui est livré ici. Si votre identité visuelle n&apos;est pas encore posée,
-                  le <Link href={routes.guidePrixLogo}>guide des prix du logo</Link> et le{" "}
+                  le <Link href={routes.guidePrixLogo}>prix d&apos;un logo professionnel</Link> et le{" "}
                   <Link href={routes.calculateurBudgetIdentite}>calculateur de budget</Link>{" "}
                   traitent la partie amont.
                 </p>

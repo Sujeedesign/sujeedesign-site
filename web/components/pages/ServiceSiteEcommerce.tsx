@@ -147,7 +147,7 @@ export function ServiceSiteEcommerce({ doc }: { doc: Doc }) {
               <li>
                 <a href={routes.guidePrixLogo}>
                   <span className="res-links__kind">Guide</span>
-                  <span className="res-links__title">Combien coûte un logo en 2026</span>
+                  <span className="res-links__title">Prix d&apos;un logo professionnel en 2026</span>
                   <span className="res-links__text">
                     Les quatre paliers de prix, le temps de travail réel, ce qui manque à 200 €.
                   </span>

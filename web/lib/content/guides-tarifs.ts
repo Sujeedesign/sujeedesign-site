@@ -223,7 +223,7 @@ export const guidePrixIdentite: TarifsData = {
   related: [
     {
       href: routes.guidePrixLogo,
-      label: "Combien coûte un logo en 2026",
+      label: "Prix d'un logo professionnel en 2026",
       text: "Les paliers du logo seul, du signe dessiné au logo décliné.",
     },
     {
@@ -421,7 +421,7 @@ export const guidePrixCharte: TarifsData = {
     },
     {
       href: routes.guidePrixLogo,
-      label: "Combien coûte un logo en 2026",
+      label: "Prix d'un logo professionnel en 2026",
       text: "Le signe seul, ses pistes et ses déclinaisons.",
     },
     {
