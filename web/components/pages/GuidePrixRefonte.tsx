@@ -311,7 +311,7 @@ export function GuidePrixRefonte() {
                   génère des demandes n&apos;a pas besoin d&apos;être refondu. Un rafraîchissement
                   des visuels, une passe de performance et quelques pages ajoutées coûtent moins
                   cher et suffisent. Le{" "}
-                  <Link href={routes.guidePrixSite}>guide du prix d&apos;un site internet</Link>{" "}
+                  <Link href={routes.guidePrixSite}>prix d&apos;un site vitrine</Link>{" "}
                   détaille les coûts d&apos;une création neuve : il aide à comparer refaire ou
                   réparer.
                 </p>

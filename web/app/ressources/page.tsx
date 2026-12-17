@@ -26,7 +26,7 @@ export default function Page() {
             { name: "Calculateur de budget identité visuelle", path: routes.calculateurBudgetIdentite },
             { name: "Calculateur de budget site web", path: routes.calculateurBudgetSite },
             { name: "Combien coûte un logo en 2026 ?", path: routes.guidePrixLogo },
-            { name: "Combien coûte un site internet en 2026 ?", path: routes.guidePrixSite },
+            { name: "Prix d'un site vitrine en 2026", path: routes.guidePrixSite },
             { name: "Tester son logo", path: routes.testerSonLogo },
             { name: "Générateur de brief identité", path: routes.generateurBriefIdentite },
             { name: "Modèle de cahier des charges de site", path: routes.modeleCahierDesCharges },

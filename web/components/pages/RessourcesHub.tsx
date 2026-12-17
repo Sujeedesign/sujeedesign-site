@@ -77,7 +77,7 @@ const BUDGET: Entree[] = [
     href: routes.guidePrixSite,
     num: "03",
     kind: "Guide",
-    title: "Combien coûte un site internet ?",
+    title: "Prix d'un site vitrine en 2026",
     text:
       "Les paliers du marché, les coûts récurrents que personne n'annonce et le prix réel d'un site vitrine.",
     more: "Lire le guide",

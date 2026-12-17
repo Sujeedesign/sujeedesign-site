@@ -38,7 +38,7 @@ const DECIDER: Entree[] = [
     href: routes.guidePrixSite,
     num: "02",
     kind: "Guide",
-    title: "Combien coûte un site internet ?",
+    title: "Prix d'un site vitrine en 2026",
     text:
       "Les fourchettes du marché, les coûts récurrents que personne n'annonce et le prix réel d'un site vitrine.",
     more: "Lire le guide",

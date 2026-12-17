@@ -18,7 +18,7 @@ const PATH = routes.guidePrixSite;
 export const metadata: Metadata = pageMetadata(
   pageMeta,
   PATH,
-  "/assets/img/og/site-ecommerce.jpg",
+  "/assets/img/og/og-prix-site-internet.jpg",
 );
 
 export default function Page() {
@@ -32,7 +32,7 @@ export default function Page() {
             pageMeta.title,
             pageMeta.description,
             "2026-11-10T09:00:00+01:00",
-            "2026-12-11T09:00:00+01:00",
+            "2026-12-16T09:00:00+01:00",
           ),
           // La réponse « En bref » est visible en haut de page : elle entre en tête du FAQPage.
           faqNode(PATH, [aeo, ...faqItems]),

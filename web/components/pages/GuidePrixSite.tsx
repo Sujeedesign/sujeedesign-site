@@ -23,12 +23,17 @@ export const pageMeta = {
 };
 
 export const aeo = {
-  question: "Combien coûte un site internet en 2026 ?",
+  question: "Quel est le prix d'un site vitrine en 2026 ?",
   answer:
     "Un site vitrine se situe entre 1 200 € et 5 000 € selon la technologie et le périmètre. Les prix affichés démarrent autour de 1 200 €, mais les budgets réellement engagés par une TPE tournent en moyenne autour de 4 000 €, car un site utile demande du design, des contenus et de la recette. Une boutique en ligne se situe autour de 2 700 € en forfait, davantage en agence. Ici, un site statique sur mesure coûte 2 000 €, un WordPress 2 750 €, et une boutique Shopify de 2 400 € (thème existant personnalisé) à 6 500 € (design sur mesure). Il faut y ajouter les coûts récurrents : nom de domaine de 5 à 50 € par an, hébergement de 5 à 30 € par mois, maintenance de 30 à 70 € par mois.",
 };
 
 export const faqItems = [
+  {
+    question: "Quel est le tarif d'un site vitrine en 2026 ?",
+    answer:
+      "Comptez 1 500 à 3 500 € pour un site vitrine de cinq à dix pages avec une vraie direction visuelle. En dessous de 1 200 €, c'est un thème acheté et rempli ; au-delà de 3 500 €, on entre dans les fonctionnalités spécifiques. Les prix de départ du studio sont de 2 000 € pour un site statique sur mesure et de 2 750 € pour un site WordPress.",
+  },
   {
     question: "Pourquoi un site à 500 € n'est-il pas comparable à un site à 3 000 € ?",
     answer:
@@ -72,7 +77,7 @@ export const faqItems = [
 ];
 
 const SOMMAIRE = [
-  { href: "#paliers", label: "Combien coûte un site vitrine" },
+  { href: "#paliers", label: "Prix d'un site vitrine" },
   { href: "#prix", label: "Ce qui fait monter le prix" },
   { href: "#recurrent", label: "Les coûts récurrents" },
   { href: "#marche", label: "Les prix du marché" },
@@ -407,7 +412,7 @@ export function GuidePrixSite() {
                   constructeurs en ligne : elles incluent l&apos;outil, pas le travail.
                 </p>
 
-                <h2 id="marche">Prix d&apos;un site internet : les repères du marché</h2>
+                <h2 id="marche">Tarifs d&apos;un site vitrine : les repères du marché</h2>
                 <p>
                   Repères moyens constatés en novembre 2026, hors taxes, tous prestataires
                   confondus. Les prix affichés et les budgets réellement signés ne racontent pas

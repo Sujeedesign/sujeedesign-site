@@ -138,7 +138,7 @@ export function ServiceSiteEcommerce({ doc }: { doc: Doc }) {
               <li>
                 <a href={routes.guidePrixSite}>
                   <span className="res-links__kind">Guide</span>
-                  <span className="res-links__title">Combien coûte un site internet en 2026</span>
+                  <span className="res-links__title">Prix d&apos;un site vitrine en 2026</span>
                   <span className="res-links__text">
                     Les quatre paliers, les coûts récurrents et ce qu&apos;un devis doit contenir.
                   </span>

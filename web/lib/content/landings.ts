@@ -249,7 +249,7 @@ export const landingWordpress: LandingData = {
   related: [
     {
       href: routes.guidePrixSite,
-      label: "Prix d'un site internet en 2026",
+      label: "Prix d'un site vitrine en 2026",
       text: "Les fourchettes du marché, poste par poste, pour situer votre budget.",
     },
     {
@@ -477,7 +477,7 @@ export const landingShopify: LandingData = {
   related: [
     {
       href: routes.guidePrixSite,
-      label: "Prix d'un site internet en 2026",
+      label: "Prix d'un site vitrine en 2026",
       text: "Les fourchettes du marché et les coûts récurrents, sans langue de bois.",
     },
     {
@@ -681,7 +681,7 @@ export const landingSurMesure: LandingData = {
   related: [
     {
       href: routes.guidePrixSite,
-      label: "Prix d'un site internet en 2026",
+      label: "Prix d'un site vitrine en 2026",
       text: "Les fourchettes du marché, pour situer le sur-mesure par rapport au reste.",
     },
     {
