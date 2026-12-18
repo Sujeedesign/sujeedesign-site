@@ -473,6 +473,9 @@ export function GuidePrixLogo() {
                   courantes (carte de visite, flyer, affiche, plaquette, post) sont chiffrées
                   séparément dans le{" "}
                   <Link href={routes.calculateurBudgetIdentite}>calculateur de budget</Link>.
+                  Pour un tarif à la tâche (flyer, affiche, menu, posts réseaux), le guide du{" "}
+                  <Link href={routes.guideTarifGraphiste}>tarif d&apos;un graphiste freelance</Link>{" "}
+                  donne la grille et le temps de travail derrière chaque forfait.
                   Le document de règles est détaillé dans le guide{" "}
                   <Link href={routes.guidePrixCharte}>prix d&apos;une charte graphique</Link>,
                   et le système complet dans le guide{" "}

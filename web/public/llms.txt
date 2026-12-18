@@ -44,12 +44,14 @@ Sujee Design est le studio de Sujeepan Sabesan, directeur artistique et designer
 ## Ressources
 
 - [Calculateur de budget site web](https://sujeedesign.com/ressources/calculateur-budget-site-web) : estimation d'un budget de site vitrine, de boutique en ligne ou de refonte, options comprises, à partir des forfaits du studio.
+- [Calculateur de prix d'un site par type](https://sujeedesign.com/ressources/calculateur-site-internet) : site vitrine WordPress, boutique Shopify, site sur mesure ou refonte, prix de départ et délai par formule (2 400 à 15 000 € HT).
 - [Calculateur de budget identité](https://sujeedesign.com/ressources/calculateur-budget-identite) : estimation en 30 secondes d'un budget de logo ou d'identité visuelle, du logo simple au branding complet.
 - [Générateur de brief identité](https://sujeedesign.com/ressources/generateur-brief-identite) : brief créatif en dix questions (positionnement, cible, ton, contraintes), imprimable en PDF.
 - [Tester son logo et générer un favicon](https://sujeedesign.com/ressources/tester-son-logo) : logo testé aux petites tailles, favicon .ico et PNG de 16 à 512 px, apple-touch et manifest, dans un zip.
 - [Test de contraste couleurs WCAG AA et AAA](https://sujeedesign.com/ressources/test-contraste-couleur) : seuils WCAG AA et AAA, simulation de daltonisme, correctif qui garde la teinte.
 - [Générateur de charte graphique](https://sujeedesign.com/ressources/generateur-charte-graphique) : palette de dix tons par couleur, relevé des couleurs d'un logo, paires typographiques, contrastes WCAG 2.2, export PNG, jetons CSS et JSON.
 - [Modèle de cahier des charges site internet](https://sujeedesign.com/ressources/modele-cahier-des-charges-site) : douze blocs et les questions qui évitent les devis flous, en DOCX et PDF.
+- [Guide : tarif d'un graphiste freelance en 2026](https://sujeedesign.com/guides/tarif-graphiste-freelance) : taux horaire, journalier et prix par livrable (logo, flyer, affiche, menu, posts), avec le temps de travail derrière chaque forfait.
 - [Guide : prix d'un logo](https://sujeedesign.com/guides/prix-logo) : fourchettes réelles et temps de travail facturé.
 - [Guide : prix d'un site vitrine en 2026](https://sujeedesign.com/guides/prix-site-internet) : fourchettes, e-commerce, refonte et coûts récurrents, poste par poste.
 - [Guide : prix d'une refonte de site en 2026](https://sujeedesign.com/guides/prix-refonte-site) : rafraîchissement, refonte partielle ou complète de 1 000 à 8 000 €, migration, redirections 301 et détail du devis.

@@ -5,7 +5,7 @@ import styles from "./RessourcesHub.module.css";
 export const pageMeta = {
   title: "Ressources gratuites : guides de prix et outils",
   description:
-    "Huit outils gratuits pour cadrer un projet avant le devis : guides de prix, calculateur, test de logo, contraste, brief, cahier des charges et prompts.",
+    "Neuf outils gratuits pour cadrer un projet : guides de prix, calculateurs, test de logo, contraste, brief, charte, cahier des charges et prompts.",
 };
 
 /**
@@ -25,7 +25,8 @@ type Cover =
   | "site-internet"
   | "brief-identite"
   | "testeur-de-logo"
-  | "charte-graphique";
+  | "charte-graphique"
+  | "outil-site-types";
 
 type Entree = {
   href: string;
@@ -63,8 +64,20 @@ const BUDGET: Entree[] = [
     alt: "Ordinateur portable ouvert sur la page d'accueil d'un site, sur un bureau clair.",
   },
   {
-    href: routes.guidePrixLogo,
+    href: routes.calculateurSiteInternet,
     num: "03",
+    kind: "Calculateur",
+    title: "Prix d'un site par type",
+    text:
+      "Quatre types de site, douze formules : le prix de départ, le délai et ce qui est compris, en deux clics.",
+    more: "Comparer les types de site",
+    cover: "outil-site-types",
+    alt:
+      "Carte du calculateur : titre Prix d'un site par type et trois lignes de prix, WordPress, Shopify et refonte.",
+  },
+  {
+    href: routes.guidePrixLogo,
+    num: "04",
     kind: "Guide",
     title: "Prix d'un logo professionnel en 2026",
     text:
@@ -75,7 +88,7 @@ const BUDGET: Entree[] = [
   },
   {
     href: routes.guidePrixSite,
-    num: "03",
+    num: "05",
     kind: "Guide",
     title: "Prix d'un site vitrine en 2026",
     text:
@@ -90,7 +103,7 @@ const BUDGET: Entree[] = [
 const PREPARER: Entree[] = [
   {
     href: routes.testerSonLogo,
-    num: "04",
+    num: "06",
     kind: "Diagnostic",
     title: "Tester son logo et générer son favicon",
     text:
@@ -101,7 +114,7 @@ const PREPARER: Entree[] = [
   },
   {
     href: routes.testContraste,
-    num: "05",
+    num: "07",
     kind: "Vérificateur",
     title: "Test de contraste WCAG",
     text:
@@ -112,7 +125,7 @@ const PREPARER: Entree[] = [
   },
   {
     href: routes.generateurBriefIdentite,
-    num: "06",
+    num: "08",
     kind: "Outil",
     title: "Générateur de brief identité",
     text:
@@ -123,7 +136,7 @@ const PREPARER: Entree[] = [
   },
   {
     href: routes.modeleCahierDesCharges,
-    num: "07",
+    num: "09",
     kind: "Modèle",
     title: "Cahier des charges de site",
     text:
@@ -134,7 +147,7 @@ const PREPARER: Entree[] = [
   },
   {
     href: routes.generateurCharte,
-    num: "08",
+    num: "10",
     kind: "Générateur",
     title: "Générateur de charte graphique",
     text:
@@ -145,7 +158,7 @@ const PREPARER: Entree[] = [
   },
   {
     href: routes.promptsKeyArtGta,
-    num: "09",
+    num: "11",
     kind: "Prompts",
     title: "Prompts key art Rockstar GTA VI",
     text:
@@ -201,14 +214,14 @@ export function RessourcesHub() {
         <div className="wrap">
           <div className="page-head">
             <h1>
-              Huit outils gratuits
+              Neuf outils gratuits
               <br />
               pour <span style={{ color: "var(--accent)" }}>cadrer</span> votre projet
             </h1>
             <p className="intro">
-              Ici, pas d&apos;articles de blog. Deux guides de prix, un calculateur de budget,
-              un test de logo, un générateur de brief, un modèle de cahier des charges et une
-              série de prompts. Vous en sortez avec un budget situé et un document prêt à
+              Ici, pas d&apos;articles de blog. Des guides de prix, des calculateurs de budget dont
+              un calculateur par type de site, un test de logo, un générateur de brief, un modèle
+              de cahier des charges et une série de prompts. Vous en sortez avec un budget situé et un document prêt à
               envoyer, avant même de demander un devis.
             </p>
           </div>
@@ -219,7 +232,7 @@ export function RessourcesHub() {
               de signer.
             </p>
             <p className={styles.meta}>
-              <span>10 pages</span>
+              <span>11 pages</span>
               <span>Gratuit</span>
               <span>Sans inscription ni e-mail</span>
             </p>
@@ -245,7 +258,7 @@ export function RessourcesHub() {
             <div className={styles.blocHead}>
               <h2 className={styles.blocTitle}>Situer le budget</h2>
               <p className={styles.blocText}>
-                Trois pages pour savoir ce que coûte réellement ce que vous voulez faire, et
+                Quatre pages pour savoir ce que coûte réellement ce que vous voulez faire, et
                 pourquoi les prix affichés ailleurs ne veulent pas dire grand-chose.
               </p>
             </div>

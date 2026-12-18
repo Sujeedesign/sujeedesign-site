@@ -288,7 +288,10 @@ export function GuidePrixSite() {
             <p className="intro">
               Pour situer votre cas en trente secondes, le{" "}
               <Link href={routes.calculateurBudgetSite}>calculateur de budget site</Link> additionne
-              un palier et des options, borne à borne, sans laisser d&apos;e-mail.
+              un palier et des options, borne à borne, sans laisser d&apos;e-mail. Pour comparer
+              plutôt les quatre types de projet, le{" "}
+              <Link href={routes.calculateurSiteInternet}>prix d&apos;un site par type</Link>{" "}
+              donne le prix de départ et le délai de chaque formule.
             </p>
           </div>
         </div>

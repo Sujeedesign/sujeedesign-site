@@ -17,6 +17,8 @@ const DEDICATED_OG_IMAGES: Record<string, string> = {
   "/guides": "/assets/img/og/og-guides.jpg",
   "/ressources": "/assets/img/og/og-ressources.jpg",
   "/ressources/calculateur-budget-identite": "/assets/img/og/og-calculateur-budget-identite.jpg",
+  "/ressources/calculateur-site-internet": "/assets/img/og/og-calculateur-site-internet.jpg",
+  "/guides/tarif-graphiste-freelance": "/assets/img/og/og-tarif-graphiste-freelance.jpg",
   "/guides/prix-logo": "/assets/img/og/og-prix-logo.jpg",
   "/ressources/modele-cahier-des-charges-site": "/assets/img/og/og-modele-cahier-des-charges-site.jpg",
   "/guides/prix-site-internet": "/assets/img/og/og-prix-site-internet.jpg",

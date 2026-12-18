@@ -207,6 +207,13 @@ export function CalculateurBudgetSite() {
                   total affiché. Rien n&apos;est arrondi en silence, et aucune remise cachée ne
                   rééquilibre le résultat.
                 </p>
+                <p>
+                  Cette page additionne un point de départ et des options. Pour choisir plutôt un
+                  type de projet et une formule (vitrine WordPress, boutique Shopify, sur mesure ou
+                  refonte), le{" "}
+                  <Link href={routes.calculateurSiteInternet}>prix d&apos;un site par type</Link>{" "}
+                  affiche le prix de départ, le délai et le périmètre de chaque formule.
+                </p>
 
                 <h2 id="paliers">Les cinq points de départ</h2>
                 <div className={styles.tableWrap}>

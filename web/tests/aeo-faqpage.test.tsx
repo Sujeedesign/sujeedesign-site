@@ -20,6 +20,8 @@ import CalculateurPage from "@/app/ressources/calculateur-budget-identite/page";
 import BriefPage from "@/app/ressources/generateur-brief-identite/page";
 import TesterLogoPage from "@/app/ressources/tester-son-logo/page";
 import TestContrastePage from "@/app/ressources/test-contraste-couleur/page";
+import CalculateurSitePage from "@/app/ressources/calculateur-site-internet/page";
+import TarifGraphistePage from "@/app/guides/tarif-graphiste-freelance/page";
 import VtcPage from "@/app/reussir-examen-vtc/page";
 import AgentsIaPage from "@/app/agents-ia/page";
 import PrixLogoPage from "@/app/guides/prix-logo/page";
@@ -190,6 +192,18 @@ const PAGES: PageCase[] = [
     path: routes.agentsIa,
     aeo: true,
     load: () => AgentsIaPage(),
+  },
+  {
+    label: "calculateur de prix par type de site",
+    path: routes.calculateurSiteInternet,
+    aeo: true,
+    load: () => CalculateurSitePage(),
+  },
+  {
+    label: "tarif d'un graphiste freelance",
+    path: routes.guideTarifGraphiste,
+    aeo: true,
+    load: () => TarifGraphistePage(),
   },
 ];
 

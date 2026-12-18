@@ -29,6 +29,10 @@ export const routes = {
   calculateurBudgetIdentite: "/ressources/calculateur-budget-identite",
   /** Calculateur de budget site web (P25). */
   calculateurBudgetSite: "/ressources/calculateur-budget-site-web",
+  /** Calculateur de prix par type de site (P6). */
+  calculateurSiteInternet: "/ressources/calculateur-site-internet",
+  /** Guide du tarif d'un graphiste freelance (M1). */
+  guideTarifGraphiste: "/guides/tarif-graphiste-freelance",
   /** Guide de prix du logo. */
   guidePrixLogo: "/guides/prix-logo",
   /** Guide de prix d'un site internet. */

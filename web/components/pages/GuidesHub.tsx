@@ -7,7 +7,7 @@ import vtc from "./GuidesHub.module.css";
 export const pageMeta = {
   title: "Tous les guides : prix, choix, tendances",
   description:
-    "Tous les guides du studio : prix d'un logo, d'un site, d'une identité ou d'une charte, agence ou freelance, comparatifs IA, tendances 2027 et guide VTC.",
+    "Tous les guides du studio : prix d'un logo, d'un site, d'une identité ou d'une charte, tarif d'un graphiste, agence ou freelance, comparatifs IA, tendances 2027 et guide VTC.",
 };
 
 type Entree = {
@@ -44,6 +44,17 @@ const DECIDER: Entree[] = [
     more: "Lire le guide",
     cover: "site-internet",
     alt: "Ordinateur portable ouvert sur la page d'accueil d'un site, sur un bureau clair.",
+  },
+  {
+    href: routes.guideTarifGraphiste,
+    num: "09",
+    kind: "Guide",
+    title: "Tarif d'un graphiste freelance en 2026",
+    text:
+      "Taux horaire, prix par livrable et temps réel derrière chaque forfait : logo, flyer, affiche, menu, posts réseaux.",
+    more: "Lire le guide",
+    cover: "creer-un-logo",
+    alt: "Graphiste dessinant un logo sur une tablette, devant un écran de création vectorielle.",
   },
   {
     href: routes.guidePrixRefonte,
@@ -287,7 +298,7 @@ export function GuidesHub() {
               de <span style={{ color: "var(--accent)" }}>signer</span>
             </h1>
             <p className="intro">
-              Seize guides écrits à partir de projets réels : ce que coûtent un logo, une
+              Dix-sept guides écrits à partir de projets réels : ce que coûtent un logo, une
               identité, une charte ou un site, comment choisir entre une agence et un
               indépendant, à qui confier le dessin du logo, et ce qui va vraiment changer dans
               le web et le logo d&apos;ici 2027. Pas de promesse, des chiffres et du temps de
@@ -300,7 +311,7 @@ export function GuidesHub() {
               et veut comprendre ce qu&apos;il achète avant de demander un devis.
             </p>
             <p className={styles.meta}>
-              <span>16 guides</span>
+              <span>17 guides</span>
               <span>7 outils</span>
               <span>Gratuit</span>
               <span>Sans inscription</span>

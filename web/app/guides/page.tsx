@@ -23,6 +23,7 @@ export default function Page() {
           webPageNode(PATH, pageMeta.title, pageMeta.description),
           itemListNode(PATH, "Guides du studio", [
             { name: "Prix d'un logo professionnel en 2026", path: routes.guidePrixLogo },
+            { name: "Tarif d'un graphiste freelance en 2026", path: routes.guideTarifGraphiste },
             { name: "Prix d'un site vitrine en 2026", path: routes.guidePrixSite },
             { name: "Combien coûte une refonte de site ?", path: routes.guidePrixRefonte },
             { name: "Agence ou freelance, comment choisir", path: routes.guideAgenceFreelance },
