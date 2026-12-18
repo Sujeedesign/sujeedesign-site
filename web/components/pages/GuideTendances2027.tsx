@@ -15,9 +15,14 @@ export const pageMeta = {
   // Reformulé le 16 déc. 2026 sur les requêtes réelles (tendance graphique 2027,
   // tendances graphiques 2027 : pos 9-11, 0 clic) : « Tendances graphiques 2027 »
   // en tête plutôt que « Design graphique 2027 », pour coller à la requête tapée.
-  title: "Tendances graphiques 2027 : 3 choix rentables",
+  // 18 déc. 2026 : la requête « tendance design graphique 2027 » (50 impressions
+  // sur 28 jours, pos 8,8, 0 clic) ne trouvait pas le mot « design » dans le
+  // title, d'où 0 clic à cette position ; « Tendances design graphique 2027 »
+  // garde le pluriel qui répond aussi à « tendances graphiques 2027 ».
+  // 44 caractères, le gabarit ajoute « — Sujee Design » (15) soit 59 au total.
+  title: "Tendances design graphique 2027 : 3 à garder",
   description:
-    "Tendance graphique et web design 2027 vue depuis de vrais sites : typo, couleur, motion, 3D, IA. Les 3 à garder pour une PME, le reste à ignorer.",
+    "Tendances design graphique et web design 2027 vues depuis de vrais sites : typo, couleur, motion, 3D, IA. Les 3 à garder pour une PME, le reste à ignorer.",
 };
 
 /**
